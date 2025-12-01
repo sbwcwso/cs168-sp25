@@ -1,0 +1,857 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+
+<!-- Mirrored from sp25.cs168.io/proj1/proj1a/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 19 Nov 2025 23:51:34 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+.site-nav > ul.nav-list:first-child > li > a,
+.site-nav > ul.nav-list:first-child > li > ul > li:not(:nth-child(3)) > a,
+.site-nav > ul.nav-list:first-child > li > ul > li > ul > li > a {
+  background-image: none;
+}
+
+.site-nav > ul.nav-list:not(:first-child) a,
+.site-nav li.external a {
+  background-image: none;
+}
+
+.site-nav > ul.nav-list:first-child > li:nth-child(5) > ul > li:nth-child(3) > a {
+  font-weight: 600;
+  text-decoration: none;
+}.site-nav > ul.nav-list:first-child > li:nth-child(5) > button svg,
+.site-nav > ul.nav-list:first-child > li:nth-child(5) > ul > li:nth-child(3) > button svg {
+  transform: rotate(-90deg);
+}.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(5) > ul.nav-list,
+.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(5) > ul.nav-list > li.nav-list-item:nth-child(3) > ul.nav-list {
+  display: block;
+}
+  </style>
+
+  
+
+  
+    <script src="../../assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="../../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+  <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+
+
+
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Project 1A: Basic Traceroute | CS 168 Spring 2025</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Project 1A: Basic Traceroute" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Introduction to the Internet at UC Berkeley" />
+<meta property="og:description" content="Introduction to the Internet at UC Berkeley" />
+<link rel="canonical" href="index.html" />
+<meta property="og:url" content="https://sp25.cs168.io/proj1/proj1a/" />
+<meta property="og:site_name" content="CS 168 Spring 2025" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Project 1A: Basic Traceroute" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Introduction to the Internet at UC Berkeley","headline":"Project 1A: Basic Traceroute","url":"https://sp25.cs168.io/proj1/proj1a/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="preload" href="../../assets/css/just-the-docs-dark.css" as="style" />
+
+<!-- Intentionally duplicates the default theme stylesheet so there's a fallback when changing themes -->
+<link id="jtdThemeCSS" rel="stylesheet" href="../../assets/css/just-the-docs-default.css">
+
+<script>
+  /* Script to enable persistent dark mode. */
+
+  jtd.getTheme = function() {
+    var cssFileHref = (document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]')).getAttribute('href');
+    return cssFileHref.substring(cssFileHref.lastIndexOf('-') + 1, cssFileHref.length - 4);
+  }
+
+  jtd.setTheme = function(theme) {
+    var cssFile = document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]');
+    cssFile.setAttribute('href', cssFile.getAttribute('href').replace(jtd.getTheme(), theme));
+  }
+
+  let toggleDark = () => {
+    let setDark = jtd.getTheme() !== 'dark';
+    document.documentElement.setAttribute(
+      'data-theme',
+      setDark ? 'dark' : 'default',
+    );
+    jtd.setTheme(setDark ? 'dark' : 'default');
+    localStorage.setItem('darkMode', String(setDark));
+  };
+
+  if (localStorage.getItem('darkMode') === 'true') {
+    toggleDark();
+  }
+</script>
+
+<!-- Script for LaTeX rendering. -->
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script>
+function renderKaTeX() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true},
+    ],
+  });
+}
+</script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js" onload="renderKaTeX();"></script>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  <div class="side-bar">
+  <div class="site-header" role="banner">
+    <a href="../../index.html" class="site-title lh-tight">
+  CS 168 Spring 2025
+
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Toggle menu" aria-pressed="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div><nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="../../calendar/index.html" class="nav-list-link">Calendar</a></li><li class="nav-list-item"><a href="../../policies/index.html" class="nav-list-link">Policies</a></li><li class="nav-list-item"><a href="../../resources/index.html" class="nav-list-link">Resources</a></li><li class="nav-list-item"><a href="../../staff/index.html" class="nav-list-link">Staff</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="toggle items in Project 1: Traceroute category" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+    </button><a href="../index.html" class="nav-list-link">Project 1: Traceroute</a><ul class="nav-list"><li class="nav-list-item"><a href="../guide/index.html" class="nav-list-link">Traceroute Guide</a></li><li class="nav-list-item"><a href="../setup/index.html" class="nav-list-link">Project 1: Setup</a></li><li class="nav-list-item"><a href="index.html" class="nav-list-link">Project 1A: Basic Traceroute</a></li><li class="nav-list-item"><a href="../proj1b/index.html" class="nav-list-link">Project 1B: Traceroute Error Handling</a></li></ul></li><li class="nav-list-item"><a href="../../proj2/index.html" class="nav-list-link">Project 2: Routing</a></li><li class="nav-list-item"><a href="../../proj3/index.html" class="nav-list-link">Project 3: Transport</a></li><li class="nav-list-item"><a href="../../exam/index.html" class="nav-list-link">Exam Logistics</a></li></ul>
+
+  
+</nav>
+
+
+  
+  
+    <footer class="site-footer">
+      Report an <a href="https://dap.berkeley.edu/get-help/report-web-accessibility-issue">accessibility issue</a>.<br><br>
+
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    </footer>
+  
+</div>
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search CS 168 Spring 2025" aria-label="Search CS 168 Spring 2025" autocomplete="off">
+    <label for="search-input" class="search-label"><svg viewBox="0 0 24 24" class="search-icon"><use xlink:href="#svg-search"></use></svg></label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+    <nav aria-label="Auxiliary" class="aux-nav">
+  <ul class="aux-nav-list">
+    
+      <li class="aux-nav-list-item">
+        <a href="#" class="site-button"
+          
+        >
+          Dark Mode
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://textbook.cs168.io/" class="site-button"
+          
+        >
+          Textbook
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://edstem.org/us/courses/71907" class="site-button"
+          
+        >
+          Ed
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://oh.cs168.io/" class="site-button"
+          
+        >
+          OH Queue
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform" class="site-button"
+          
+        >
+          Extensions
+        </a>
+      </li>
+    
+  </ul>
+</nav>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-nav-list">
+    <li class="breadcrumb-nav-list-item"><a href="../index.html">Project 1: Traceroute</a></li>
+    <li class="breadcrumb-nav-list-item"><span>Project 1A: Basic Traceroute</span></li>
+  </ol>
+</nav>
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <div class="project">
+    <div class="content-container">
+        
+            <nav class="content-nav nav-list js-toc" aria-label="In-page navigation">
+                
+    <ul><li class="nav-list-item"><a href="#project-1a-basic-traceroute" class="nav-list-link">Project 1A: Basic Traceroute</a><ul><li class="nav-list-item"><a href="#project-overview" class="nav-list-link">Project Overview</a><ul><li class="nav-list-item"><a href="#breakdown" class="nav-list-link">Breakdown</a></li><li class="nav-list-item"><a href="#testing-and-debugging" class="nav-list-link">Testing and Debugging</a></li></ul></li><li class="nav-list-item"><a href="#code-overview" class="nav-list-link">Code Overview</a><ul><li class="nav-list-item"><a href="#your-task-traceroute" class="nav-list-link">Your Task: Traceroute</a></li><li class="nav-list-item"><a href="#example-of-calling-traceroute" class="nav-list-link">Example of Calling Traceroute</a></li><li class="nav-list-item"><a href="#sending-packets" class="nav-list-link">Sending Packets</a></li><li class="nav-list-item"><a href="#receiving-packets" class="nav-list-link">Receiving Packets</a></li><li class="nav-list-item"><a href="#print-result" class="nav-list-link">Print Result</a></li></ul></li><li class="nav-list-item"><a href="#stage-1-run-traceroute-manually" class="nav-list-link">Stage 1: Run Traceroute Manually</a><ul><li class="nav-list-item"><a href="#testing-and-debugging-1" class="nav-list-link">Testing and Debugging</a></li></ul></li><li class="nav-list-item"><a href="#stage-2-parsing-packets" class="nav-list-link">Stage 2: Parsing Packets</a><ul><li class="nav-list-item"><a href="#your-task" class="nav-list-link">Your Task</a></li><li class="nav-list-item"><a href="#hints" class="nav-list-link">Hints</a></li><li class="nav-list-item"><a href="#testing-and-debugging-2" class="nav-list-link">Testing and Debugging</a></li></ul></li><li class="nav-list-item"><a href="#stage-3-basic-traceroute" class="nav-list-link">Stage 3: Basic Traceroute</a><ul><li class="nav-list-item"><a href="#your-task-1" class="nav-list-link">Your Task</a></li><li class="nav-list-item"><a href="#testing-and-debugging-3" class="nav-list-link">Testing and Debugging</a></li></ul></li><li class="nav-list-item"><a href="#submission-and-grading" class="nav-list-link">Submission and Grading</a></li></ul></li></ul>
+    
+            </nav>
+        
+        <div class="content">
+<h1 id="project-1a-basic-traceroute">
+  
+  
+    <a href="#project-1a-basic-traceroute" class="anchor-heading" aria-labelledby="project-1a-basic-traceroute"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Project 1A: Basic Traceroute
+  
+  
+</h1>
+    
+
+<p>In this project, you will write a traceroute implementation in Python.</p>
+
+<p>Lectures needed for this project: None. The <a href="../guide/index.html">Traceroute Guide</a> has all the information you need for this project. Lectures 1–4 (introduction lectures) may be helpful, though.</p>
+
+<p>You can work on this project alone, or with one partner. Reminder: <a href="../../policies/index.html">Our course policies page has a collaboration policy</a> that you must follow.</p>
+<h2 id="project-overview">
+  
+  
+    <a href="#project-overview" class="anchor-heading" aria-labelledby="project-overview"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Project Overview
+  
+  
+</h2>
+    
+<h3 id="breakdown">
+  
+  
+    <a href="#breakdown" class="anchor-heading" aria-labelledby="breakdown"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Breakdown
+  
+  
+</h3>
+    
+
+<p>This project is split into two parts: Project 1A and Project 1B. You need to finish Project 1A before you can start Project 1B.</p>
+
+<p>Project 1A is split into stages to guide you through the project. You don’t need to follow the stages exactly in order. You can even ignore the stages and just implement traceroute from scratch if you want.</p>
+<h3 id="testing-and-debugging">
+  
+  
+    <a href="#testing-and-debugging" class="anchor-heading" aria-labelledby="testing-and-debugging"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>The autograder tests are not provided to you locally, but you can submit to the autograder as many times as you’d like. The score you see on Gradescope is your score for the project (there are no hidden tests).</p>
+
+<p>Another useful way to debug is to run your traceroute implementation on a real-life IP, and see if the results make sense. Example:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>python3 traceroute.py cmu.edu
+</code></pre></div></div>
+<h2 id="code-overview">
+  
+  
+    <a href="#code-overview" class="anchor-heading" aria-labelledby="code-overview"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Code Overview
+  
+  
+</h2>
+    
+
+<p>You will be implementing the <code class="language-plaintext highlighter-rouge">traceroute</code> function in <code class="language-plaintext highlighter-rouge">traceroute.py</code>.</p>
+
+<p>Some useful helper functions for sending and receiving packets are implemented in <code class="language-plaintext highlighter-rouge">util.py</code> (you can read this file, but don’t modify it). We’ve also described them below.</p>
+<h3 id="your-task-traceroute">
+  
+  
+    <a href="#your-task-traceroute" class="anchor-heading" aria-labelledby="your-task-traceroute"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task: Traceroute
+  
+  
+</h3>
+    
+
+<p>Your goal is to implement the <code class="language-plaintext highlighter-rouge">traceroute</code> function so that it reveals all the routers between your computer and the specified destination.</p>
+
+<p>Traceroute takes in three arguments:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">ip</code> (string) is the specified destination.</li>
+  <li><code class="language-plaintext highlighter-rouge">sendsock</code> is an object you can use to send packets (more details below).</li>
+  <li><code class="language-plaintext highlighter-rouge">recvsock</code> is an object you can use to receive packets (more details below).</li>
+</ul>
+
+<p>Traceroute returns a list of lists, with the following properties:</p>
+<ul>
+  <li>The <code class="language-plaintext highlighter-rouge">i</code>th sublist contains the IP addresses of all the routers you found that are distance <code class="language-plaintext highlighter-rouge">i+1</code> away.</li>
+  <li>For example, the 0th sublist contains all the routers that are distance 1 away.</li>
+  <li>The routers inside each sublist can be in any order.</li>
+  <li>If no routers were found for a certain distance, the <code class="language-plaintext highlighter-rouge">i</code>th sublist can be empty.</li>
+  <li>If <code class="language-plaintext highlighter-rouge">ip</code> is discovered, the final sublist should just be <code class="language-plaintext highlighter-rouge">[ip]</code>.</li>
+</ul>
+
+<p>Traceroute should also call <code class="language-plaintext highlighter-rouge">util.print_result</code> (more details below) on each sublist to display the routers at each distance. We won’t grade the printed output, but it’s useful for debugging (also, it looks cool).</p>
+<h3 id="example-of-calling-traceroute">
+  
+  
+    <a href="#example-of-calling-traceroute" class="anchor-heading" aria-labelledby="example-of-calling-traceroute"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Example of Calling Traceroute
+  
+  
+</h3>
+    
+
+<p>Example: Suppose the network topology looks like this.</p>
+
+<p><img src="../../assets/projects/proj1/multi-path.svg" width="900px" alt="Two Path Topology: Your Computer to 1.1.1.1 to 2.2.2.2 to 3.3.3.3 to 6.6.6.6 to 7.7.7.7 (Destination), and Your Computer to 1.1.1.1 to 4.4.4.4 to 5.5.5.5 to 6.6.6.6 to 7.7.7.7 (Destination)" /></p>
+
+<p>Assuming no errors occur, and our probes hit every router, then calling <code class="language-plaintext highlighter-rouge">traceroute</code> with <code class="language-plaintext highlighter-rouge">ip=7.7.7.7</code> should return something like this:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[[</span><span class="s">"1.1.1.1"</span><span class="p">],</span>
+ <span class="p">[</span><span class="s">"2.2.2.2"</span><span class="p">,</span> <span class="s">"4.4.4.4"</span><span class="p">],</span>
+ <span class="p">[</span><span class="s">"3.3.3.3"</span><span class="p">,</span> <span class="s">"5.5.5.5"</span><span class="p">],</span>
+ <span class="p">[</span><span class="s">"6.6.6.6"</span><span class="p">],</span>
+ <span class="p">[</span><span class="s">"7.7.7.7"</span><span class="p">]]</span>
+</code></pre></div></div>
+
+<p>Also, <code class="language-plaintext highlighter-rouge">traceroute</code> should print output that looks something like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>traceroute to 7.7.7.7
+ 1: 1.1.1.1
+ 2: 2.2.2.2
+    4.4.4.4
+ 3: 3.3.3.3
+    5.5.5.5
+ 4: 6.6.6.6
+ 5: 7.7.7.7
+</code></pre></div></div>
+<h3 id="sending-packets">
+  
+  
+    <a href="#sending-packets" class="anchor-heading" aria-labelledby="sending-packets"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Sending Packets
+  
+  
+</h3>
+    
+
+<p><code class="language-plaintext highlighter-rouge">sendsock</code> is an object you can use to send outgoing packets. It has the following useful methods:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">sendsock.set_ttl(ttl)</code> sets the TTL to that number for all subsequent outgoing packets.
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">ttl</code> (integer) is the TTL to set.</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">sendsock.sendto(msg.encode(), (ip, port))</code> sends an outgoing packet.
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">msg</code> (string) is the UDP payload of the packet. We call <code class="language-plaintext highlighter-rouge">encode</code> to convert the string to raw bytes.</li>
+      <li><code class="language-plaintext highlighter-rouge">ip</code> (string) is the destination IP address.</li>
+      <li><code class="language-plaintext highlighter-rouge">port</code> (integer) is the destination port.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Example usage:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Send a packet "Hello" to 4.4.4.4, port 33434, with TTL 12.
+</span><span class="n">sendsock</span><span class="p">.</span><span class="n">set_ttl</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">sendsock</span><span class="p">.</span><span class="n">sendto</span><span class="p">(</span><span class="s">"Hello"</span><span class="p">.</span><span class="n">encode</span><span class="p">(),</span> <span class="p">(</span><span class="s">"4.4.4.4"</span><span class="p">,</span> <span class="mi">33434</span><span class="p">))</span>
+
+<span class="c1"># Send a packet "Potato" to 5.5.5.5, port 33464, with TTL 20.
+</span><span class="n">sendsock</span><span class="p">.</span><span class="n">set_ttl</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">sendsock</span><span class="p">.</span><span class="n">sendto</span><span class="p">(</span><span class="s">"Potato"</span><span class="p">.</span><span class="n">encode</span><span class="p">(),</span> <span class="p">(</span><span class="s">"5.5.5.5"</span><span class="p">,</span> <span class="mi">33464</span><span class="p">))</span>
+</code></pre></div></div>
+<h3 id="receiving-packets">
+  
+  
+    <a href="#receiving-packets" class="anchor-heading" aria-labelledby="receiving-packets"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Receiving Packets
+  
+  
+</h3>
+    
+
+<p><code class="language-plaintext highlighter-rouge">recvsock</code> is an object you can use to receive incoming packets. It has the following useful methods:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">recvsock.recv_select()</code> checks if there are any incoming packets available to be received.
+    <ul>
+      <li>If there is at least one packet to be received, it returns True.</li>
+      <li>Otherwise, the function waits until a packet is available, or a timeout expires.</li>
+      <li>If the timeout expires, it returns False.</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">buf, address = recvsock.recvfrom()</code> receives a single incoming packet.
+    <ul>
+      <li>It returns <code class="language-plaintext highlighter-rouge">buf</code>, the raw bytes of the packet (e.g. IPv4 header, followed by a UDP or ICMP header, followed by payload). To print out the bytes, you can call <code class="language-plaintext highlighter-rouge">.hex()</code> on the raw bytes.</li>
+      <li>It also returns <code class="language-plaintext highlighter-rouge">address</code>, a tuple containing the IP address and port that sent the packet.</li>
+      <li>If there is no packet to be received, the function throws an exception. Therefore, you should always call <code class="language-plaintext highlighter-rouge">recvsock.recv_select()</code> before calling <code class="language-plaintext highlighter-rouge">recvsock.recvfrom()</code>.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Example usage:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">if</span> <span class="n">recvsock</span><span class="p">.</span><span class="n">recv_select</span><span class="p">():</span>  <span class="c1"># Check if there's a packet to process.
+</span>    <span class="n">buf</span><span class="p">,</span> <span class="n">address</span> <span class="o">=</span> <span class="n">recvsock</span><span class="p">.</span><span class="n">recvfrom</span><span class="p">()</span>  <span class="c1"># Receive the packet.
+</span>
+    <span class="c1"># Print out the packet for debugging.
+</span>    <span class="k">print</span><span class="p">(</span><span class="sa">f</span><span class="s">"Packet bytes: </span><span class="si">{</span><span class="n">buf</span><span class="p">.</span><span class="nb">hex</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+    <span class="k">print</span><span class="p">(</span><span class="sa">f</span><span class="s">"Packet is from IP: </span><span class="si">{</span><span class="n">address</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+    <span class="k">print</span><span class="p">(</span><span class="sa">f</span><span class="s">"Packet is from port: </span><span class="si">{</span><span class="n">address</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+</code></pre></div></div>
+<h3 id="print-result">
+  
+  
+    <a href="#print-result" class="anchor-heading" aria-labelledby="print-result"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Print Result
+  
+  
+</h3>
+    
+
+<p><code class="language-plaintext highlighter-rouge">print_result(routers: list[str], ttl: int)</code> can be used to print nicely-formatted output.</p>
+
+<p>It takes in a TTL and a list of IP addresses (all the routers found by probing with that TTL).</p>
+
+<p>Your implementation should call this function once for every TTL you probe.</p>
+
+<p>Example usage:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">util</span><span class="p">.</span><span class="n">print_result</span><span class="p">([</span><span class="s">"128.2.255.210"</span><span class="p">,</span> <span class="s">"128.2.42.10"</span><span class="p">],</span> <span class="mi">7</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>This will cause the TTL, the IP addresses of both machines, and their corresponding names, to be printed out nicely, like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> 7: POD-D-DCNS-CORE2.GW.CMU.NET (128.2.255.210)
+    CMU-VIP.ANDREW.CMU.EDU (128.2.42.10)
+</code></pre></div></div>
+<h2 id="stage-1-run-traceroute-manually">
+  
+  
+    <a href="#stage-1-run-traceroute-manually" class="anchor-heading" aria-labelledby="stage-1-run-traceroute-manually"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 1: Run Traceroute Manually
+  
+  
+</h2>
+    
+
+<p>Now that we know how to send and receive packets, let’s try running traceroute manually. There’s nothing to submit for this stage, but we think it’ll help for later stages.</p>
+
+<p>For this stage, you can temporarily comment out these lines of starter code:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># for ttl in range(1, TRACEROUTE_MAX_TTL+1):
+#     util.print_result([], ttl)
+# return []
+</span></code></pre></div></div>
+
+<ol>
+  <li>In <code class="language-plaintext highlighter-rouge">traceroute</code>, write code that sends a packet to <code class="language-plaintext highlighter-rouge">ip</code> with a TTL of 1 and prints out the reply packet (as raw hex bytes). The payload can be any short message you want, e.g. “Potato.” The starter code has destination port numbers you can use.</li>
+  <li>Then, try running that code:
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code> <span class="nb">sudo </span>python3 traceroute.py cmu.edu
+</code></pre></div>    </div>
+  </li>
+  <li>Copy-paste the bytes of the reply packet into <a href="https://hpd.gasmi.net/">an online packet decoder like this one</a>. You might have to ask the decoder to parse the packet as an IPv4 packet (since we’ve already stripped away the Layer 2 header).</li>
+  <li>Use the packet decoder and your knowledge of headers to read this packet. Some things to investigate:
+    <ul>
+      <li>Who sent the reply packet? Was it cmu.edu, or some intermediate router?</li>
+      <li>Did you discover an intermediate router? If so, what is its IP address? How did you learn that IP address from the headers?</li>
+      <li>What is the intermediate router trying to tell you? Is it trying to report an error? If so, how do you know what it’s trying to say?</li>
+      <li>What are all the different headers in this packet, and why are they here?</li>
+    </ul>
+  </li>
+  <li>Back in <code class="language-plaintext highlighter-rouge">traceroute</code>, try changing the TTL to 2, 3, 4, or 5, and re-running the code to send out the packet with your new TTL:
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code> <span class="nb">sudo </span>python3 traceroute.py cmu.edu
+</code></pre></div>    </div>
+    <p>You might have to try a few different TTLs here, since some routers along your path to cmu.edu might not reply to you.</p>
+  </li>
+  <li>Copy-paste the bytes of the new reply packet into the packet decoder, and investigate the packet.
+    <ul>
+      <li>Did you discover a new intermediate router?</li>
+      <li>What is the packet trying to tell you?</li>
+    </ul>
+  </li>
+  <li>Back in <code class="language-plaintext highlighter-rouge">traceroute</code>, try changing the TTL to 30. This should be enough hops to reach cmu.edu. Re-run the code to send out the packet with your new TTL:
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code> <span class="nb">sudo </span>python3 traceroute.py cmu.edu
+</code></pre></div>    </div>
+  </li>
+  <li>Copy-paste the bytes of the new reply packet into the packet decoder, and investigate the packet.
+    <ul>
+      <li>Who sent the reply packet? Was it cmu.edu, or some intermediate router?</li>
+      <li>What is the packet trying to tell you? How do you know?</li>
+    </ul>
+  </li>
+</ol>
+<h3 id="testing-and-debugging-1">
+  
+  
+    <a href="#testing-and-debugging-1" class="anchor-heading" aria-labelledby="testing-and-debugging-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>Running <code class="language-plaintext highlighter-rouge">traceroute.py</code> manually on your computer can be finicky, because you’re actually contacting real-life routers, which might do weird things.</p>
+
+<p>Some real-life routers you probe might give you weird output, or no output at all. It’s okay to ignore these routers. All of the routers in the autograder will behave exactly as we describe in the spec.</p>
+
+<p>Here’s one common example of weird real-life router behavior that we’ve noticed. When you try to decode a packet, you might sometimes get an error saying “the packet is invalid/malformed,” like this:</p>
+
+<p><img src="../../assets/projects/proj1/little-endian-length-1.png" width="900px" alt="Packet decoder with little-endian length field." /></p>
+
+<p>In the IPv4 header of this packet, the two bytes corresponding to the Total Length field are 0x24 and 0x00. (Make sure you understand how we found these two bytes!)</p>
+
+<p>This project (our autograder, your code, and the online packet decoder) expects that these bytes are sent in big-endian, which means you’d read the total length to be 0x2400 = 9216:</p>
+
+<p><img src="../../assets/projects/proj1/little-endian-length-2.png" width="900px" alt="Packet decoder with little-endian length field." /></p>
+
+<p>The packet is definitely not 9216 fields, though.</p>
+
+<p>If you read the bytes as little-endian instead, you’d read the total length to be 0x0024 = 36. The IPv4 payload is indeed 36 bytes in this packet.</p>
+
+<p>In summary, it seems like some real-life routers might fill in the IPv4 Total Length field differently:</p>
+<ul>
+  <li>Some use little-endian, and some use big-endian.</li>
+  <li>Some calculate length of payload and header, and some calculate length of payload only.</li>
+</ul>
+
+<p>The screenshots above show a router that calculated the length of payload only, and sent the length in little-endian. This confused the packet decoder (and confuse your code as well).</p>
+
+<p>The routers on the autograder will always use big-endian, and calculate length of the payload and the header, so you don’t need to worry about weird routers like this one when writing your code.</p>
+<h2 id="stage-2-parsing-packets">
+  
+  
+    <a href="#stage-2-parsing-packets" class="anchor-heading" aria-labelledby="stage-2-parsing-packets"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 2: Parsing Packets
+  
+  
+</h2>
+    
+
+<p>When you ran traceroute manually, each time you received a packet, you probably had to interpret the bytes of the various headers. Your traceroute implementation will need to do this parsing in code!</p>
+<h3 id="your-task">
+  
+  
+    <a href="#your-task" class="anchor-heading" aria-labelledby="your-task"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task
+  
+  
+</h3>
+    
+
+<p>To help you parse headers in code, we’ve provided three helper classes, corresponding to the three relevant protocols in the packets you’ll receive: <code class="language-plaintext highlighter-rouge">IPv4</code>, <code class="language-plaintext highlighter-rouge">ICMP</code>, and <code class="language-plaintext highlighter-rouge">UDP</code>.</p>
+
+<p>These classes are missing constructors. Your job is to fill in the constructors (the <code class="language-plaintext highlighter-rouge">__init__</code> functions).</p>
+
+<p>The constructors take in <code class="language-plaintext highlighter-rouge">buffer</code>, which are the raw bytes of of the packet header. For example, the constructor in <code class="language-plaintext highlighter-rouge">ICMP</code> takes in the bytes of the ICMP packet header.</p>
+
+<p>Your constructor code should initialize all of the instance variables by parsing the bytes of the given packet.</p>
+<h3 id="hints">
+  
+  
+    <a href="#hints" class="anchor-heading" aria-labelledby="hints"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Hints
+  
+  
+</h3>
+    
+
+<p><code class="language-plaintext highlighter-rouge">buffer</code> is a raw byte array, but you’ll need to extract individual bits. This line of code converts <code class="language-plaintext highlighter-rouge">buffer</code> to a bitstring, <code class="language-plaintext highlighter-rouge">b</code>, that you can perform string operations on:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">b</span> <span class="o">=</span> <span class="s">''</span><span class="p">.</span><span class="n">join</span><span class="p">(</span><span class="nb">format</span><span class="p">(</span><span class="n">byte</span><span class="p">,</span> <span class="s">'08b'</span><span class="p">)</span> <span class="k">for</span> <span class="n">byte</span> <span class="ow">in</span> <span class="p">[</span><span class="o">*</span><span class="nb">buffer</span><span class="p">])</span>
+</code></pre></div></div>
+
+<p>This line of code converts a bitstring into an integer:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">bitstring</span> <span class="o">=</span> <span class="s">'10010'</span>          <span class="c1"># A string of 1s and 0s.
+</span><span class="n">number</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">bitstring</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>   <span class="c1"># 2, because it's a base-2 number.
+</span><span class="k">print</span><span class="p">(</span><span class="n">number</span><span class="p">)</span>                <span class="c1"># Prints 18.
+</span></code></pre></div></div>
+<h3 id="testing-and-debugging-2">
+  
+  
+    <a href="#testing-and-debugging-2" class="anchor-heading" aria-labelledby="testing-and-debugging-2"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>From Stage 1, you have code that sends a packet and receives a reply packet.</p>
+
+<p>To check your parsing code, you can call the constructor on the raw bytes you receive (slicing if needed to extract specific headers), and print the output. The classes already have <code class="language-plaintext highlighter-rouge">__str__</code> methods implemented for you to help the output look nice.</p>
+
+<p>Then, you can compare the printed output with the online packet decoder to see if you’re parsing packets correctly.</p>
+
+<p>When your parser looks good, you can submit to Gradescope to check your implementation.</p>
+
+<p>A correct implementation should pass these tests:</p>
+<ul>
+  <li>A1. IPv4 Header (Basic)</li>
+  <li>A2. IPv4 Header (Random)</li>
+  <li>A3. ICMP Header</li>
+  <li>A4. UDP Header</li>
+</ul>
+<h2 id="stage-3-basic-traceroute">
+  
+  
+    <a href="#stage-3-basic-traceroute" class="anchor-heading" aria-labelledby="stage-3-basic-traceroute"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 3: Basic Traceroute
+  
+  
+</h2>
+    
+
+<p>Time to implement traceroute!</p>
+<h3 id="your-task-1">
+  
+  
+    <a href="#your-task-1" class="anchor-heading" aria-labelledby="your-task-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task
+  
+  
+</h3>
+    
+
+<p>Fill in <code class="language-plaintext highlighter-rouge">traceroute</code> to discover all routers between you and the destination <code class="language-plaintext highlighter-rouge">ip</code>.</p>
+
+<p>Some reminders:</p>
+<ul>
+  <li>The payload can be any short message you want, e.g. “Potato.”</li>
+  <li>For each TTL, you should send <code class="language-plaintext highlighter-rouge">PROBE_ATTEMPT_COUNT</code> packets with that TTL.</li>
+  <li>An IP should only be listed once per sublist (no duplicates in a sublist).</li>
+  <li>When you see a response from the destination (<code class="language-plaintext highlighter-rouge">ip</code>), you should stop and return the routers you discovered along the way.</li>
+  <li>The constructors you just wrote will be helpful for parsing packets.</li>
+</ul>
+<h3 id="testing-and-debugging-3">
+  
+  
+    <a href="#testing-and-debugging-3" class="anchor-heading" aria-labelledby="testing-and-debugging-3"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>You can run your implementation to see if your output looks similar to the output of a real-world traceroute:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">traceroute</span> <span class="n">cmu</span><span class="p">.</span><span class="n">edu</span>                  <span class="c1"># A real traceroute.
+</span><span class="n">sudo</span> <span class="n">python3</span> <span class="n">traceroute</span><span class="p">.</span><span class="n">py</span> <span class="n">cmu</span><span class="p">.</span><span class="n">edu</span>  <span class="c1"># Your traceroute.
+</span></code></pre></div></div>
+
+<p>Your output probably won’t be exactly the same, because packets could travel along different paths each time you run traceroute.</p>
+
+<p>When your traceroute output looks good, you can submit to Gradescope to check your implementation.</p>
+
+<p>A correct implementation should pass these tests (in addition to the other tests so far):</p>
+<ul>
+  <li>A5. Test Random Traceroute</li>
+  <li>A6. Test Multipath</li>
+</ul>
+<h2 id="submission-and-grading">
+  
+  
+    <a href="#submission-and-grading" class="anchor-heading" aria-labelledby="submission-and-grading"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Submission and Grading
+  
+  
+</h2>
+    
+
+<p>Congratulations! You’ve implemented a basic traceroute implementation.</p>
+
+<p>To submit Project 1A, submit only the <code class="language-plaintext highlighter-rouge">traceroute.py</code> file to the Project 1A autograder on Gradescope.</p>
+
+<p>As long as you followed the academic integrity policies, the score you see on Gradescope is your final score for Project 1A (no hidden tests).</p>
+
+</div>
+    </div>
+</div>
+
+          
+
+          
+        </main>
+        
+
+  <hr>
+  <footer>
+    
+
+    <script>
+(function() {
+  var navList = document.querySelector('.aux-nav-list');
+  if (!navList || !navList.firstElementChild) return;
+  var darkToggle = navList.firstElementChild;
+  darkToggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    toggleDark();
+  });
+})();
+</script>
+
+<script src="../../assets/js/jquery.min.js"></script>
+<!--
+June 2024 - looks like the copy button got merged, bless
+https://just-the-docs.com/docs/ui-components/code/#copy-button
+
+<script src="/assets/js/clipboard.min.js"></script>
+<script>
+// adapted from https://stackoverflow.com/a/48078807/1217368
+// Waiting for https://github.com/just-the-docs/just-the-docs/pull/945
+$(document).ready(function () {
+  $('pre.highlight').each(function (i) {
+    // create an id for the current code section
+    var currentId = 'codeBlock' + i
+
+    // find the code section and add the id to it
+    var codeSection = $(this).find('code')
+    codeSection.attr('id', currentId)
+
+    // now create the button, setting the clipboard target to the id
+    var btn = document.createElement('a')
+    btn.setAttribute('type', 'btn')
+    btn.setAttribute('class', 'badge badge-light btn-copy-code')
+    btn.setAttribute('data-clipboard-target', '#' + currentId)
+    btn.innerHTML = '<i class="fal fa-copy"></i> Copy'
+    $(this).after(btn)
+  })
+
+  new ClipboardJS('.btn-copy-code')
+})
+</script>
+-->
+
+<script src="../../assets/js/tocbot.min.js"></script>
+<script>
+// Tries to mirror the HTML TOC
+tocbot.init({
+  tocSelector: '.js-toc',
+  contentSelector: '.main-content',
+  headingSelector: 'h2, h3',
+  ignoreSelector: '.no_toc',
+  hasInnerContainers: true,
+  linkClass: 'nav-list-link',
+  activeLinkClass: 'active',
+  listClass: 'nav-list',
+  listItemClass: 'nav-list-item',
+  activeListItemClass: 'active',
+  collapseDepth: 3,
+  scrollSmooth: false,
+});
+</script>
+
+
+    
+  </footer>
+
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+
+<!-- Mirrored from sp25.cs168.io/proj1/proj1a/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 19 Nov 2025 23:51:38 GMT -->
+</html>
+

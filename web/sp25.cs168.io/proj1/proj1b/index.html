@@ -1,0 +1,995 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+
+<!-- Mirrored from sp25.cs168.io/proj1/proj1b/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 19 Nov 2025 23:51:38 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+.site-nav > ul.nav-list:first-child > li > a,
+.site-nav > ul.nav-list:first-child > li > ul > li:not(:nth-child(4)) > a,
+.site-nav > ul.nav-list:first-child > li > ul > li > ul > li > a {
+  background-image: none;
+}
+
+.site-nav > ul.nav-list:not(:first-child) a,
+.site-nav li.external a {
+  background-image: none;
+}
+
+.site-nav > ul.nav-list:first-child > li:nth-child(5) > ul > li:nth-child(4) > a {
+  font-weight: 600;
+  text-decoration: none;
+}.site-nav > ul.nav-list:first-child > li:nth-child(5) > button svg,
+.site-nav > ul.nav-list:first-child > li:nth-child(5) > ul > li:nth-child(4) > button svg {
+  transform: rotate(-90deg);
+}.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(5) > ul.nav-list,
+.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(5) > ul.nav-list > li.nav-list-item:nth-child(4) > ul.nav-list {
+  display: block;
+}
+  </style>
+
+  
+
+  
+    <script src="../../assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="../../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+  <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+
+
+
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Project 1B: Traceroute Error Handling | CS 168 Spring 2025</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Project 1B: Traceroute Error Handling" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Introduction to the Internet at UC Berkeley" />
+<meta property="og:description" content="Introduction to the Internet at UC Berkeley" />
+<link rel="canonical" href="index.html" />
+<meta property="og:url" content="https://sp25.cs168.io/proj1/proj1b/" />
+<meta property="og:site_name" content="CS 168 Spring 2025" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Project 1B: Traceroute Error Handling" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Introduction to the Internet at UC Berkeley","headline":"Project 1B: Traceroute Error Handling","url":"https://sp25.cs168.io/proj1/proj1b/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="preload" href="../../assets/css/just-the-docs-dark.css" as="style" />
+
+<!-- Intentionally duplicates the default theme stylesheet so there's a fallback when changing themes -->
+<link id="jtdThemeCSS" rel="stylesheet" href="../../assets/css/just-the-docs-default.css">
+
+<script>
+  /* Script to enable persistent dark mode. */
+
+  jtd.getTheme = function() {
+    var cssFileHref = (document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]')).getAttribute('href');
+    return cssFileHref.substring(cssFileHref.lastIndexOf('-') + 1, cssFileHref.length - 4);
+  }
+
+  jtd.setTheme = function(theme) {
+    var cssFile = document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]');
+    cssFile.setAttribute('href', cssFile.getAttribute('href').replace(jtd.getTheme(), theme));
+  }
+
+  let toggleDark = () => {
+    let setDark = jtd.getTheme() !== 'dark';
+    document.documentElement.setAttribute(
+      'data-theme',
+      setDark ? 'dark' : 'default',
+    );
+    jtd.setTheme(setDark ? 'dark' : 'default');
+    localStorage.setItem('darkMode', String(setDark));
+  };
+
+  if (localStorage.getItem('darkMode') === 'true') {
+    toggleDark();
+  }
+</script>
+
+<!-- Script for LaTeX rendering. -->
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script>
+function renderKaTeX() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true},
+    ],
+  });
+}
+</script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js" onload="renderKaTeX();"></script>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  <div class="side-bar">
+  <div class="site-header" role="banner">
+    <a href="../../index.html" class="site-title lh-tight">
+  CS 168 Spring 2025
+
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Toggle menu" aria-pressed="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div><nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="../../calendar/index.html" class="nav-list-link">Calendar</a></li><li class="nav-list-item"><a href="../../policies/index.html" class="nav-list-link">Policies</a></li><li class="nav-list-item"><a href="../../resources/index.html" class="nav-list-link">Resources</a></li><li class="nav-list-item"><a href="../../staff/index.html" class="nav-list-link">Staff</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="toggle items in Project 1: Traceroute category" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+    </button><a href="../index.html" class="nav-list-link">Project 1: Traceroute</a><ul class="nav-list"><li class="nav-list-item"><a href="../guide/index.html" class="nav-list-link">Traceroute Guide</a></li><li class="nav-list-item"><a href="../setup/index.html" class="nav-list-link">Project 1: Setup</a></li><li class="nav-list-item"><a href="../proj1a/index.html" class="nav-list-link">Project 1A: Basic Traceroute</a></li><li class="nav-list-item"><a href="index.html" class="nav-list-link">Project 1B: Traceroute Error Handling</a></li></ul></li><li class="nav-list-item"><a href="../../proj2/index.html" class="nav-list-link">Project 2: Routing</a></li><li class="nav-list-item"><a href="../../proj3/index.html" class="nav-list-link">Project 3: Transport</a></li><li class="nav-list-item"><a href="../../exam/index.html" class="nav-list-link">Exam Logistics</a></li></ul>
+
+  
+</nav>
+
+
+  
+  
+    <footer class="site-footer">
+      Report an <a href="https://dap.berkeley.edu/get-help/report-web-accessibility-issue">accessibility issue</a>.<br><br>
+
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    </footer>
+  
+</div>
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search CS 168 Spring 2025" aria-label="Search CS 168 Spring 2025" autocomplete="off">
+    <label for="search-input" class="search-label"><svg viewBox="0 0 24 24" class="search-icon"><use xlink:href="#svg-search"></use></svg></label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+    <nav aria-label="Auxiliary" class="aux-nav">
+  <ul class="aux-nav-list">
+    
+      <li class="aux-nav-list-item">
+        <a href="#" class="site-button"
+          
+        >
+          Dark Mode
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://textbook.cs168.io/" class="site-button"
+          
+        >
+          Textbook
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://edstem.org/us/courses/71907" class="site-button"
+          
+        >
+          Ed
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://oh.cs168.io/" class="site-button"
+          
+        >
+          OH Queue
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform" class="site-button"
+          
+        >
+          Extensions
+        </a>
+      </li>
+    
+  </ul>
+</nav>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-nav-list">
+    <li class="breadcrumb-nav-list-item"><a href="../index.html">Project 1: Traceroute</a></li>
+    <li class="breadcrumb-nav-list-item"><span>Project 1B: Traceroute Error Handling</span></li>
+  </ol>
+</nav>
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <div class="project">
+    <div class="content-container">
+        
+            <nav class="content-nav nav-list js-toc" aria-label="In-page navigation">
+                
+    <ul><li class="nav-list-item"><a href="#project-1b-traceroute-error-handling" class="nav-list-link">Project 1B: Traceroute Error Handling</a><ul><li class="nav-list-item"><a href="#project-overview" class="nav-list-link">Project Overview</a><ul><li class="nav-list-item"><a href="#breakdown" class="nav-list-link">Breakdown</a></li><li class="nav-list-item"><a href="#score" class="nav-list-link">Score</a></li><li class="nav-list-item"><a href="#tips-for-clean-code" class="nav-list-link">Tips for Clean Code</a></li><li class="nav-list-item"><a href="#testing-and-debugging" class="nav-list-link">Testing and Debugging</a></li></ul></li><li class="nav-list-item"><a href="#avoiding-unnecessary-timeouts" class="nav-list-link">Avoiding Unnecessary Timeouts</a><ul><li class="nav-list-item"><a href="#receiving-packets-avoiding-timeouts" class="nav-list-link">Receiving Packets: Avoiding Timeouts</a></li><li class="nav-list-item"><a href="#test-b1-avoiding-unnecessary-timeouts" class="nav-list-link">Test B1: Avoiding Unnecessary Timeouts</a></li><li class="nav-list-item"><a href="#tips" class="nav-list-link">Tips</a></li></ul></li><li class="nav-list-item"><a href="#handling-invalid-packets" class="nav-list-link">Handling Invalid Packets</a><ul><li class="nav-list-item"><a href="#test-b2-invalid-icmp-type" class="nav-list-link">Test B2: Invalid ICMP Type</a></li><li class="nav-list-item"><a href="#test-b3-invalid-icmp-code" class="nav-list-link">Test B3: Invalid ICMP Code</a></li><li class="nav-list-item"><a href="#test-b4-invalid-ip-protocol" class="nav-list-link">Test B4: Invalid IP Protocol</a></li><li class="nav-list-item"><a href="#test-b5-unparseable-response" class="nav-list-link">Test B5: Unparseable Response</a></li><li class="nav-list-item"><a href="#test-b6-truncated-buffer" class="nav-list-link">Test B6: Truncated Buffer</a></li><li class="nav-list-item"><a href="#test-b7-irrelevant-udp-response" class="nav-list-link">Test B7: Irrelevant UDP Response</a></li><li class="nav-list-item"><a href="#test-b8-ip-options" class="nav-list-link">Test B8: IP Options</a></li></ul></li><li class="nav-list-item"><a href="#packet-loss-and-missing-packets" class="nav-list-link">Packet Loss and Missing Packets</a><ul><li class="nav-list-item"><a href="#test-b9-router-loops" class="nav-list-link">Test B9: Router Loops</a></li><li class="nav-list-item"><a href="#test-b10-missing-host" class="nav-list-link">Test B10: Missing Host</a></li><li class="nav-list-item"><a href="#test-b11-silent-routers" class="nav-list-link">Test B11: Silent Routers</a></li><li class="nav-list-item"><a href="#test-b12-occasional-drops" class="nav-list-link">Test B12: Occasional Drops</a></li></ul></li><li class="nav-list-item"><a href="#duplicate-packets" class="nav-list-link">Duplicate Packets</a><ul><li class="nav-list-item"><a href="#test-b13-duplicate-responses" class="nav-list-link">Test B13: Duplicate Responses</a></li><li class="nav-list-item"><a href="#test-b14-duplicate-probes" class="nav-list-link">Test B14: Duplicate Probes</a></li><li class="nav-list-item"><a href="#test-b15-delayed-duplicates" class="nav-list-link">Test B15: Delayed Duplicates</a></li></ul></li><li class="nav-list-item"><a href="#response-from-wrong-traceroute" class="nav-list-link">Response from Wrong Traceroute</a><ul><li class="nav-list-item"><a href="#test-b16-irrelevant-ttl-response" class="nav-list-link">Test B16: Irrelevant TTL Response</a></li><li class="nav-list-item"><a href="#tips-1" class="nav-list-link">Tips</a></li></ul></li><li class="nav-list-item"><a href="#submission-and-grading" class="nav-list-link">Submission and Grading</a></li></ul></li></ul>
+    
+            </nav>
+        
+        <div class="content">
+<h1 id="project-1b-traceroute-error-handling">
+  
+  
+    <a href="#project-1b-traceroute-error-handling" class="anchor-heading" aria-labelledby="project-1b-traceroute-error-handling"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Project 1B: Traceroute Error Handling
+  
+  
+</h1>
+    
+
+<p>Project 1B picks up where you left off in Project 1A. You’ll continue working on the same <code class="language-plaintext highlighter-rouge">traceroute.py</code> file.</p>
+
+<p>In Project 1A, we assumed that the network works perfectly, but in real life, weird things can happen:</p>
+<ul>
+  <li>The network could have bugs that cause you to receive duplicate packets, or unrelated packets.</li>
+  <li>The network could also drop packets, or routers and hosts might refuse to send reply packets.</li>
+</ul>
+
+<p>In Project 1B, you’ll enhance your existing traceroute implementation to handle various errors that might occur in the network.</p>
+
+<p>You can work on this project alone, or with one partner. Reminder: <a href="../../policies/index.html">Our course policies page has a collaboration policy</a> that you must follow.</p>
+<h2 id="project-overview">
+  
+  
+    <a href="#project-overview" class="anchor-heading" aria-labelledby="project-overview"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Project Overview
+  
+  
+</h2>
+    
+<h3 id="breakdown">
+  
+  
+    <a href="#breakdown" class="anchor-heading" aria-labelledby="breakdown"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Breakdown
+  
+  
+</h3>
+    
+
+<p>In Project 1B, you can handle the errors in any order you want. We’ve roughly ordered them by difficulty, from easiest to hardest.</p>
+
+<p>We suggest reading through all of the errors before you start, and thinking carefully about your design to keep your code clean. If you think about every test individually, without seeing the bigger picture, you might fix one test and accidentally break a test you were previously passing.</p>
+<h3 id="score">
+  
+  
+    <a href="#score" class="anchor-heading" aria-labelledby="score"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Score
+  
+  
+</h3>
+    
+
+<p>Don’t stress about getting a perfect score on this project. Most tests can be passed if you carefully follow the spec, but a few tests are intentionally quite difficult to pass.</p>
+
+<p>For reference, here is the distribution of grades from Spring 2024 (it was out of 105 points instead of 100 in that semester):</p>
+
+<p><img src="../../assets/projects/proj1/sp24-traceroute-distribution.png" width="1200px" alt="Minimum is 0/105, maximum is 105/105, mean is 93.33/105, median is 100/105, standard deviation is 17.75" /></p>
+<h3 id="tips-for-clean-code">
+  
+  
+    <a href="#tips-for-clean-code" class="anchor-heading" aria-labelledby="tips-for-clean-code"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Tips for Clean Code
+  
+  
+</h3>
+    
+
+<p>This project doesn’t require a lot of code to complete. The staff solution is 100-200 lines long.</p>
+
+<p>However, a clean, concise implementation requires thinking carefully about your design before you start coding. If your code is gross, we won’t look at it, and we’ll tell you to clean it up first.</p>
+
+<ul>
+  <li>Don’t guess-and-check. If you just try stuff and see if it works, you’ll probably waste a bunch of time. Make sure that you deeply understand what every line of code is doing.</li>
+  <li>Clean up your code as you go. Often, if you refactor your code to make it more readable, whatever bug you’re stuck on will pop out at you.</li>
+  <li>Don’t write highly-nested code. Often, in network programming, we have to check several conditions for an error before processing a packet. This is gross and hard to debug:
+    <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="k">def</span> <span class="nf">morning_routine</span><span class="p">():</span>
+      <span class="k">if</span> <span class="n">condition1</span><span class="p">:</span>
+          <span class="k">if</span> <span class="n">condition2</span><span class="p">:</span>
+              <span class="k">if</span> <span class="n">condition3</span><span class="p">:</span>
+                  <span class="k">if</span> <span class="n">condition4</span><span class="p">:</span>
+                      <span class="n">take_shower</span><span class="p">()</span>
+
+      <span class="n">put_on_clothes</span><span class="p">()</span>
+</code></pre></div>    </div>
+  </li>
+  <li>Instead, something like this is much better. On a related note, helper functions will be very helpful for cleaning up your code. My solution uses 2 helper functions, and other solutions use even more.
+    <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="k">def</span> <span class="nf">morning_routine</span><span class="p">():</span>
+      <span class="n">take_shower_helper</span><span class="p">()</span>
+      <span class="n">put_on_clothes</span><span class="p">()</span>
+
+  <span class="k">def</span> <span class="nf">take_shower_helper</span><span class="p">():</span>
+      <span class="k">if</span> <span class="ow">not</span> <span class="n">condition1</span><span class="p">:</span>
+          <span class="k">return</span>
+
+      <span class="k">if</span> <span class="ow">not</span> <span class="n">condition2</span><span class="p">:</span>
+          <span class="k">return</span>
+
+      <span class="k">if</span> <span class="ow">not</span> <span class="n">condition3</span><span class="p">:</span>
+          <span class="k">return</span>
+
+      <span class="k">if</span> <span class="ow">not</span> <span class="n">condition4</span><span class="p">:</span>
+          <span class="k">return</span>
+
+      <span class="n">take_shower</span><span class="p">()</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+<h3 id="testing-and-debugging">
+  
+  
+    <a href="#testing-and-debugging" class="anchor-heading" aria-labelledby="testing-and-debugging"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>For most of Project 1B, the main way to check your implementation will be to submit your code to Gradescope.</p>
+
+<p>Unfortunately, in network programming, there are many situations that can be extremely difficult or reproduce locally. As a result, in real-world network programming, you will often be in a situation where the only path to figuring a bug out, is to take a step back, read your code carefully, trace what it does in your head, and think through how that code could produce the problems you’re encountering.</p>
+
+<p>I want to stress, I know this is hard and even painful at times, but if you take the time to do this, it will save you time.</p>
+
+<p>Remember to keep the coding tips in mind. If your code is unreadable, you’ll have a harder time finding any bugs.</p>
+<h2 id="avoiding-unnecessary-timeouts">
+  
+  
+    <a href="#avoiding-unnecessary-timeouts" class="anchor-heading" aria-labelledby="avoiding-unnecessary-timeouts"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Avoiding Unnecessary Timeouts
+  
+  
+</h2>
+    
+<h3 id="receiving-packets-avoiding-timeouts">
+  
+  
+    <a href="#receiving-packets-avoiding-timeouts" class="anchor-heading" aria-labelledby="receiving-packets-avoiding-timeouts"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Receiving Packets: Avoiding Timeouts
+  
+  
+</h3>
+    
+
+<p>Recall our code for receiving packets:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">if</span> <span class="n">recvsock</span><span class="p">.</span><span class="n">recv_select</span><span class="p">():</span>  <span class="c1"># Check if there's a packet to process.
+</span>    <span class="n">buf</span><span class="p">,</span> <span class="n">address</span> <span class="o">=</span> <span class="n">recvsock</span><span class="p">.</span><span class="n">recvfrom</span><span class="p">()</span>  <span class="c1"># Receive the packet.
+</span></code></pre></div></div>
+
+<p>As you modify your code, you’ll need to be careful about unnecessary timeouts with <code class="language-plaintext highlighter-rouge">recv_select</code>, because they will slow down your code.</p>
+
+<p>For example, if you use this code to receive two packets, the third call to <code class="language-plaintext highlighter-rouge">recv_select</code> will always timeout (because there’s no third packet to receive):</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">read_two_packets_slow</span><span class="p">():</span>
+    <span class="k">while</span> <span class="n">recvsock</span><span class="p">.</span><span class="n">recv_select</span><span class="p">():</span>
+        <span class="n">recvsock</span><span class="p">.</span><span class="n">recvfrom</span><span class="p">()</span>
+</code></pre></div></div>
+
+<p>By contrast, in this code, both calls to <code class="language-plaintext highlighter-rouge">recv_select</code> returns True (corresponding to the two packets you receive), and there are no timeouts:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">readtwo_packets_fast</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">recvsock</span><span class="p">.</span><span class="n">recv_select</span><span class="p">():</span>
+        <span class="n">recvsock</span><span class="p">.</span><span class="n">recvfrom</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">recvsock</span><span class="p">.</span><span class="n">recv_select</span><span class="p">():</span>
+        <span class="n">recvsock</span><span class="p">.</span><span class="n">recvfrom</span><span class="p">()</span>
+</code></pre></div></div>
+<h3 id="test-b1-avoiding-unnecessary-timeouts">
+  
+  
+    <a href="#test-b1-avoiding-unnecessary-timeouts" class="anchor-heading" aria-labelledby="test-b1-avoiding-unnecessary-timeouts"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B1: Avoiding Unnecessary Timeouts
+  
+  
+</h3>
+    
+
+<p>This test runs traceroute on a simple topology, with no packet drops or other errors (similar to Test Random Traceroute from Project 1A).</p>
+
+<p>The test checks that your code does not time out on a call to <code class="language-plaintext highlighter-rouge">recv_select</code> in this simple case.</p>
+
+<p>Instead, all calls to <code class="language-plaintext highlighter-rouge">recv_select</code> must return True due to packet reception.</p>
+<h3 id="tips">
+  
+  
+    <a href="#tips" class="anchor-heading" aria-labelledby="tips"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Tips
+  
+  
+</h3>
+    
+
+<p>Your Project 1A implementation might already be passing this test. However, as you implement more features in Project 1B, your changes might start causing this test to fail. We suggest keeping this test in mind as you work through the project.</p>
+
+<p>Usually, if you’re failing this test, it’s because you’re attempting to drain the entire receive queue (like the whlie loop above) before moving on to the next TTL. This technically works, but will be very slow.</p>
+
+<p>Instead, you need to move to the next TTL after you’ve received the three responses to the three probes you’ve sent.</p>
+<h2 id="handling-invalid-packets">
+  
+  
+    <a href="#handling-invalid-packets" class="anchor-heading" aria-labelledby="handling-invalid-packets"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Handling Invalid Packets
+  
+  
+</h2>
+    
+
+<p>These tests check that your code ignores invalid packets, without crashing.</p>
+
+<p>Each of the tests in this section follows the same structure:</p>
+
+<p><img src="../../assets/projects/proj1/single-path.svg" width="600px" alt="Topology: Your Computer to 2.2.2.2 to 3.3.3.3 to 4.4.4.4 (Destination)" /></p>
+
+<p>First run: 3.3.3.3 generates the invalid packet to the first two probes it receives.</p>
+<ul>
+  <li>Input destination: <code class="language-plaintext highlighter-rouge">"4.4.4.4"</code></li>
+  <li>Expected output: <code class="language-plaintext highlighter-rouge">[["2.2.2.2"], ["3.3.3.3"], ["4.4.4.4"]]</code></li>
+</ul>
+
+<p>Second run: 3.3.3.3 generates the invalid packet to all three probes it receives.</p>
+<ul>
+  <li>Input destination: <code class="language-plaintext highlighter-rouge">"4.4.4.4"</code></li>
+  <li>Expected output: <code class="language-plaintext highlighter-rouge">[["2.2.2.2"], [], ["4.4.4.4"]]</code></li>
+</ul>
+<h3 id="test-b2-invalid-icmp-type">
+  
+  
+    <a href="#test-b2-invalid-icmp-type" class="anchor-heading" aria-labelledby="test-b2-invalid-icmp-type"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B2: Invalid ICMP Type
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Easy</em></p>
+
+<p>If you receive an ICMP response packet whose error type is not “time exceeded” or “destination unreachable,” you should ignore the packet.</p>
+
+<p>This could happen if, for example, your computer ran the <code class="language-plaintext highlighter-rouge">ping</code> utility (which uses a different ICMP error type) before running traceroute, and a badly delayed packet from <code class="language-plaintext highlighter-rouge">ping</code> arrives during your traceroute. Whatever the reason, these responses should be ignored.</p>
+<h3 id="test-b3-invalid-icmp-code">
+  
+  
+    <a href="#test-b3-invalid-icmp-code" class="anchor-heading" aria-labelledby="test-b3-invalid-icmp-code"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B3: Invalid ICMP Code
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Easy</em></p>
+
+<p>If you receive an ICMP response packet where the error type is “time exceeded,” but the error code is not “TTL exceeded in transit,” you should ignore the packet.</p>
+<h3 id="test-b4-invalid-ip-protocol">
+  
+  
+    <a href="#test-b4-invalid-ip-protocol" class="anchor-heading" aria-labelledby="test-b4-invalid-ip-protocol"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B4: Invalid IP Protocol
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Easy</em></p>
+
+<p>If you receive an ICMP response, but the IP protocol header field is something that’s not ICMP, you should ignore the packet.</p>
+
+<p>This could happen if, for example, the network corrupts the packet, or there was a bug in your operating system.</p>
+<h3 id="test-b5-unparseable-response">
+  
+  
+    <a href="#test-b5-unparseable-response" class="anchor-heading" aria-labelledby="test-b5-unparseable-response"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B5: Unparseable Response
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Easy</em></p>
+
+<p>If you receive an IPv4 packet with garbage as the IPv4 payload, you should ignore the packet.</p>
+<h3 id="test-b6-truncated-buffer">
+  
+  
+    <a href="#test-b6-truncated-buffer" class="anchor-heading" aria-labelledby="test-b6-truncated-buffer"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B6: Truncated Buffer
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Easy</em></p>
+
+<p>If you receive an IPv4 packet that’s too short (later bytes are missing), your code should detect the problem and ignore the packets without crashing.</p>
+<h3 id="test-b7-irrelevant-udp-response">
+  
+  
+    <a href="#test-b7-irrelevant-udp-response" class="anchor-heading" aria-labelledby="test-b7-irrelevant-udp-response"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B7: Irrelevant UDP Response
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Medium</em></p>
+
+<p>If you receive a UDP packet from a router, instead of an ICMP “time exceeded” packet, you should ignore the packet.</p>
+<h3 id="test-b8-ip-options">
+  
+  
+    <a href="#test-b8-ip-options" class="anchor-heading" aria-labelledby="test-b8-ip-options"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B8: IP Options
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Medium</em></p>
+
+<p>If you receive an IP packet with a non-empty Options field (length of the header is now &gt;20 bytes), your code should ignore the options, but otherwise process the packet as normal.</p>
+<h2 id="packet-loss-and-missing-packets">
+  
+  
+    <a href="#packet-loss-and-missing-packets" class="anchor-heading" aria-labelledby="packet-loss-and-missing-packets"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Packet Loss and Missing Packets
+  
+  
+</h2>
+    
+
+<p>These tests check that your code handles packets getting dropped in the network, or hosts/routers refusing to send a reply, or packets getting lost in the network.</p>
+<h3 id="test-b9-router-loops">
+  
+  
+    <a href="#test-b9-router-loops" class="anchor-heading" aria-labelledby="test-b9-router-loops"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B9: Router Loops
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Easy</em></p>
+
+<p>If routers are buggy, the path to the destination might include a loop. No matter how high you set the TTL, packets to the destination will always get trapped in this loop until their TTL expires.</p>
+
+<p>This test simulates a topology with a routing loop. Your code should return the routers in the loop over and over again, until you reach the maximum TTL and return (without ever seeing the destination).</p>
+
+<p><img src="../../assets/projects/proj1/routing-loop.svg" width="750px" alt="Topology: Your Computer to 1.1.1.1 to 2.2.2.2 to 3.3.3.3 to 4.4.4.4 to 3.3.3.3, creating a loop between 3.3.3.3. Destination (5.5.5.5) never reachable." /></p>
+
+<p>Input destination: <code class="language-plaintext highlighter-rouge">"5.5.5.5"</code></p>
+
+<p>Expected output: <code class="language-plaintext highlighter-rouge">[["2.2.2.2"], ["3.3.3.3"], ["4.4.4.4"], ["3.3.3.3"], ["4.4.4.4"], ... ]</code></p>
+
+<p><code class="language-plaintext highlighter-rouge">["3.3.3.3"]</code> and <code class="language-plaintext highlighter-rouge">["4.4.4.4"]</code> should repeat until we hit the maximum TTL of 30.</p>
+<h3 id="test-b10-missing-host">
+  
+  
+    <a href="#test-b10-missing-host" class="anchor-heading" aria-labelledby="test-b10-missing-host"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B10: Missing Host
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Medium</em></p>
+
+<p>Sometimes, the destination IP won’t answer your traceroute probe. This could be because:</p>
+<ul>
+  <li>The destination IP doesn’t exist.</li>
+  <li>The destination machine is configured to not reply to traceroute probes.</li>
+  <li>Along the path to the destination, there’s a network firewall that drops your traceroute probe packet.</li>
+</ul>
+
+<p>This test simulates a topology where the destination doesn’t exist. Your code should keep sending probes until you reach the maximum TTL and return (without ever seeing the destination).</p>
+
+<p><img src="../../assets/projects/proj1/single-path.svg" width="600px" alt="Topology: Your Computer to 2.2.2.2 to 3.3.3.3 to 4.4.4.4 (Destination)" /></p>
+
+<p>Input destination: <code class="language-plaintext highlighter-rouge">"5.5.5.5"</code> (doesn’t exist)</p>
+
+<p>Expected output: <code class="language-plaintext highlighter-rouge">[["2.2.2.2"], ["3.3.3.3"], ["4.4.4.4"], [], [], [], ... ]</code></p>
+
+<p>Any traceroute probe that reaches 4.4.4.4 gets dropped, so the return value should have empty lists for all TTLs from 4 to 30.</p>
+<h3 id="test-b11-silent-routers">
+  
+  
+    <a href="#test-b11-silent-routers" class="anchor-heading" aria-labelledby="test-b11-silent-routers"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B11: Silent Routers
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Medium</em></p>
+
+<p>Some routers on the Internet won’t respond to traceroute probes at all, for various reasons.</p>
+
+<p>This test simulates a router that refuses to respond to traceroute probes.</p>
+
+<p><img src="../../assets/projects/proj1/single-path.svg" width="600px" alt="Topology: Your Computer to 2.2.2.2 to 3.3.3.3 to 4.4.4.4 (Destination)" /></p>
+
+<p>Input destination: <code class="language-plaintext highlighter-rouge">"4.4.4.4"</code></p>
+
+<p>Expected output: <code class="language-plaintext highlighter-rouge">[["2.2.2.2"], [], ["4.4.4.4"]]</code></p>
+
+<p>Router 3.3.3.3 stays silent the entire time, and does not respond to your traceroute probes.</p>
+<h3 id="test-b12-occasional-drops">
+  
+  
+    <a href="#test-b12-occasional-drops" class="anchor-heading" aria-labelledby="test-b12-occasional-drops"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B12: Occasional Drops
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Easy (after finishing the previous test)</em></p>
+
+<p>Sometimes, packets on the Internet get dropped.</p>
+
+<p>This test simulates packets getting dropped. From your code’s perspective, it’s basically the same as if the router refused to respond to ICMP probes.</p>
+
+<p><img src="../../assets/projects/proj1/single-path.svg" width="600px" alt="Topology: Your Computer to 2.2.2.2 to 3.3.3.3 to 4.4.4.4 (Destination)" /></p>
+
+<p>First run: The first two probes with TTL 2 (aimed at 3.3.3.3) get dropped before reaching 3.3.3.3.</p>
+<ul>
+  <li>Input destination: <code class="language-plaintext highlighter-rouge">"4.4.4.4"</code></li>
+  <li>Expected output: <code class="language-plaintext highlighter-rouge">[["2.2.2.2"], ["3.3.3.3"], ["4.4.4.4"]]</code></li>
+</ul>
+
+<p>Second run: All probes with TTL 2 (aimed at 3.3.3.3) get dropped before reaching 3.3.3.3.</p>
+<ul>
+  <li>Input destination: <code class="language-plaintext highlighter-rouge">"4.4.4.4"</code></li>
+  <li>Expected output: <code class="language-plaintext highlighter-rouge">[["2.2.2.2"], [], ["4.4.4.4"]]</code></li>
+</ul>
+<h2 id="duplicate-packets">
+  
+  
+    <a href="#duplicate-packets" class="anchor-heading" aria-labelledby="duplicate-packets"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Duplicate Packets
+  
+  
+</h2>
+    
+
+<p>These tests check that your code correctly ignores duplicate packets, and responses to duplicate packets.</p>
+
+<p>Each of the tests in this section follows the same structure:</p>
+
+<p><img src="../../assets/projects/proj1/single-path.svg" width="600px" alt="Topology: Your Computer to 2.2.2.2 to 3.3.3.3 to 4.4.4.4 (Destination)" /></p>
+
+<p>Input destination: <code class="language-plaintext highlighter-rouge">"4.4.4.4"</code></p>
+
+<p>Expected output: <code class="language-plaintext highlighter-rouge">[["2.2.2.2"], ["3.3.3.3"], ["4.4.4.4"]]</code></p>
+
+<p>Any duplicate packets, or responses to duplicate packets, should be ignored.</p>
+<h3 id="test-b13-duplicate-responses">
+  
+  
+    <a href="#test-b13-duplicate-responses" class="anchor-heading" aria-labelledby="test-b13-duplicate-responses"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B13: Duplicate Responses
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Hard</em></p>
+
+<p>Sometimes, you’ll send one packet, but the response will get duplicated. You should ignore the duplicate response.</p>
+
+<p>In this test, when you send a probe with TTL 2 (aimed at 3.3.3.3), the reply from 3.3.3.3 gets duplicated in transit.</p>
+<h3 id="test-b14-duplicate-probes">
+  
+  
+    <a href="#test-b14-duplicate-probes" class="anchor-heading" aria-labelledby="test-b14-duplicate-probes"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B14: Duplicate Probes
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Hard</em></p>
+
+<p>Sometimes, you’ll send one packet, and the packet you send gets duplicated. This causes the router to receive two copies of your packet, and reply twice. You should ignore the second reply.</p>
+
+<p>In this test, when you send a probe with TTL 2 (aimed at 3.3.3.3), the probe gets duplicated. This causes 3.3.3.3 to generate multiple ICMP responses.</p>
+<h3 id="test-b15-delayed-duplicates">
+  
+  
+    <a href="#test-b15-delayed-duplicates" class="anchor-heading" aria-labelledby="test-b15-delayed-duplicates"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B15: Delayed Duplicates
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Hard</em></p>
+
+<p>Sometimes, packets (probes or responses) can be duplicated <em>and</em> badly delayed.</p>
+
+<p>As a result, when sending a probe aimed at 3.3.3.3, you may get a duplicate response from a previous probe aimed at 2.2.2.2.</p>
+
+<p>Or, when sending a probe aimed 2.2.2.2, that probe might be duplicated. Later, when you send a probe aimed at 3.3.3.3, you might get a response from the duplicate probe aimed at 2.2.2.2.</p>
+
+<p>In this test, probes and responses may be duplicated and badly-delayed in transit. This may cause the response probe from any particular router to be preceded by duplicate responses from previous routers, or responses to duplicate probes to previous routers.</p>
+<h2 id="response-from-wrong-traceroute">
+  
+  
+    <a href="#response-from-wrong-traceroute" class="anchor-heading" aria-labelledby="response-from-wrong-traceroute"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Response from Wrong Traceroute
+  
+  
+</h2>
+    
+<h3 id="test-b16-irrelevant-ttl-response">
+  
+  
+    <a href="#test-b16-irrelevant-ttl-response" class="anchor-heading" aria-labelledby="test-b16-irrelevant-ttl-response"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Test B16: Irrelevant TTL Response
+  
+  
+</h3>
+    
+
+<p><em>Estimated difficulty: Hard</em></p>
+
+<p>If you receive a valid ICMP time exceeded packet, but the packet was generated in response to a probe to a different destination that your code did not send, you should ignore the packet.</p>
+
+<p>This could happen if, for example, a packet from a previous run of traceroute for a different destination is badly-delayed and picked up by this run of traceroute instead.</p>
+
+<p><img src="../../assets/projects/proj1/single-path.svg" width="600px" alt="Topology: Your Computer to 2.2.2.2 to 3.3.3.3 to 4.4.4.4 (Destination)" /></p>
+
+<p>First run: 3.3.3.3 generates the invalid packet to the first two probes it receives.</p>
+<ul>
+  <li>Input destination: <code class="language-plaintext highlighter-rouge">"4.4.4.4"</code></li>
+  <li>Expected output: <code class="language-plaintext highlighter-rouge">[["2.2.2.2"], ["3.3.3.3"], ["4.4.4.4"]]</code></li>
+</ul>
+
+<p>Second run: 3.3.3.3 generates the invalid packet to all three probes it receives.</p>
+<ul>
+  <li>Input destination: <code class="language-plaintext highlighter-rouge">"4.4.4.4"</code></li>
+  <li>Expected output: <code class="language-plaintext highlighter-rouge">[["2.2.2.2"], [], ["4.4.4.4"]]</code></li>
+</ul>
+<h3 id="tips-1">
+  
+  
+    <a href="#tips-1" class="anchor-heading" aria-labelledby="tips-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Tips
+  
+  
+</h3>
+    
+
+<p>First off, the duplicate packet and wrong traceroute tests are the hardest tests in the project. If you have other tests you aren’t passing yet, I would highly recommend focusing on those first.</p>
+
+<p>At a conceptual level, what you need to do here is fairly simple. When working at TTL=x, if you receive an ICMP Time Exceeded packet, you need to know if it was generated in response to a probe you sent at TTL=x.</p>
+
+<p>Figuring out how to do this requires a significant conceptual leap which, if you’re stuck, you probably haven’t had yet. This is not something where you can just tweak a for loop, or add a try-catch, or move an if statement and stumble onto the solution.</p>
+
+<p>The solution doesn’t require huge amounts of code, but it does require a solid understanding of the underlying concepts as well as some additional insights.</p>
+
+<p>Of course, this leads to the question, how do we have this conceptual leap?</p>
+
+<p>Some activities that may help you get unstuck include:</p>
+
+<ul>
+  <li>Re-read the spec carefully. There are details and hints that may point you in the right direction.</li>
+  <li>Re-read all comments provided in the starter code carefully. There are hints embedded in there that may help.</li>
+  <li>Make sure you fully understand what’s included in the ICMP response packets.</li>
+  <li>Check out some of the resources linked in the traceroute guide.</li>
+  <li>Check out some of the professional traceroute implementations.</li>
+</ul>
+
+<p>If you work through those suggestions and pair that effort with a significant dose of careful thought, you greatly increase your likelihood of figuring it out. Unfortunately, this process will require you to slow down, do some significant research, and think. There’s not really a shortcut here.</p>
+
+<p><strong>Added Sep 19, 2024</strong>: If you’re having trouble with detecting duplicate responses, here are some common bugs that we’ve noticed.</p>
+
+<ul>
+  <li>
+    <p>Make sure that you don’t leave duplicates waiting in the receive queue. Here’s an example:</p>
+
+    <p>If you send 3 packets, and they’re all duplicated, you get 6 responses back. These 6 responses sit in the receive queue, waiting for you to process them.</p>
+
+    <p>If you only process 3 of the 6 responses before moving on to the next TTL, then at the next TTL, you end up processing the remaining 3 responses.</p>
+
+    <p>This often causes your output to have an extra entry at the duplicated TTL. For example, if we expect:</p>
+
+    <p><code class="language-plaintext highlighter-rouge">[[2.2.2.2], [3.3.3.3], [4.4.4.4]]</code></p>
+
+    <p>This bug may cause you to instead output something like this:</p>
+
+    <p><code class="language-plaintext highlighter-rouge">[[2.2.2.2], [3.3.3.3], [3.3.3.3], [4.4.4.4]]</code></p>
+
+    <p><code class="language-plaintext highlighter-rouge">[[2.2.2.2], [3.3.3.3], [], [4.4.4.4]]</code></p>
+  </li>
+  <li>
+    <p>Remember that timeouts are okay if the network has errors (e.g. duplicated, dropped, or corrupted packets). Test B1 is specifically checking that your code does not time out when the network has no errors (i.e. you receive one response per probe).</p>
+
+    <p>In other words, at a given TTL, if you receive 3 unique responses to your 3 probes, you can move on to the next TTL without receiving any further packets (which would likely time out).</p>
+
+    <p>However, if you receive a duplicate response, you can continue receiving responses to help drain the queue before moving on to the next TTL.</p>
+  </li>
+</ul>
+
+<p>There are many different ways to solve these bugs, depending on how you designed the rest of your code. As mentioned above, there usually isn’t a one-line tweak that you can do to fix these bugs, and you may need to do some deep thinking and redesigning to deal with these bugs.</p>
+<h2 id="submission-and-grading">
+  
+  
+    <a href="#submission-and-grading" class="anchor-heading" aria-labelledby="submission-and-grading"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Submission and Grading
+  
+  
+</h2>
+    
+
+<p>Congratulations! Your traceroute is now robust to all sorts of weird network errors.</p>
+
+<p>To submit Project 1B, submit only the <code class="language-plaintext highlighter-rouge">traceroute.py</code> file to the Project 1B autograder on Gradescope.</p>
+
+<p>As long as you followed the academic integrity policies, the score you see on Gradescope is your final score for Project 1B (no hidden tests).</p>
+
+</div>
+    </div>
+</div>
+
+          
+
+          
+        </main>
+        
+
+  <hr>
+  <footer>
+    
+
+    <script>
+(function() {
+  var navList = document.querySelector('.aux-nav-list');
+  if (!navList || !navList.firstElementChild) return;
+  var darkToggle = navList.firstElementChild;
+  darkToggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    toggleDark();
+  });
+})();
+</script>
+
+<script src="../../assets/js/jquery.min.js"></script>
+<!--
+June 2024 - looks like the copy button got merged, bless
+https://just-the-docs.com/docs/ui-components/code/#copy-button
+
+<script src="/assets/js/clipboard.min.js"></script>
+<script>
+// adapted from https://stackoverflow.com/a/48078807/1217368
+// Waiting for https://github.com/just-the-docs/just-the-docs/pull/945
+$(document).ready(function () {
+  $('pre.highlight').each(function (i) {
+    // create an id for the current code section
+    var currentId = 'codeBlock' + i
+
+    // find the code section and add the id to it
+    var codeSection = $(this).find('code')
+    codeSection.attr('id', currentId)
+
+    // now create the button, setting the clipboard target to the id
+    var btn = document.createElement('a')
+    btn.setAttribute('type', 'btn')
+    btn.setAttribute('class', 'badge badge-light btn-copy-code')
+    btn.setAttribute('data-clipboard-target', '#' + currentId)
+    btn.innerHTML = '<i class="fal fa-copy"></i> Copy'
+    $(this).after(btn)
+  })
+
+  new ClipboardJS('.btn-copy-code')
+})
+</script>
+-->
+
+<script src="../../assets/js/tocbot.min.js"></script>
+<script>
+// Tries to mirror the HTML TOC
+tocbot.init({
+  tocSelector: '.js-toc',
+  contentSelector: '.main-content',
+  headingSelector: 'h2, h3',
+  ignoreSelector: '.no_toc',
+  hasInnerContainers: true,
+  linkClass: 'nav-list-link',
+  activeLinkClass: 'active',
+  listClass: 'nav-list',
+  listItemClass: 'nav-list-item',
+  activeListItemClass: 'active',
+  collapseDepth: 3,
+  scrollSmooth: false,
+});
+</script>
+
+
+    
+  </footer>
+
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+
+<!-- Mirrored from sp25.cs168.io/proj1/proj1b/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 19 Nov 2025 23:51:44 GMT -->
+</html>
+

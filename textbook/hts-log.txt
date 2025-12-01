@@ -1,0 +1,48 @@
+HTTrack3.49-5 launched on Thu, 20 Nov 2025 08:18:08 at https://textbook.cs168.io/
+(httrack https://textbook.cs168.io/ )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+08:29:51	Warning: 	Retry after error -5 (error:00000005:lib(0)::reason(5)) at link https://textbook.cs168.io/applications/http.html (from https://textbook.cs168.io/)
+08:29:51	Warning: 	Retry after error -4 (No data (connection closed)) at link https://textbook.cs168.io/end-to-end/ethernet.html (from https://textbook.cs168.io/)
+08:29:51	Warning: 	Retry after error -4 (No data (connection closed)) at link https://textbook.cs168.io/end-to-end/l2-routing.html (from https://textbook.cs168.io/)
+08:42:53	Warning: 	Retry after error -4 (Incorrect length (196608 Bytes, 247404 expected)) at link https://textbook.cs168.io/assets/intro/1-36-ports.png (from https://textbook.cs168.io/intro/architecture.html)
+08:42:54	Warning: 	Retry after error -4 (Incorrect length (147456 Bytes, 570887 expected)) at link https://textbook.cs168.io/assets/intro/1-37-logical-physical-port.png (from https://textbook.cs168.io/intro/architecture.html)
+08:42:57	Warning: 	Retry after error -5 (error:00000005:lib(0)::reason(5)) at link https://textbook.cs168.io/assets/intro/1-38-layers-in-os1.png (from https://textbook.cs168.io/intro/architecture.html)
+08:42:59	Warning: 	Retry after error -4 (No data (connection closed)) at link https://textbook.cs168.io/assets/intro/1-39-layers-in-os2.png (from https://textbook.cs168.io/intro/architecture.html)
+08:43:01	Warning: 	Retry after error -4 (Incorrect length (196608 Bytes, 515842 expected)) at link https://textbook.cs168.io/assets/routing/2-113-ipv6-2.png (from https://textbook.cs168.io/routing/addressing.html)
+08:43:03	Warning: 	Retry after error -4 (Incorrect length (114688 Bytes, 251979 expected)) at link https://textbook.cs168.io/assets/routing/2-118-router1.png (from https://textbook.cs168.io/routing/router.html)
+08:43:05	Warning: 	Retry after error -5 (error:00000005:lib(0)::reason(5)) at link https://textbook.cs168.io/assets/routing/2-120-router3.png (from https://textbook.cs168.io/routing/router.html)
+08:43:07	Warning: 	Retry after error -4 (No data (connection closed)) at link https://textbook.cs168.io/assets/routing/2-121-router4.png (from https://textbook.cs168.io/routing/router.html)
+08:44:11	Warning: 	Retry after error -4 (Incorrect length (114688 Bytes, 386061 expected)) at link https://textbook.cs168.io/assets/datacenter/6-010-rack2.png (from https://textbook.cs168.io/datacenter/topology.html)
+08:44:13	Warning: 	Retry after error -4 (No data (connection closed)) at link https://textbook.cs168.io/assets/datacenter/6-032-fct-chart2.png (from https://textbook.cs168.io/datacenter/datacenter-cc.html)
+08:44:14	Warning: 	Retry after error -4 (No data (connection closed)) at link https://textbook.cs168.io/assets/datacenter/6-033-dcrouting1.png (from https://textbook.cs168.io/datacenter/datacenter-routing.html)
+08:44:15	Warning: 	Retry after error -4 (Incorrect length (49152 Bytes, 73612 expected)) at link https://textbook.cs168.io/assets/datacenter/6-037-ecmp3.png (from https://textbook.cs168.io/datacenter/datacenter-routing.html)
+08:44:16	Warning: 	Retry after error -4 (Incorrect length (80686 Bytes, 97135 expected)) at link https://textbook.cs168.io/assets/datacenter/6-040-ecmp6.png (from https://textbook.cs168.io/datacenter/datacenter-routing.html)
+08:44:17	Warning: 	Retry after error -4 (Incorrect length (49152 Bytes, 122020 expected)) at link https://textbook.cs168.io/assets/datacenter/6-041-ecmp7.png (from https://textbook.cs168.io/datacenter/datacenter-routing.html)
+08:44:18	Warning: 	Retry after error -4 (Incorrect length (0 Bytes, 337231 expected)) at link https://textbook.cs168.io/assets/datacenter/6-042-dc-addressing.png (from https://textbook.cs168.io/datacenter/datacenter-addressing.html)
+08:44:19	Warning: 	Retry after error -4 (Incorrect length (81920 Bytes, 113032 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-014-single-path.png (from https://textbook.cs168.io/beyond-client-server/dvmrp.html)
+08:44:20	Warning: 	Retry after error -4 (Incorrect length (49152 Bytes, 76603 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-016-multicast-trees.png (from https://textbook.cs168.io/beyond-client-server/dvmrp.html)
+08:44:21	Warning: 	Retry after error -4 (Incorrect length (31529 Bytes, 269850 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-017-learning-parents.png (from https://textbook.cs168.io/beyond-client-server/dvmrp.html)
+08:44:23	Warning: 	Retry after error -5 (error:00000005:lib(0)::reason(5)) at link https://textbook.cs168.io/assets/beyond-client-server/7-018-learning-children.png (from https://textbook.cs168.io/beyond-client-server/dvmrp.html)
+08:44:24	Warning: 	Retry after error -4 (Incorrect length (45170 Bytes, 138310 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-060-underlay-2.png (from https://textbook.cs168.io/beyond-client-server/overlay-multicast.html)
+08:44:25	Warning: 	Retry after error -4 (Incorrect length (67048 Bytes, 104629 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-061-stretch.png (from https://textbook.cs168.io/beyond-client-server/overlay-multicast.html)
+08:44:27	Warning: 	Retry after error -4 (Incorrect length (16384 Bytes, 99195 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-062-ai-model.png (from https://textbook.cs168.io/beyond-client-server/collective-operations.html)
+08:44:27	Warning: 	Retry after error -5 (error:00000005:lib(0)::reason(5)) at link https://textbook.cs168.io/assets/beyond-client-server/7-063-distributed-1.png (from https://textbook.cs168.io/beyond-client-server/collective-operations.html)
+08:44:28	Warning: 	Retry after error -4 (Incorrect length (49152 Bytes, 188471 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-075-reduce.png (from https://textbook.cs168.io/beyond-client-server/collective-operations.html)
+08:44:28	Warning: 	Retry after error -4 (Incorrect length (229376 Bytes, 265643 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-078-duals-1.png (from https://textbook.cs168.io/beyond-client-server/collective-operations.html)
+08:44:29	Warning: 	Retry after error -4 (Incorrect length (65536 Bytes, 274345 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-080-duals-3.png (from https://textbook.cs168.io/beyond-client-server/collective-operations.html)
+08:44:32	Warning: 	Retry after error -5 (error:00000005:lib(0)::reason(5)) at link https://textbook.cs168.io/assets/beyond-client-server/7-081-composition.png (from https://textbook.cs168.io/beyond-client-server/collective-operations.html)
+08:44:34	Warning: 	Retry after error -4 (Incorrect length (158040 Bytes, 259031 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-095-tree-7.png (from https://textbook.cs168.io/beyond-client-server/collective-implementations.html)
+08:44:35	Warning: 	Retry after error -4 (Incorrect length (98304 Bytes, 151251 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-096-naive-ring-1.png (from https://textbook.cs168.io/beyond-client-server/collective-implementations.html)
+08:44:36	Warning: 	Retry after error -4 (Incorrect length (81920 Bytes, 142750 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-097-naive-ring-2.png (from https://textbook.cs168.io/beyond-client-server/collective-implementations.html)
+08:44:37	Warning: 	Retry after error -5 (error:00000005:lib(0)::reason(5)) at link https://textbook.cs168.io/assets/beyond-client-server/7-098-naive-ring-3.png (from https://textbook.cs168.io/beyond-client-server/collective-implementations.html)
+08:44:38	Warning: 	Retry after error -4 (Incorrect length (130408 Bytes, 143746 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-107-optimized-ring-2.png (from https://textbook.cs168.io/beyond-client-server/collective-implementations.html)
+08:44:39	Warning: 	Retry after error -4 (Incorrect length (81920 Bytes, 140569 expected)) at link https://textbook.cs168.io/assets/beyond-client-server/7-109-optimized-ring-4.png (from https://textbook.cs168.io/beyond-client-server/collective-implementations.html)
+08:44:40	Warning: 	Retry after error -5 (error:00000005:lib(0)::reason(5)) at link https://textbook.cs168.io/assets/beyond-client-server/7-111-optimized-ring-6.png (from https://textbook.cs168.io/beyond-client-server/collective-implementations.html)
+
+HTTrack Website Copier/3.49-5 mirror complete in 26 minutes 44 seconds : 872 links scanned, 834 files written (125235110 bytes overall) [123974457 bytes received at 77290 bytes/sec], 2449649 bytes transferred using HTTP compression in 67 files, ratio 25%, 5.8 requests per connection
+(No errors, 37 warnings, 0 messages)

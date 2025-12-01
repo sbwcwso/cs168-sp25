@@ -1,0 +1,32 @@
+HTTrack3.49-5 launched on Thu, 20 Nov 2025 07:46:18 at https://sp25.cs168.io/
+(httrack https://sp25.cs168.io/ )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+07:51:44	Warning: 	Retry after error -5 (error:00000005:lib(0)::reason(5)) at link https://sp25.cs168.io/proj2/ (from https://sp25.cs168.io/)
+07:51:45	Warning: 	Retry after error -4 (No data (connection closed)) at link https://sp25.cs168.io/proj3/ (from https://sp25.cs168.io/)
+07:51:48	Warning: 	Retry after error -2 (Connect Time Out) at link https://sp25.cs168.io/exam/ (from https://sp25.cs168.io/)
+07:51:49	Warning: 	Retry after error -5 (error:00000005:lib(0)::reason(5)) at link https://sp25.cs168.io/su25-faqs/ (from https://sp25.cs168.io/)
+07:52:08	Warning: 	Retry after error -4 (Incorrect length (163840 Bytes, 211591 expected)) at link https://sp25.cs168.io/assets/discussions/cs168-sp25-disc02-sols.pdf (from https://sp25.cs168.io/)
+07:52:08	Error: 	"Service Unavailable" (503) at link https://sp25.cs168.io/assets/discussions/cs168-sp25-disc03-sols.pdf (from https://sp25.cs168.io/)
+07:52:08	Warning: 	Retry after error -4 (No data (connection closed)) at link https://sp25.cs168.io/assets/discussions/cs168-sp25-disc04.pdf (from https://sp25.cs168.io/)
+07:52:08	Warning: 	Retry after error -4 (Incorrect length (31528 Bytes, 1801780 expected)) at link https://sp25.cs168.io/assets/staff/Rob.jpg (from https://sp25.cs168.io/staff/)
+07:52:08	Warning: 	Retry after error -4 (Incorrect length (131072 Bytes, 308399 expected)) at link https://sp25.cs168.io/assets/staff/Anita.jpg (from https://sp25.cs168.io/staff/)
+07:52:12	Warning: 	Retry after error -5 (error:00000005:lib(0)::reason(5)) at link https://sp25.cs168.io/assets/staff/Jaewon.jpg (from https://sp25.cs168.io/staff/)
+07:52:17	Warning: 	Retry after error -4 (No data (connection closed)) at link https://sp25.cs168.io/assets/staff/Hongbo.jpeg (from https://sp25.cs168.io/staff/)
+07:52:18	Warning: 	Retry after error -4 (Incorrect length (944472 Bytes, 995650 expected)) at link https://sp25.cs168.io/assets/staff/Ian.jpg (from https://sp25.cs168.io/staff/)
+07:52:19	Error: 	"Not Found" (404) at link https://sp25.cs168.io/proj1a/ (from https://sp25.cs168.io/proj1/setup/)
+07:52:19	Warning: 	Retry after error -4 (Incorrect length (163840 Bytes, 560287 expected)) at link https://sp25.cs168.io/assets/projects/proj1/little-endian-length-2.png (from https://sp25.cs168.io/proj1/proj1a/)
+07:53:03	Warning: 	Retry after error -4 (Incorrect length (16384 Bytes, 54755 expected)) at link https://sp25.cs168.io/assets/announcements/vint_cerf_ec.png (from https://sp25.cs168.io/announcements/)
+07:53:07	Warning: 	Retry after error -4 (No data (connection closed)) at link https://sp25.cs168.io/announcements/(https://www.youtube.com/playlist?list=PL0_XloRC3MWs5MylcqPFEeTCx0RQocrD7) (from https://sp25.cs168.io/announcements/)
+07:53:08	Warning: 	Retry after error -4 (No data (connection closed)) at link https://sp25.cs168.io/proj1 (from https://sp25.cs168.io/announcements/)
+07:55:30	Error: 	"Not Found" (404) at link https://sp25.cs168.io/announcements/(https://www.youtube.com/playlist?list=PL0_XloRC3MWs5MylcqPFEeTCx0RQocrD7) (from https://sp25.cs168.io/announcements/)
+07:55:30	Warning: 	Moved Permanently for https://sp25.cs168.io/proj1
+07:55:30	Warning: 	File has moved from https://sp25.cs168.io/proj1 to https://sp25.cs168.io/proj1/
+07:55:30	Error: 	Unable to save file sp25.cs168.io/proj1: Is a directory
+
+HTTrack Website Copier/3.49-5 mirror complete in 9 minutes 12 seconds : 179 links scanned, 159 files written (19317361 bytes overall) [17489507 bytes received at 31683 bytes/sec], 2832226 bytes transferred using HTTP compression in 60 files, ratio 27%, 5.5 requests per connection
+(4 errors, 17 warnings, 0 messages)

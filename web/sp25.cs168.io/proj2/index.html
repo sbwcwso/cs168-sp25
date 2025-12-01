@@ -1,0 +1,1436 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+
+<!-- Mirrored from sp25.cs168.io/proj2/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 19 Nov 2025 23:52:21 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+.site-nav > ul.nav-list:first-child > li:not(:nth-child(6)) > a,
+.site-nav > ul.nav-list:first-child > li > ul > li > a,
+.site-nav > ul.nav-list:first-child > li > ul > li > ul > li > a {
+  background-image: none;
+}
+
+.site-nav > ul.nav-list:not(:first-child) a,
+.site-nav li.external a {
+  background-image: none;
+}
+
+.site-nav > ul.nav-list:first-child > li:nth-child(6) > a {
+  font-weight: 600;
+  text-decoration: none;
+}.site-nav > ul.nav-list:first-child > li:nth-child(6) > button svg {
+  transform: rotate(-90deg);
+}.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(6) > ul.nav-list {
+  display: block;
+}
+  </style>
+
+  
+
+  
+    <script src="../assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+
+
+
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Project 2: Routing | CS 168 Spring 2025</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Project 2: Routing" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Introduction to the Internet at UC Berkeley" />
+<meta property="og:description" content="Introduction to the Internet at UC Berkeley" />
+<link rel="canonical" href="index.html" />
+<meta property="og:url" content="https://sp25.cs168.io/proj2/" />
+<meta property="og:site_name" content="CS 168 Spring 2025" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Project 2: Routing" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Introduction to the Internet at UC Berkeley","headline":"Project 2: Routing","url":"https://sp25.cs168.io/proj2/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="preload" href="../assets/css/just-the-docs-dark.css" as="style" />
+
+<!-- Intentionally duplicates the default theme stylesheet so there's a fallback when changing themes -->
+<link id="jtdThemeCSS" rel="stylesheet" href="../assets/css/just-the-docs-default.css">
+
+<script>
+  /* Script to enable persistent dark mode. */
+
+  jtd.getTheme = function() {
+    var cssFileHref = (document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]')).getAttribute('href');
+    return cssFileHref.substring(cssFileHref.lastIndexOf('-') + 1, cssFileHref.length - 4);
+  }
+
+  jtd.setTheme = function(theme) {
+    var cssFile = document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]');
+    cssFile.setAttribute('href', cssFile.getAttribute('href').replace(jtd.getTheme(), theme));
+  }
+
+  let toggleDark = () => {
+    let setDark = jtd.getTheme() !== 'dark';
+    document.documentElement.setAttribute(
+      'data-theme',
+      setDark ? 'dark' : 'default',
+    );
+    jtd.setTheme(setDark ? 'dark' : 'default');
+    localStorage.setItem('darkMode', String(setDark));
+  };
+
+  if (localStorage.getItem('darkMode') === 'true') {
+    toggleDark();
+  }
+</script>
+
+<!-- Script for LaTeX rendering. -->
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script>
+function renderKaTeX() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true},
+    ],
+  });
+}
+</script>
+<script defer src="../assets/katex/contrib/auto-render.min.js" onload="renderKaTeX();"></script>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  <div class="side-bar">
+  <div class="site-header" role="banner">
+    <a href="../index.html" class="site-title lh-tight">
+  CS 168 Spring 2025
+
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Toggle menu" aria-pressed="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div><nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="../calendar/index.html" class="nav-list-link">Calendar</a></li><li class="nav-list-item"><a href="../policies/index.html" class="nav-list-link">Policies</a></li><li class="nav-list-item"><a href="../resources/index.html" class="nav-list-link">Resources</a></li><li class="nav-list-item"><a href="../staff/index.html" class="nav-list-link">Staff</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="toggle items in Project 1: Traceroute category" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+    </button><a href="../proj1/index.html" class="nav-list-link">Project 1: Traceroute</a><ul class="nav-list"><li class="nav-list-item"><a href="../proj1/guide/index.html" class="nav-list-link">Traceroute Guide</a></li><li class="nav-list-item"><a href="../proj1/setup/index.html" class="nav-list-link">Project 1: Setup</a></li><li class="nav-list-item"><a href="../proj1/proj1a/index.html" class="nav-list-link">Project 1A: Basic Traceroute</a></li><li class="nav-list-item"><a href="../proj1/proj1b/index.html" class="nav-list-link">Project 1B: Traceroute Error Handling</a></li></ul></li><li class="nav-list-item"><a href="index.html" class="nav-list-link">Project 2: Routing</a></li><li class="nav-list-item"><a href="../proj3/index.html" class="nav-list-link">Project 3: Transport</a></li><li class="nav-list-item"><a href="../exam/index.html" class="nav-list-link">Exam Logistics</a></li></ul>
+
+  
+</nav>
+
+
+  
+  
+    <footer class="site-footer">
+      Report an <a href="https://dap.berkeley.edu/get-help/report-web-accessibility-issue">accessibility issue</a>.<br><br>
+
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    </footer>
+  
+</div>
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search CS 168 Spring 2025" aria-label="Search CS 168 Spring 2025" autocomplete="off">
+    <label for="search-input" class="search-label"><svg viewBox="0 0 24 24" class="search-icon"><use xlink:href="#svg-search"></use></svg></label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+    <nav aria-label="Auxiliary" class="aux-nav">
+  <ul class="aux-nav-list">
+    
+      <li class="aux-nav-list-item">
+        <a href="#" class="site-button"
+          
+        >
+          Dark Mode
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://textbook.cs168.io/" class="site-button"
+          
+        >
+          Textbook
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://edstem.org/us/courses/71907" class="site-button"
+          
+        >
+          Ed
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://oh.cs168.io/" class="site-button"
+          
+        >
+          OH Queue
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform" class="site-button"
+          
+        >
+          Extensions
+        </a>
+      </li>
+    
+  </ul>
+</nav>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <div class="project">
+    <div class="content-container">
+        
+            <nav class="content-nav nav-list js-toc" aria-label="In-page navigation">
+                
+    <ul><li class="nav-list-item"><a href="#project-2-distance-vector-routing" class="nav-list-link">Project 2: Distance-Vector Routing</a><ul><li class="nav-list-item"><a href="#setup" class="nav-list-link">Setup</a><ul><li class="nav-list-item"><a href="#python-installation" class="nav-list-link">Python Installation</a></li><li class="nav-list-item"><a href="#starter-code" class="nav-list-link">Starter Code</a></li><li class="nav-list-item"><a href="#new-spec" class="nav-list-link">New Spec</a></li></ul></li><li class="nav-list-item"><a href="#project-overview" class="nav-list-link">Project Overview</a></li><li class="nav-list-item"><a href="#warm-up-example-hub" class="nav-list-link">Warm-Up Example: Hub</a></li><li class="nav-list-item"><a href="#code-overview" class="nav-list-link">Code Overview</a><ul><li class="nav-list-item"><a href="#table" class="nav-list-link">Table</a></li><li class="nav-list-item"><a href="#ports" class="nav-list-link">Ports</a></li><li class="nav-list-item"><a href="#flags" class="nav-list-link">Flags</a></li></ul></li><li class="nav-list-item"><a href="#stage-1-installing-static-routes" class="nav-list-link">Stage 1: Installing Static Routes</a><ul><li class="nav-list-item"><a href="#your-task" class="nav-list-link">Your Task</a></li><li class="nav-list-item"><a href="#testing-and-debugging" class="nav-list-link">Testing and Debugging</a></li><li class="nav-list-item"><a href="#check-your-understanding" class="nav-list-link">Check Your Understanding</a></li></ul></li><li class="nav-list-item"><a href="#stage-2-forwarding" class="nav-list-link">Stage 2: Forwarding</a><ul><li class="nav-list-item"><a href="#your-task-1" class="nav-list-link">Your Task</a></li><li class="nav-list-item"><a href="#testing-and-debugging-1" class="nav-list-link">Testing and Debugging</a></li><li class="nav-list-item"><a href="#check-your-understanding-1" class="nav-list-link">Check Your Understanding</a></li></ul></li><li class="nav-list-item"><a href="#stage-3-sending-advertisements" class="nav-list-link">Stage 3: Sending Advertisements</a><ul><li class="nav-list-item"><a href="#check-your-understanding-2" class="nav-list-link">Check Your Understanding</a></li><li class="nav-list-item"><a href="#your-task-2" class="nav-list-link">Your Task</a></li><li class="nav-list-item"><a href="#testing-and-debugging-2" class="nav-list-link">Testing and Debugging</a></li><li class="nav-list-item"><a href="#check-your-understanding-3" class="nav-list-link">Check Your Understanding</a></li></ul></li><li class="nav-list-item"><a href="#stage-4-handling-advertisements" class="nav-list-link">Stage 4: Handling Advertisements</a><ul><li class="nav-list-item"><a href="#your-task-3" class="nav-list-link">Your Task</a></li><li class="nav-list-item"><a href="#testing-and-debugging-3" class="nav-list-link">Testing and Debugging</a></li><li class="nav-list-item"><a href="#check-your-understanding-4" class="nav-list-link">Check Your Understanding</a></li></ul></li><li class="nav-list-item"><a href="#stage-5-handling-timeouts" class="nav-list-link">Stage 5: Handling Timeouts</a><ul><li class="nav-list-item"><a href="#check-your-understanding-5" class="nav-list-link">Check Your Understanding</a></li><li class="nav-list-item"><a href="#your-task-4" class="nav-list-link">Your Task</a></li><li class="nav-list-item"><a href="#testing-and-debugging-4" class="nav-list-link">Testing and Debugging</a></li><li class="nav-list-item"><a href="#check-your-understanding-6" class="nav-list-link">Check Your Understanding</a></li></ul></li><li class="nav-list-item"><a href="#stage-6-split-horizon" class="nav-list-link">Stage 6: Split Horizon</a><ul><li class="nav-list-item"><a href="#check-your-understanding-7" class="nav-list-link">Check Your Understanding</a></li><li class="nav-list-item"><a href="#your-task-5" class="nav-list-link">Your Task</a></li><li class="nav-list-item"><a href="#testing-and-debugging-5" class="nav-list-link">Testing and Debugging</a></li><li class="nav-list-item"><a href="#check-your-understanding-8" class="nav-list-link">Check Your Understanding</a></li></ul></li><li class="nav-list-item"><a href="#stage-7-poison-reverse" class="nav-list-link">Stage 7: Poison Reverse</a><ul><li class="nav-list-item"><a href="#check-your-understanding-9" class="nav-list-link">Check Your Understanding</a></li><li class="nav-list-item"><a href="#your-task-6" class="nav-list-link">Your Task</a></li><li class="nav-list-item"><a href="#testing-and-debugging-6" class="nav-list-link">Testing and Debugging</a></li><li class="nav-list-item"><a href="#check-your-understanding-10" class="nav-list-link">Check Your Understanding</a></li></ul></li><li class="nav-list-item"><a href="#stage-8-counting-to-infinity" class="nav-list-link">Stage 8: Counting to Infinity</a><ul><li class="nav-list-item"><a href="#check-your-understanding-11" class="nav-list-link">Check Your Understanding</a></li><li class="nav-list-item"><a href="#your-task-7" class="nav-list-link">Your Task</a></li><li class="nav-list-item"><a href="#testing-and-debugging-7" class="nav-list-link">Testing and Debugging</a></li><li class="nav-list-item"><a href="#check-your-understanding-12" class="nav-list-link">Check Your Understanding</a></li></ul></li><li class="nav-list-item"><a href="#stage-9-poisoning-expired-routes" class="nav-list-link">Stage 9: Poisoning Expired Routes</a><ul><li class="nav-list-item"><a href="#check-your-understanding-13" class="nav-list-link">Check Your Understanding</a></li><li class="nav-list-item"><a href="#your-task-8" class="nav-list-link">Your Task</a></li><li class="nav-list-item"><a href="#testing-and-debugging-8" class="nav-list-link">Testing and Debugging</a></li><li class="nav-list-item"><a href="#check-your-understanding-14" class="nav-list-link">Check Your Understanding</a></li></ul></li><li class="nav-list-item"><a href="#stage-10a-incremental-triggered-updates" class="nav-list-link">Stage 10A: Incremental Triggered Updates</a><ul><li class="nav-list-item"><a href="#your-task-9" class="nav-list-link">Your Task</a></li><li class="nav-list-item"><a href="#testing-and-debugging-9" class="nav-list-link">Testing and Debugging</a></li></ul></li><li class="nav-list-item"><a href="#stage-10b-triggered-updates-on-link-updown" class="nav-list-link">Stage 10B: Triggered Updates on Link Up/Down</a><ul><li class="nav-list-item"><a href="#your-task-10" class="nav-list-link">Your Task</a></li><li class="nav-list-item"><a href="#testing-and-debugging-10" class="nav-list-link">Testing and Debugging</a></li><li class="nav-list-item"><a href="#check-your-understanding-15" class="nav-list-link">Check Your Understanding</a></li></ul></li><li class="nav-list-item"><a href="#submission-and-grading" class="nav-list-link">Submission and Grading</a></li></ul></li></ul>
+    
+            </nav>
+        
+        <div class="content">
+<h1 id="project-2-distance-vector-routing">
+  
+  
+    <a href="#project-2-distance-vector-routing" class="anchor-heading" aria-labelledby="project-2-distance-vector-routing"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Project 2: Distance-Vector Routing
+  
+  
+</h1>
+    
+
+<p>In this project, you will write a distance-vector routing protocol. We have provided simulator code that you can use to visualize your protocol in action.</p>
+
+<p>Lectures needed for this project: Lecture 6 (Routing States), Lecture 7 (Distance-Vector Protocols).</p>
+
+<p>You can work on this project alone, or with one partner. You can keep the same partner from Project 1, or choose a different partner. Reminder: <a href="../policies/index.html">Our course policies page has a collaboration policy</a> that you must follow.</p>
+<h2 id="setup">
+  
+  
+    <a href="#setup" class="anchor-heading" aria-labelledby="setup"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Setup
+  
+  
+</h2>
+    
+<h3 id="python-installation">
+  
+  
+    <a href="#python-installation" class="anchor-heading" aria-labelledby="python-installation"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Python Installation
+  
+  
+</h3>
+    
+
+<p>This project has been tested to work on Python 3.8. (It probably works on newer versions of Python as well, but use at your own risk.)</p>
+
+<p>If you run <code class="language-plaintext highlighter-rouge">python3 --version</code> or <code class="language-plaintext highlighter-rouge">python --version</code> in your terminal and you see output of the form <code class="language-plaintext highlighter-rouge">Python 3.8.*</code>, you’re all set.</p>
+<h3 id="starter-code">
+  
+  
+    <a href="#starter-code" class="anchor-heading" aria-labelledby="starter-code"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Starter Code
+  
+  
+</h3>
+    
+
+<p><a href="../assets/projects/proj2/cs168-sp25-proj2-routing.zip">Download a copy of the starter code here.</a></p>
+
+<p>We recommend making frequent backups of your code. Some parts of the project will require you to modify code that you wrote earlier, and you might want to revert your changes to start over from an earlier save point.</p>
+
+<p>You should only edit <code class="language-plaintext highlighter-rouge">dv_router.py</code>. There are comments clearly indicating the places where you should fill in code.</p>
+
+<p>Guidelines:</p>
+<ul>
+  <li>Don’t modify any other files.</li>
+  <li>Don’t add any new files.</li>
+  <li>Don’t add any imports.</li>
+  <li>Don’t edit any code outside the sections indicated by the comments.</li>
+  <li>Don’t add any hard-coded global variables.</li>
+  <li>Adding helper methods is fine (and encouraged in the last part).</li>
+  <li>In general, if we haven’t told you to use something, you probably don’t need it. Our goal is not to trick you!</li>
+</ul>
+
+<p>In your terminal, use <code class="language-plaintext highlighter-rouge">cd</code> to navigate to the <code class="language-plaintext highlighter-rouge">cs168-sp25-proj2-routing/simulator</code> directory. All of the Python commands should be run from this directory.</p>
+<h3 id="new-spec">
+  
+  
+    <a href="#new-spec" class="anchor-heading" aria-labelledby="new-spec"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> New Spec
+  
+  
+</h3>
+    
+
+<p>Note: This spec has been rewritten for Fall 2024 to be clearer and provide a few extra hints. It may contain bugs.</p>
+
+<p><a href="https://sp24.cs168.io/assets/projects/routing1.pdf">If you would like to work off the previous version of the spec, you can find it here.</a></p>
+<h2 id="project-overview">
+  
+  
+    <a href="#project-overview" class="anchor-heading" aria-labelledby="project-overview"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Project Overview
+  
+  
+</h2>
+    
+
+<p>This project is split into 3 sections, with a total of 10 stages across all sections.</p>
+
+<p>Each stage has its own unit tests, provided to you locally. Your grade will be determined only by these unit tests (no hidden tests).</p>
+
+<p>To run a unit test, run this command, replacing 5 with the number of the stage you want to test:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 dv_unit_tests.py 5
+</code></pre></div></div>
+
+<p>Warning: Stage 10 is a good deal longer than the other stages, so plan accordingly.</p>
+<h2 id="warm-up-example-hub">
+  
+  
+    <a href="#warm-up-example-hub" class="anchor-heading" aria-labelledby="warm-up-example-hub"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Warm-Up Example: Hub
+  
+  
+</h2>
+    
+
+<p>Some assumptions before we get started:</p>
+
+<ul>
+  <li>In this project, your code will find routes between hosts. You don’t need to find routes to other routers.</li>
+  <li>In this project. our forwarding tables will map destinations to numbered physical ports, instead of next-hops. For example, a row of the table might say: “Packets destined for h1 should be sent out of port 1.”</li>
+</ul>
+
+<p>To get you started, we’ve provided an implementation of a hub in <code class="language-plaintext highlighter-rouge">examples/hub.py</code>. The hub is a network device that takes any incoming packet, and forwards that packet out of all its ports (except the port the packet came from).</p>
+
+<p>Let’s run the simulator on a linear topology with three hosts:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 simulator.py <span class="nt">--start</span> <span class="nt">--default-switch-type</span><span class="o">=</span>examples.hub topos.linear <span class="nt">--n</span><span class="o">=</span>3 
+</code></pre></div></div>
+
+<p>You can now access the visualizer at <a href="http://127.0.0.1:4444/">http://127.0.0.1:4444</a> in your browser. You should see the hosts and routers displayed against a purple background.</p>
+
+<p>Now, let’s make host h1 send a ping packet to host h3. You can either type in the Python terminal:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">h1</span><span class="p">.</span><span class="n">ping</span><span class="p">(</span><span class="n">h3</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>Or, you can send the ping from the visualizer by: (1) clicking h1 and pressing <code class="language-plaintext highlighter-rouge">A</code>, (2) clicking h3 and pressing <code class="language-plaintext highlighter-rouge">B</code>, and (3) pressing <code class="language-plaintext highlighter-rouge">P</code> to send the ping from A to B.</p>
+
+<p>You should see the “ping” packet sent from h1 to h3. Then, you should see the reply “pong” packet sent from h3 to h1. You should also see both packets delivered to h2, even though h2 isn’t the recipient. This behavior is expected, because the hub floods packets everywhere.</p>
+
+<p>You can also observe what’s going on by reading the log messages printed to the Python terminal (you can ignore the TTL field, you won’t touch it in this project).</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>WARNING:user:h2:NOT FOR ME: &lt;Ping h1-&gt;h3 ttl:17&gt; s1,s2,h2
+DEBUG:user:h3:rx: &lt;Ping h1-&gt;h3 ttl:16&gt; s1,s2,s3,h3
+WARNING:user:h2:NOT FOR ME: &lt;Pong &lt;Ping h1-&gt;h3 ttl:16&gt;&gt; s3,s2,h2
+DEBUG:user:h1:rx: &lt;Pong &lt;Ping h1-&gt;h3 ttl:16&gt;&gt; s3,s2,s1,h1
+</code></pre></div></div>
+
+<p>Recall from class that flooding is problematic when the network has loops. Let’s see this in action by launching the simulator with the <code class="language-plaintext highlighter-rouge">topos.candy</code> topology, which has a loop:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 simulator.py <span class="nt">--start</span> <span class="nt">--default-switch-type</span><span class="o">=</span>examples.hub topos.candy
+</code></pre></div></div>
+
+<p>Now, send a ping from host h1a to host h2b. You should be seeing a lot more log messages in the terminal, and the visualizer should be showing routers forwarding superfluous packets for quite a while. Oops! Your job in this project will be to implement a more capable distance-vector router.</p>
+
+<p>You don’t need to modify or submit anything for this section.</p>
+<h2 id="code-overview">
+  
+  
+    <a href="#code-overview" class="anchor-heading" aria-labelledby="code-overview"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Code Overview
+  
+  
+</h2>
+    
+
+<p>You will be implementing the <code class="language-plaintext highlighter-rouge">DVRouter</code> class in <code class="language-plaintext highlighter-rouge">dv_router.py</code>, which represents a single router.</p>
+
+<p>Some useful helper classes are implemented in <code class="language-plaintext highlighter-rouge">dv.py</code> (you can read this file, but don’t modify it). We’ve also described them below.</p>
+<h3 id="table">
+  
+  
+    <a href="#table" class="anchor-heading" aria-labelledby="table"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Table
+  
+  
+</h3>
+    
+
+<p>The instance variable <code class="language-plaintext highlighter-rouge">self.table</code> is a <code class="language-plaintext highlighter-rouge">Table</code> object representing the forwarding table inside the router.</p>
+
+<p>The <code class="language-plaintext highlighter-rouge">Table</code> object is a dictionary, where the keys are destinations, and values are <code class="language-plaintext highlighter-rouge">TableEntry</code> objects.</p>
+
+<p>Each <code class="language-plaintext highlighter-rouge">TableEntry</code> object contains:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">dst</code>: The destination for this route.</li>
+  <li><code class="language-plaintext highlighter-rouge">port</code>: The port that packets to the destination should be sent out of.</li>
+  <li><code class="language-plaintext highlighter-rouge">latency</code>: The latency (“cost”) of the route from this router to the destination.</li>
+  <li><code class="language-plaintext highlighter-rouge">expire_time</code>: The timestamp (in seconds) at which this route expires. Use <code class="language-plaintext highlighter-rouge">api.current_time()</code> to get the current time, and add seconds to indicate a time in the future.</li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">TableEntry</code> objects are immutable, so if you want to update an entry, you should create a new <code class="language-plaintext highlighter-rouge">TableEntry</code> with updated attributes.</p>
+
+<p>Example usage:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">t</span> <span class="o">=</span> <span class="n">Table</span><span class="p">()</span>
+<span class="n">t</span><span class="p">[</span><span class="n">h1</span><span class="p">]</span> <span class="o">=</span> <span class="n">TableEntry</span><span class="p">(</span><span class="n">dst</span><span class="o">=</span><span class="n">h1</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">p1</span><span class="p">,</span> <span class="n">latency</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">expire_time</span><span class="o">=</span><span class="n">api</span><span class="p">.</span><span class="n">current_time</span><span class="p">()</span><span class="o">+</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">t</span><span class="p">[</span><span class="n">h2</span><span class="p">]</span> <span class="o">=</span> <span class="n">TableEntry</span><span class="p">(</span><span class="n">dst</span><span class="o">=</span><span class="n">h2</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">p2</span><span class="p">,</span> <span class="n">latency</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">expire_time</span><span class="o">=</span><span class="n">api</span><span class="p">.</span><span class="n">current_time</span><span class="p">()</span><span class="o">+</span><span class="mi">20</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">host</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">t</span><span class="p">.</span><span class="n">items</span><span class="p">():</span> <span class="c1"># &lt;-- This is how you iterate through a dict.
+</span>  <span class="k">print</span><span class="p">(</span><span class="s">"Route to {} has latency {}"</span><span class="p">.</span><span class="nb">format</span><span class="p">(</span><span class="n">host</span><span class="p">,</span> <span class="n">entry</span><span class="p">.</span><span class="n">latency</span><span class="p">))</span>
+</code></pre></div></div>
+
+<p>This corresponds to a table that looks like this:</p>
+
+<div class="table-wrapper"><table><thead>
+  <tr>
+    <th>Key<br /></th>
+    <th colspan="4">Value (TableEntry)</th>
+  </tr></thead>
+<tbody>
+  <tr>
+    <td>Destination</td>
+    <td>Destination</td>
+    <td>Port</td>
+    <td>Latency</td>
+    <td>Expire Time</td>
+  </tr>
+  <tr>
+    <td>h1</td>
+    <td>h1</td>
+    <td>p1</td>
+    <td>10</td>
+    <td>20 seconds later</td>
+  </tr>
+  <tr>
+    <td>h2</td>
+    <td>h2</td>
+    <td>p2</td>
+    <td>20</td>
+    <td>20 seconds later</td>
+  </tr>
+</tbody>
+</table></div>
+<h3 id="ports">
+  
+  
+    <a href="#ports" class="anchor-heading" aria-labelledby="ports"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Ports
+  
+  
+</h3>
+    
+
+<p>The instance variable <code class="language-plaintext highlighter-rouge">self.ports</code> is a <code class="language-plaintext highlighter-rouge">Ports</code> object representing the links connected to the router.</p>
+
+<p>The <code class="language-plaintext highlighter-rouge">Ports</code> object contains a dictionary, where each key is a link (port), and the corresponding value is the latency (cost) along that link.</p>
+
+<p>To get the latency along the link connected to port <code class="language-plaintext highlighter-rouge">p</code>, you can use:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="bp">self</span><span class="p">.</span><span class="n">ports</span><span class="p">.</span><span class="n">get_latency</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>To iterate through all the ports, you can use:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">.</span><span class="n">ports</span><span class="p">.</span><span class="n">get_all_ports</span><span class="p">():</span>
+</code></pre></div></div>
+<h3 id="flags">
+  
+  
+    <a href="#flags" class="anchor-heading" aria-labelledby="flags"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Flags
+  
+  
+</h3>
+    
+
+<p>The following flags identify what mode the router is in. We’ll tell you when to include them in the code. Your code should not be reassigning these flags to True or False.</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">self.SPLIT_HORIZON</code></li>
+  <li><code class="language-plaintext highlighter-rouge">self.POISON_REVERSE</code></li>
+  <li><code class="language-plaintext highlighter-rouge">self.POISON_ON_LINK_DOWN</code></li>
+  <li><code class="language-plaintext highlighter-rouge">self.POISON_EXPIRED</code></li>
+  <li><code class="language-plaintext highlighter-rouge">self.SEND_ON_LINK_UP</code></li>
+</ul>
+<h2 id="stage-1-installing-static-routes">
+  
+  
+    <a href="#stage-1-installing-static-routes" class="anchor-heading" aria-labelledby="stage-1-installing-static-routes"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 1: Installing Static Routes
+  
+  
+</h2>
+    
+
+<p>For each host directly connected to your router, you should record a static route to that host.</p>
+<h3 id="your-task">
+  
+  
+    <a href="#your-task" class="anchor-heading" aria-labelledby="your-task"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task
+  
+  
+</h3>
+    
+
+<p>Implement <code class="language-plaintext highlighter-rouge">add_static_route</code>.</p>
+
+<p>Assign an expire time of <code class="language-plaintext highlighter-rouge">FOREVER</code> for the new route.</p>
+
+<p>The framework will magically call the code you write here any time a new static route needs to be installed.</p>
+<h3 id="testing-and-debugging">
+  
+  
+    <a href="#testing-and-debugging" class="anchor-heading" aria-labelledby="testing-and-debugging"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>To check your work, run the unit tests:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 dv_unit_tests.py 1
+</code></pre></div></div>
+
+<p>To debug, you can start up the simulator, and use the terminal to print out the tables inside each router. For example, to print the table inside <code class="language-plaintext highlighter-rouge">s1</code>:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">print</span><span class="p">(</span><span class="n">s1</span><span class="p">.</span><span class="n">table</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>If you’re debugging in the code that you wrote, you can print out your own table like this:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">print</span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">table</span><span class="p">)</span>
+</code></pre></div></div>
+<h3 id="check-your-understanding">
+  
+  
+    <a href="#check-your-understanding" class="anchor-heading" aria-labelledby="check-your-understanding"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>Now that we’ve implemented static routes, what do you expect to happen if we try to send a packet along a path?</p>
+
+<p>To find out, start up the simulator and open <a href="http://127.0.0.1:4444/">http://127.0.0.1:4444</a> in your browser:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 simulator.py <span class="nt">--start</span> <span class="nt">--default-switch-type</span><span class="o">=</span>dv_router topos.simple
+</code></pre></div></div>
+
+<p>Try to send a ping from host h1 to host h2, e.g. by typing <code class="language-plaintext highlighter-rouge">h1.ping(h2)</code> in the terminal.</p>
+
+<p>What happened? Did it align with your expectation?</p>
+<h2 id="stage-2-forwarding">
+  
+  
+    <a href="#stage-2-forwarding" class="anchor-heading" aria-labelledby="stage-2-forwarding"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 2: Forwarding
+  
+  
+</h2>
+    
+
+<p>We’ve added entries to the routing table, but we need to actually use them to forward packets.</p>
+<h3 id="your-task-1">
+  
+  
+    <a href="#your-task-1" class="anchor-heading" aria-labelledby="your-task-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task
+  
+  
+</h3>
+    
+
+<p>Implement <code class="language-plaintext highlighter-rouge">handle_data_packet</code>.</p>
+
+<p>This method will be called each time a data packet arrives at your router.</p>
+
+<p>Hint: To send a given <code class="language-plaintext highlighter-rouge">packet</code> out of a given <code class="language-plaintext highlighter-rouge">port</code>, you can use:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="bp">self</span><span class="p">.</span><span class="n">send</span><span class="p">(</span><span class="n">packet</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>If no route exists for the packet’s destination, you should drop the packet (do nothing).</p>
+
+<p>If the latency along the outgoing link is greater than or equal to <code class="language-plaintext highlighter-rouge">INFINITY</code>, you should also drop the packet.</p>
+<h3 id="testing-and-debugging-1">
+  
+  
+    <a href="#testing-and-debugging-1" class="anchor-heading" aria-labelledby="testing-and-debugging-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>To check your work, run the unit tests:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 dv_unit_tests.py 2
+</code></pre></div></div>
+<h3 id="check-your-understanding-1">
+  
+  
+    <a href="#check-your-understanding-1" class="anchor-heading" aria-labelledby="check-your-understanding-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>Start the simulator from the previous stage again:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 simulator.py <span class="nt">--start</span> <span class="nt">--default-switch-type</span><span class="o">=</span>dv_router topos.simple
+</code></pre></div></div>
+
+<p>Again, try to send a ping from host h1 to host h2, e.g. by typing <code class="language-plaintext highlighter-rouge">h1.ping(h2)</code> in the terminal. Hopefully the packet arrived this time!</p>
+
+<p>You’ve finished the first section! Next, let’s add more routes to our table.</p>
+<h2 id="stage-3-sending-advertisements">
+  
+  
+    <a href="#stage-3-sending-advertisements" class="anchor-heading" aria-labelledby="stage-3-sending-advertisements"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 3: Sending Advertisements
+  
+  
+</h2>
+    
+<h3 id="check-your-understanding-2">
+  
+  
+    <a href="#check-your-understanding-2" class="anchor-heading" aria-labelledby="check-your-understanding-2"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>Given our current implementation, what should happen when pings are sent from one host to the other in these topologies?</p>
+
+<p>Topology 1: <code class="language-plaintext highlighter-rouge">h1 --- s1 --- h2</code></p>
+
+<p>Topology 2: <code class="language-plaintext highlighter-rouge">h1 --- s1 --- s2 --- h3</code></p>
+
+<p>Do the pings work in both topologies? Only one of them? Neither of them?</p>
+
+<p>To find out, start the simulator again to run through these two scenarios:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 simulator.py <span class="nt">--start</span> <span class="nt">--default-switch-type</span><span class="o">=</span>dv_router topos.simple
+</code></pre></div></div>
+
+<p>We have a problem in Topology 2. The routers collectively know about both destinations, but each router by itself doesn’t know about both destinations.</p>
+
+<p>To fix this, let’s have routers exchange advertisements so they can learn about other destinations in the network.</p>
+<h3 id="your-task-2">
+  
+  
+    <a href="#your-task-2" class="anchor-heading" aria-labelledby="your-task-2"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task
+  
+  
+</h3>
+    
+
+<p>Implement <code class="language-plaintext highlighter-rouge">send_routes</code>.</p>
+
+<p>For now, you can assume <code class="language-plaintext highlighter-rouge">force=True</code> and <code class="language-plaintext highlighter-rouge">single_port=None</code>, and ignore those arguments.</p>
+
+<p>The framework will periodically call this function for you, so that your router periodically advertises routes to all of its neighbors.</p>
+
+<p>Hint: To send a message out of a specific <code class="language-plaintext highlighter-rouge">port</code>, saying that you can reach a specific <code class="language-plaintext highlighter-rouge">dst</code> with a specific <code class="language-plaintext highlighter-rouge">latency</code>, you can use:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="bp">self</span><span class="p">.</span><span class="n">send_route</span><span class="p">(</span><span class="n">port</span><span class="p">,</span> <span class="n">dst</span><span class="p">,</span> <span class="n">latency</span><span class="p">)</span>
+</code></pre></div></div>
+<h3 id="testing-and-debugging-2">
+  
+  
+    <a href="#testing-and-debugging-2" class="anchor-heading" aria-labelledby="testing-and-debugging-2"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>To check your work, run the unit tests:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 dv_unit_tests.py 3
+</code></pre></div></div>
+<h3 id="check-your-understanding-3">
+  
+  
+    <a href="#check-your-understanding-3" class="anchor-heading" aria-labelledby="check-your-understanding-3"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>What happens now if we try to send a ping in Topology 1 and Topology 2?</p>
+
+<p>To find out, start the simulator again and try it out. You’ll notice that routing advertisements (purple dots) are periodically being sent out of each router.</p>
+
+<p>However, the ping in Topology 2 still doesn’t work.</p>
+<h2 id="stage-4-handling-advertisements">
+  
+  
+    <a href="#stage-4-handling-advertisements" class="anchor-heading" aria-labelledby="stage-4-handling-advertisements"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 4: Handling Advertisements
+  
+  
+</h2>
+    
+
+<p>Your router now sends advertisements, but it also needs to handle any advertisements it receives! In particular, we’ll need to implement Rule 1 (Bellman-Ford update) and Rule 2 (Updates From Next-Hop) of distance-vector.</p>
+<h3 id="your-task-3">
+  
+  
+    <a href="#your-task-3" class="anchor-heading" aria-labelledby="your-task-3"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task
+  
+  
+</h3>
+    
+
+<p>Implement <code class="language-plaintext highlighter-rouge">handle_route_advertisement</code>.</p>
+
+<p>The framework will call this for you every time your router receives an advertisement.</p>
+
+<p>If the advertised route is equally good as the current route, tiebreak by preferring the current route. In other words, only accept an advertised route if it is <em>strictly</em> better than the current route.</p>
+
+<p>Reminder: If you get an advertisement for a destination that’s not in the table, you should always accept it.</p>
+
+<p>Reminder: If you get an advertisement from the current next-hop, you should always accept it. This is Rule 2 (Updates From Next-Hop) of distance-vector.</p>
+
+<p>If you update the table, set the expire time of the new entry to <code class="language-plaintext highlighter-rouge">api.current_time()+self.ROUTE_TTL</code>. (By default, this is 15 seconds in the future.)</p>
+<h3 id="testing-and-debugging-3">
+  
+  
+    <a href="#testing-and-debugging-3" class="anchor-heading" aria-labelledby="testing-and-debugging-3"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>To check your work, run the unit tests:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 dv_unit_tests.py 4
+</code></pre></div></div>
+<h3 id="check-your-understanding-4">
+  
+  
+    <a href="#check-your-understanding-4" class="anchor-heading" aria-labelledby="check-your-understanding-4"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>Why did we choose to tiebreak by preferring the current route? What if we preferred the new route instead?</p>
+
+<p>There’s a trade-off between <em>correctness</em> and <em>stability</em> here.</p>
+
+<p>To see what we mean by stability, temporarily change your implementation to tiebreak by preferring the new route (accept advertised route if it’s equally good as the current route).</p>
+
+<p>Then, start the simulator with the square topology:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">python3</span> <span class="n">simulator</span><span class="p">.</span><span class="n">py</span> <span class="o">--</span><span class="n">start</span> <span class="o">--</span><span class="n">default</span><span class="o">-</span><span class="n">switch</span><span class="o">-</span><span class="nb">type</span><span class="o">=</span><span class="n">dv_router</span> <span class="n">topos</span><span class="p">.</span><span class="n">square</span>
+</code></pre></div></div>
+
+<p>Send a bunch of pings between the two corners of the square. Notice that packets between the same two hosts can take different paths. We consider this to be unstable, and suboptimal.</p>
+
+<p>(Preview: Packets taking different paths might end up arriving out-of-order, and this causes TCP, the Layer 4 reliability protocol, to slow down.)</p>
+
+<p>Now, undo your temporary change, so that you again tiebreak by preferring the current route (only accept advertised route if it’s strictly better).</p>
+
+<p>Then, start the simulator again and send a bunch of pings again. Our packets always take the same path now!</p>
+
+<p>So, what’s the trade-off? Preferring the current path is more stable. On the other hand, a new route represents state that is more recent and therefore more indicative of the current state of the network.</p>
+<h2 id="stage-5-handling-timeouts">
+  
+  
+    <a href="#stage-5-handling-timeouts" class="anchor-heading" aria-labelledby="stage-5-handling-timeouts"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 5: Handling Timeouts
+  
+  
+</h2>
+    
+
+<p>Next, let’s implement Rule 3 (Expiring) of distance-vector.</p>
+<h3 id="check-your-understanding-5">
+  
+  
+    <a href="#check-your-understanding-5" class="anchor-heading" aria-labelledby="check-your-understanding-5"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>What happens if a link goes down? To find out, start the simulator with the candy topology:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">python3</span> <span class="n">simulator</span><span class="p">.</span><span class="n">py</span> <span class="o">--</span><span class="n">start</span> <span class="o">--</span><span class="n">default</span><span class="o">-</span><span class="n">switch</span><span class="o">-</span><span class="nb">type</span><span class="o">=</span><span class="n">dv_router</span> <span class="n">topos</span><span class="p">.</span><span class="n">candy</span>
+</code></pre></div></div>
+
+<p>Wait for all routes to propagate. Then, remove the link between routers s4 and s5. You can either select the two routers and press <code class="language-plaintext highlighter-rouge">E</code> in the browser, or you can type <code class="language-plaintext highlighter-rouge">s4.unlinkTo(s5)</code> in the terminal.</p>
+
+<p>Now, try sending a ping from h1a to h2b. Even though there’s still a path through s3, you’ll see the packet get forwarded to s4 and then dropped!</p>
+
+<p>Router s4 is trying to forward to s5, to which it is no longer connected!</p>
+<h3 id="your-task-4">
+  
+  
+    <a href="#your-task-4" class="anchor-heading" aria-labelledby="your-task-4"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task
+  
+  
+</h3>
+    
+
+<p>Implement <code class="language-plaintext highlighter-rouge">expire_routes</code>.</p>
+
+<p>The framework will call this function periodically for you. Your job is to go through the forwarding table entries and delete any entries that are expired.</p>
+
+<p>Optional, ungraded: When you delete an expired route, use <code class="language-plaintext highlighter-rouge">self.s_log</code> or <code class="language-plaintext highlighter-rouge">self.log</code> to print out a message in the terminal.</p>
+
+<p>Hint: To remove a table entry with key <code class="language-plaintext highlighter-rouge">h</code>, you can use:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="bp">self</span><span class="p">.</span><span class="n">table</span><span class="p">.</span><span class="n">pop</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+</code></pre></div></div>
+<h3 id="testing-and-debugging-4">
+  
+  
+    <a href="#testing-and-debugging-4" class="anchor-heading" aria-labelledby="testing-and-debugging-4"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>To check your work, run the unit tests:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 dv_unit_tests.py 5
+</code></pre></div></div>
+<h3 id="check-your-understanding-6">
+  
+  
+    <a href="#check-your-understanding-6" class="anchor-heading" aria-labelledby="check-your-understanding-6"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>Start up the simulator with the candy topology again:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">python3</span> <span class="n">simulator</span><span class="p">.</span><span class="n">py</span> <span class="o">--</span><span class="n">start</span> <span class="o">--</span><span class="n">default</span><span class="o">-</span><span class="n">switch</span><span class="o">-</span><span class="nb">type</span><span class="o">=</span><span class="n">dv_router</span> <span class="n">topos</span><span class="p">.</span><span class="n">candy</span>
+</code></pre></div></div>
+
+<p>Again, bring down the link, e.g. <code class="language-plaintext highlighter-rouge">s4.unlinkTo(s5)</code>. Start sending a bunch of pings from h1a to h2b. Roughly 15 seconds after the link goes down, the old route will expire, and future pings should be forwarded correctly along the alternate route!</p>
+
+<p>You’ve finished the second section! Next, let’s make our router more efficient.</p>
+<h2 id="stage-6-split-horizon">
+  
+  
+    <a href="#stage-6-split-horizon" class="anchor-heading" aria-labelledby="stage-6-split-horizon"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 6: Split Horizon
+  
+  
+</h2>
+    
+
+<p>Next, let’s implement Rule 6A (Split Horizon) of distance-vector.</p>
+<h3 id="check-your-understanding-7">
+  
+  
+    <a href="#check-your-understanding-7" class="anchor-heading" aria-labelledby="check-your-understanding-7"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>Start up the simulator with the linear topology with 3 hosts:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 simulator.py <span class="nt">--start</span> <span class="nt">--default-switch-type</span><span class="o">=</span>dv_router topos.linear <span class="nt">--n</span><span class="o">=</span>3
+</code></pre></div></div>
+
+<p>Wait for all routes to propagate.</p>
+
+<p>Send a ping from h3 to h1. This should work.</p>
+
+<p>Next, bring down the link between s1 and s2, e.g. <code class="language-plaintext highlighter-rouge">s1.unlinkTo(s2)</code>.</p>
+
+<p>Now, try sending pings from h3 to h1. You should see packets get dropped at s2.</p>
+
+<p>Eventually, the route at s2 will timeout. and s2 will get a new advertisement from s3. Now, when you send a ping from h3 to h1, what happens, and why?</p>
+
+<p>How long will this routing loop continue? What is the larger problem, and how can we tackle this issue?</p>
+<h3 id="your-task-5">
+  
+  
+    <a href="#your-task-5" class="anchor-heading" aria-labelledby="your-task-5"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task
+  
+  
+</h3>
+    
+
+<p>Modify <code class="language-plaintext highlighter-rouge">send_routes</code> to support split horizon if the <code class="language-plaintext highlighter-rouge">self.SPLIT_HORIZON</code> flag is True.</p>
+<h3 id="testing-and-debugging-5">
+  
+  
+    <a href="#testing-and-debugging-5" class="anchor-heading" aria-labelledby="testing-and-debugging-5"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>To check your work, run the unit tests:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 dv_unit_tests.py 6
+</code></pre></div></div>
+<h3 id="check-your-understanding-8">
+  
+  
+    <a href="#check-your-understanding-8" class="anchor-heading" aria-labelledby="check-your-understanding-8"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>Set <code class="language-plaintext highlighter-rouge">self.SPLIT_HORIZON</code> to True in your code, and run the same demo again. The routing loop problem should be solved now!</p>
+<h2 id="stage-7-poison-reverse">
+  
+  
+    <a href="#stage-7-poison-reverse" class="anchor-heading" aria-labelledby="stage-7-poison-reverse"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 7: Poison Reverse
+  
+  
+</h2>
+    
+
+<p>Next, let’s implement Rule 6B (Poison Reverse) of distance-vector.</p>
+<h3 id="check-your-understanding-9">
+  
+  
+    <a href="#check-your-understanding-9" class="anchor-heading" aria-labelledby="check-your-understanding-9"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>Set <code class="language-plaintext highlighter-rouge">self.SPLIT_HORIZON</code> to False, and start up the simulator with the double triangle topology:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 simulator.py <span class="nt">--start</span> <span class="nt">--default-switch-type</span><span class="o">=</span>dv_router topos.double_triangle
+</code></pre></div></div>
+
+<p>Disconnect s2 by removing all links that connect it to other routers:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">s2</span><span class="p">.</span><span class="n">unlinkTo</span><span class="p">(</span><span class="n">s1</span><span class="p">)</span>
+<span class="n">s2</span><span class="p">.</span><span class="n">unlinkTo</span><span class="p">(</span><span class="n">s3</span><span class="p">)</span>
+<span class="n">s2</span><span class="p">.</span><span class="n">unlinkTo</span><span class="p">(</span><span class="n">s4</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>Let’s see if split horizon will save us! Turn on split horizon and re-run the demo.</p>
+
+<p>Can we do better than this, and if so, by how much?</p>
+<h3 id="your-task-6">
+  
+  
+    <a href="#your-task-6" class="anchor-heading" aria-labelledby="your-task-6"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task
+  
+  
+</h3>
+    
+
+<p>Modify <code class="language-plaintext highlighter-rouge">send_routes</code> to implement poison reverse advertisements if the <code class="language-plaintext highlighter-rouge">self.POISON_REVERSE</code> flag is True.</p>
+
+<p>Note: <code class="language-plaintext highlighter-rouge">self.POISON_REVERSE</code> and <code class="language-plaintext highlighter-rouge">self.SPLIT_HORIZON</code> will never be True at the same time. They could both be False, or one of them could be True.</p>
+<h3 id="testing-and-debugging-6">
+  
+  
+    <a href="#testing-and-debugging-6" class="anchor-heading" aria-labelledby="testing-and-debugging-6"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>To check your work, run the unit tests:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 dv_unit_tests.py 7
+</code></pre></div></div>
+<h3 id="check-your-understanding-10">
+  
+  
+    <a href="#check-your-understanding-10" class="anchor-heading" aria-labelledby="check-your-understanding-10"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>Set <code class="language-plaintext highlighter-rouge">self.POISON_REVERSE</code> to True, and re-run the double triangle demo from earlier. How long will it take to reach the correct state now?</p>
+<h2 id="stage-8-counting-to-infinity">
+  
+  
+    <a href="#stage-8-counting-to-infinity" class="anchor-heading" aria-labelledby="stage-8-counting-to-infinity"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 8: Counting to Infinity
+  
+  
+</h2>
+    
+
+<p>Next, let’s implement Rule 7 (Count to Infinity) of distance-vector.</p>
+<h3 id="check-your-understanding-11">
+  
+  
+    <a href="#check-your-understanding-11" class="anchor-heading" aria-labelledby="check-your-understanding-11"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>Recall that split horizon and poison reverse can prevent length-2 routing loops, but not longer ones.</p>
+
+<p>To see why, start the simulator with the loopy topology:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 simulator.py <span class="nt">--start</span> <span class="nt">--default-switch-type</span><span class="o">=</span>dv_router topos.loopy
+</code></pre></div></div>
+
+<p>Wait for all routes to propagate.</p>
+
+<p>Disconnect s1 from s2, e.g. <code class="language-plaintext highlighter-rouge">s2.unlinkTo(s1)</code>.</p>
+
+<p>You can print the forwarding tables in the terminal, e.g. <code class="language-plaintext highlighter-rouge">print(s1)</code>. How long will the routers count? It seems to be forever…despite all of our hard work!</p>
+
+<p>Will we ever stabilize? Can split horizon or poison reverse save the day?</p>
+<h3 id="your-task-7">
+  
+  
+    <a href="#your-task-7" class="anchor-heading" aria-labelledby="your-task-7"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task
+  
+  
+</h3>
+    
+
+<p>Modify <code class="language-plaintext highlighter-rouge">send_routes</code> so that any latency greater than <code class="language-plaintext highlighter-rouge">INFINITY</code> is rounded down to <code class="language-plaintext highlighter-rouge">INFINITY</code> when advertised.</p>
+<h3 id="testing-and-debugging-7">
+  
+  
+    <a href="#testing-and-debugging-7" class="anchor-heading" aria-labelledby="testing-and-debugging-7"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>To check your work, run the unit tests:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 dv_unit_tests.py 8
+</code></pre></div></div>
+
+<p>Common bug: In Stage 2, don’t forget to account for the fact that you shouldn’t forward data packets if the distance in the table is <code class="language-plaintext highlighter-rouge">INFINITY</code>. If you forgot this, the tests won’t catch your bug until Stage 8.</p>
+<h3 id="check-your-understanding-12">
+  
+  
+    <a href="#check-your-understanding-12" class="anchor-heading" aria-labelledby="check-your-understanding-12"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>Re-run the loopy demo from earlier. How long will the routers count now?</p>
+<h2 id="stage-9-poisoning-expired-routes">
+  
+  
+    <a href="#stage-9-poisoning-expired-routes" class="anchor-heading" aria-labelledby="stage-9-poisoning-expired-routes"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 9: Poisoning Expired Routes
+  
+  
+</h2>
+    
+
+<p>Next, let’s implement Rule 5 (Poisoning Expired Routes) of distance-vector.</p>
+<h3 id="check-your-understanding-13">
+  
+  
+    <a href="#check-your-understanding-13" class="anchor-heading" aria-labelledby="check-your-understanding-13"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>Start up the simulator with the linear topology with 7 hosts:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 simulator.py <span class="nt">--start</span> <span class="nt">--default-switch-type</span><span class="o">=</span>dv_router topos.linear <span class="nt">--n</span><span class="o">=</span>7
+</code></pre></div></div>
+
+<p>Wait for all routes to converge (e.g. s7’s table should have a route to h1). This can take a while!</p>
+
+<p>Then, disconnect s1 from s2, e.g. <code class="language-plaintext highlighter-rouge">s1.unlinkTo(s2)</code>.</p>
+
+<p>How long will it take for the route to s1 to be updated in the other routers?</p>
+<h3 id="your-task-8">
+  
+  
+    <a href="#your-task-8" class="anchor-heading" aria-labelledby="your-task-8"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task
+  
+  
+</h3>
+    
+
+<p>Modify <code class="language-plaintext highlighter-rouge">expire_routes</code>.</p>
+
+<p>Any expired routes should get replaced with poison if <code class="language-plaintext highlighter-rouge">self.POISON_EXPIRED</code> is True.</p>
+
+<p>Set the poisoned entry to have an expire time of <code class="language-plaintext highlighter-rouge">api.current_time()+self.ROUTE_TTL</code>. This ensures the poisoned route gets advertised periodically.</p>
+
+<p>Optional, ungraded: Ideally, the periodic advertisements should halt after awhile (i.e. poisoned routes should be removed eventually), because it’s not useful to keep advertising the nonexistence of a route. We won’t test you on this though.</p>
+<h3 id="testing-and-debugging-8">
+  
+  
+    <a href="#testing-and-debugging-8" class="anchor-heading" aria-labelledby="testing-and-debugging-8"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>To check your work, run the unit tests:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 dv_unit_tests.py 9
+</code></pre></div></div>
+<h3 id="check-your-understanding-14">
+  
+  
+    <a href="#check-your-understanding-14" class="anchor-heading" aria-labelledby="check-your-understanding-14"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>What do route removals now propagate relative to?</p>
+
+<p>You’re almost done! Now might be a good time to back up your work. The last stage requires changing your code so far, and you might want to revert to your code before starting Stage 10.</p>
+<h2 id="stage-10a-incremental-triggered-updates">
+  
+  
+    <a href="#stage-10a-incremental-triggered-updates" class="anchor-heading" aria-labelledby="stage-10a-incremental-triggered-updates"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 10A: Incremental Triggered Updates
+  
+  
+</h2>
+    
+
+<p>Timers provide good guarantees of eventual convergence. But, even more optimal behavior results from performing actions in response to network events.</p>
+
+<p>In this stage, you’ll be implementing incremental and triggered updates. Your router will advertise routes every time its table is updated (triggered), and will only advertise the routes that have changed (incremental).</p>
+<h3 id="your-task-9">
+  
+  
+    <a href="#your-task-9" class="anchor-heading" aria-labelledby="your-task-9"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task
+  
+  
+</h3>
+    
+
+<p>Modify <code class="language-plaintext highlighter-rouge">send_routes</code> to handle the case where <code class="language-plaintext highlighter-rouge">force=False</code>.</p>
+
+<p>If <code class="language-plaintext highlighter-rouge">force=False</code>, you should only advertise a route out of a port if the route is different from what you previously sent along that port, or if you haven’t previously sent that route along that port before.</p>
+
+<p>In the <code class="language-plaintext highlighter-rouge">__init__</code> constructor, you can add a <code class="language-plaintext highlighter-rouge">self.history</code> data structure. This can help you record the most recent advertisement sent out of each port for each destination.</p>
+
+<p>Tips:</p>
+<ul>
+  <li>Don’t copy-paste huge amounts of code. Don’t copy-paste the same code over and over. If your code is gross, we won’t help debug it.</li>
+  <li>Helper methods can help you clean up your code. My solution uses two helper methods.</li>
+</ul>
+
+<p>Then, modify <code class="language-plaintext highlighter-rouge">handle_route_advertisement</code> to call <code class="language-plaintext highlighter-rouge">self.send_routes(force=False)</code> whenever the table updates.</p>
+<h3 id="testing-and-debugging-9">
+  
+  
+    <a href="#testing-and-debugging-9" class="anchor-heading" aria-labelledby="testing-and-debugging-9"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>To check your work, run the unit tests:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 dv_unit_tests.py 10
+</code></pre></div></div>
+
+<p>At this point, 28/31 of the Stage 10 tests should pass, and you should see: <code class="language-plaintext highlighter-rouge">.........FF.F..................</code></p>
+<h2 id="stage-10b-triggered-updates-on-link-updown">
+  
+  
+    <a href="#stage-10b-triggered-updates-on-link-updown" class="anchor-heading" aria-labelledby="stage-10b-triggered-updates-on-link-updown"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stage 10B: Triggered Updates on Link Up/Down
+  
+  
+</h2>
+    
+
+<p>The last thing we’ll do is trigger updates whenever a link attached to your router goes down, or a new link is attached to your router.</p>
+<h3 id="your-task-10">
+  
+  
+    <a href="#your-task-10" class="anchor-heading" aria-labelledby="your-task-10"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Your Task
+  
+  
+</h3>
+    
+
+<ol>
+  <li>
+    <p>Implement <code class="language-plaintext highlighter-rouge">handle_link_up</code>.</p>
+
+    <p>This function is called by the framework when a link attached to this router goes up.</p>
+
+    <p>If <code class="language-plaintext highlighter-rouge">self.SEND_ON_LINK_UP</code> is True, your router should get its new neighbor up to speed by immediately advertising all of its routes to that port only. Use the <code class="language-plaintext highlighter-rouge">single_port</code> argument to <code class="language-plaintext highlighter-rouge">send_routes</code> to help.</p>
+  </li>
+  <li>
+    <p>Next, edit <code class="language-plaintext highlighter-rouge">send_routes</code>.</p>
+
+    <p>If <code class="language-plaintext highlighter-rouge">single_port</code> is not None, <code class="language-plaintext highlighter-rouge">send_routes</code> should only send updates to the single port specified, and not any other ports.</p>
+  </li>
+  <li>
+    <p>Finally, implement <code class="language-plaintext highlighter-rouge">handle_link_down</code>.</p>
+
+    <p>This function is called by the framework when a link attached to this router goes down.</p>
+
+    <p>If <code class="language-plaintext highlighter-rouge">self.POISON_ON_LINK_DOWN</code> is True, this function should replace all routes using that port with poison. Then, immediately advertise the new poison to all neighbors.</p>
+
+    <p>If <code class="language-plaintext highlighter-rouge">self.POISON_ON_LINK_DOWN</code> is False, this function should delete all routes using that port.</p>
+
+    <p>Hint: To remove a table entry with key <code class="language-plaintext highlighter-rouge">h</code>, you can use:</p>
+
+    <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="bp">self</span><span class="p">.</span><span class="n">table</span><span class="p">.</span><span class="n">pop</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+</code></pre></div>    </div>
+  </li>
+</ol>
+<h3 id="testing-and-debugging-10">
+  
+  
+    <a href="#testing-and-debugging-10" class="anchor-heading" aria-labelledby="testing-and-debugging-10"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Testing and Debugging
+  
+  
+</h3>
+    
+
+<p>To check your work, run the unit tests:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 dv_unit_tests.py 10
+</code></pre></div></div>
+
+<p>At this point, the remaining 3 tests in Stage 10 should pass, so that 31/31 tests pass.</p>
+
+<p>Common bug: Make sure to use <code class="language-plaintext highlighter-rouge">force=False</code> to advertise incrementally when a link goes down.</p>
+<h3 id="check-your-understanding-15">
+  
+  
+    <a href="#check-your-understanding-15" class="anchor-heading" aria-labelledby="check-your-understanding-15"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check Your Understanding
+  
+  
+</h3>
+    
+
+<p>Start up the simulator with any topology you like. You should now see a much lower time to respond to network events, compared to earlier versions of the router.</p>
+
+<p>If we now have events, what’s the purpose of the timer?</p>
+<h2 id="submission-and-grading">
+  
+  
+    <a href="#submission-and-grading" class="anchor-heading" aria-labelledby="submission-and-grading"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Submission and Grading
+  
+  
+</h2>
+    
+
+<p>Congratulations! You’ve implemented a router that performs a variant of the distance-vector protocol. Your implementation is pretty close to the real-world Routing Information Protocol (RIP).</p>
+
+<p>If you fully finished the project, you should see a score of 100/100 when you run all the unit tests:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 dv_unit_tests.py 10
+</code></pre></div></div>
+
+<p>To submit Project 2, submit only the <code class="language-plaintext highlighter-rouge">dv_router.py</code> file to the Project 2 autograder on Gradescope.</p>
+
+<p>Your grade is entirely computed from the unit tests, split equally among the 10 stages (10% for each stage). Within each stage, all tests are weighted equally.</p>
+
+<p>If you completed the project honestly (no academic misconduct), then the grade you see on Gradescope is the grade you get.</p>
+
+</div>
+    </div>
+</div>
+
+          
+
+          
+        </main>
+        
+
+  <hr>
+  <footer>
+    
+
+    <script>
+(function() {
+  var navList = document.querySelector('.aux-nav-list');
+  if (!navList || !navList.firstElementChild) return;
+  var darkToggle = navList.firstElementChild;
+  darkToggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    toggleDark();
+  });
+})();
+</script>
+
+<script src="../assets/js/jquery.min.js"></script>
+<!--
+June 2024 - looks like the copy button got merged, bless
+https://just-the-docs.com/docs/ui-components/code/#copy-button
+
+<script src="/assets/js/clipboard.min.js"></script>
+<script>
+// adapted from https://stackoverflow.com/a/48078807/1217368
+// Waiting for https://github.com/just-the-docs/just-the-docs/pull/945
+$(document).ready(function () {
+  $('pre.highlight').each(function (i) {
+    // create an id for the current code section
+    var currentId = 'codeBlock' + i
+
+    // find the code section and add the id to it
+    var codeSection = $(this).find('code')
+    codeSection.attr('id', currentId)
+
+    // now create the button, setting the clipboard target to the id
+    var btn = document.createElement('a')
+    btn.setAttribute('type', 'btn')
+    btn.setAttribute('class', 'badge badge-light btn-copy-code')
+    btn.setAttribute('data-clipboard-target', '#' + currentId)
+    btn.innerHTML = '<i class="fal fa-copy"></i> Copy'
+    $(this).after(btn)
+  })
+
+  new ClipboardJS('.btn-copy-code')
+})
+</script>
+-->
+
+<script src="../assets/js/tocbot.min.js"></script>
+<script>
+// Tries to mirror the HTML TOC
+tocbot.init({
+  tocSelector: '.js-toc',
+  contentSelector: '.main-content',
+  headingSelector: 'h2, h3',
+  ignoreSelector: '.no_toc',
+  hasInnerContainers: true,
+  linkClass: 'nav-list-link',
+  activeLinkClass: 'active',
+  listClass: 'nav-list',
+  listItemClass: 'nav-list-item',
+  activeListItemClass: 'active',
+  collapseDepth: 3,
+  scrollSmooth: false,
+});
+</script>
+
+
+    
+  </footer>
+
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+
+<!-- Mirrored from sp25.cs168.io/proj2/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 19 Nov 2025 23:52:22 GMT -->
+</html>
+

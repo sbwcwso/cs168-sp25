@@ -1,0 +1,1093 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+
+<!-- Mirrored from sp25.cs168.io/proj1/guide/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 19 Nov 2025 23:50:50 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+.site-nav > ul.nav-list:first-child > li > a,
+.site-nav > ul.nav-list:first-child > li > ul > li:not(:nth-child(1)) > a,
+.site-nav > ul.nav-list:first-child > li > ul > li > ul > li > a {
+  background-image: none;
+}
+
+.site-nav > ul.nav-list:not(:first-child) a,
+.site-nav li.external a {
+  background-image: none;
+}
+
+.site-nav > ul.nav-list:first-child > li:nth-child(5) > ul > li:nth-child(1) > a {
+  font-weight: 600;
+  text-decoration: none;
+}.site-nav > ul.nav-list:first-child > li:nth-child(5) > button svg,
+.site-nav > ul.nav-list:first-child > li:nth-child(5) > ul > li:nth-child(1) > button svg {
+  transform: rotate(-90deg);
+}.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(5) > ul.nav-list,
+.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(5) > ul.nav-list > li.nav-list-item:nth-child(1) > ul.nav-list {
+  display: block;
+}
+  </style>
+
+  
+
+  
+    <script src="../../assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="../../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+  <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+
+
+
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Traceroute Guide | CS 168 Spring 2025</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Traceroute Guide" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Introduction to the Internet at UC Berkeley" />
+<meta property="og:description" content="Introduction to the Internet at UC Berkeley" />
+<link rel="canonical" href="index.html" />
+<meta property="og:url" content="https://sp25.cs168.io/proj1/guide/" />
+<meta property="og:site_name" content="CS 168 Spring 2025" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Traceroute Guide" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Introduction to the Internet at UC Berkeley","headline":"Traceroute Guide","url":"https://sp25.cs168.io/proj1/guide/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="preload" href="../../assets/css/just-the-docs-dark.css" as="style" />
+
+<!-- Intentionally duplicates the default theme stylesheet so there's a fallback when changing themes -->
+<link id="jtdThemeCSS" rel="stylesheet" href="../../assets/css/just-the-docs-default.css">
+
+<script>
+  /* Script to enable persistent dark mode. */
+
+  jtd.getTheme = function() {
+    var cssFileHref = (document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]')).getAttribute('href');
+    return cssFileHref.substring(cssFileHref.lastIndexOf('-') + 1, cssFileHref.length - 4);
+  }
+
+  jtd.setTheme = function(theme) {
+    var cssFile = document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]');
+    cssFile.setAttribute('href', cssFile.getAttribute('href').replace(jtd.getTheme(), theme));
+  }
+
+  let toggleDark = () => {
+    let setDark = jtd.getTheme() !== 'dark';
+    document.documentElement.setAttribute(
+      'data-theme',
+      setDark ? 'dark' : 'default',
+    );
+    jtd.setTheme(setDark ? 'dark' : 'default');
+    localStorage.setItem('darkMode', String(setDark));
+  };
+
+  if (localStorage.getItem('darkMode') === 'true') {
+    toggleDark();
+  }
+</script>
+
+<!-- Script for LaTeX rendering. -->
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script>
+function renderKaTeX() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true},
+    ],
+  });
+}
+</script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js" onload="renderKaTeX();"></script>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  <div class="side-bar">
+  <div class="site-header" role="banner">
+    <a href="../../index.html" class="site-title lh-tight">
+  CS 168 Spring 2025
+
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Toggle menu" aria-pressed="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div><nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="../../calendar/index.html" class="nav-list-link">Calendar</a></li><li class="nav-list-item"><a href="../../policies/index.html" class="nav-list-link">Policies</a></li><li class="nav-list-item"><a href="../../resources/index.html" class="nav-list-link">Resources</a></li><li class="nav-list-item"><a href="../../staff/index.html" class="nav-list-link">Staff</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="toggle items in Project 1: Traceroute category" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+    </button><a href="../index.html" class="nav-list-link">Project 1: Traceroute</a><ul class="nav-list"><li class="nav-list-item"><a href="index.html" class="nav-list-link">Traceroute Guide</a></li><li class="nav-list-item"><a href="../setup/index.html" class="nav-list-link">Project 1: Setup</a></li><li class="nav-list-item"><a href="../proj1a/index.html" class="nav-list-link">Project 1A: Basic Traceroute</a></li><li class="nav-list-item"><a href="../proj1b/index.html" class="nav-list-link">Project 1B: Traceroute Error Handling</a></li></ul></li><li class="nav-list-item"><a href="../../proj2/index.html" class="nav-list-link">Project 2: Routing</a></li><li class="nav-list-item"><a href="../../proj3/index.html" class="nav-list-link">Project 3: Transport</a></li><li class="nav-list-item"><a href="../../exam/index.html" class="nav-list-link">Exam Logistics</a></li></ul>
+
+  
+</nav>
+
+
+  
+  
+    <footer class="site-footer">
+      Report an <a href="https://dap.berkeley.edu/get-help/report-web-accessibility-issue">accessibility issue</a>.<br><br>
+
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    </footer>
+  
+</div>
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search CS 168 Spring 2025" aria-label="Search CS 168 Spring 2025" autocomplete="off">
+    <label for="search-input" class="search-label"><svg viewBox="0 0 24 24" class="search-icon"><use xlink:href="#svg-search"></use></svg></label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+    <nav aria-label="Auxiliary" class="aux-nav">
+  <ul class="aux-nav-list">
+    
+      <li class="aux-nav-list-item">
+        <a href="#" class="site-button"
+          
+        >
+          Dark Mode
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://textbook.cs168.io/" class="site-button"
+          
+        >
+          Textbook
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://edstem.org/us/courses/71907" class="site-button"
+          
+        >
+          Ed
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://oh.cs168.io/" class="site-button"
+          
+        >
+          OH Queue
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform" class="site-button"
+          
+        >
+          Extensions
+        </a>
+      </li>
+    
+  </ul>
+</nav>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-nav-list">
+    <li class="breadcrumb-nav-list-item"><a href="../index.html">Project 1: Traceroute</a></li>
+    <li class="breadcrumb-nav-list-item"><span>Traceroute Guide</span></li>
+  </ol>
+</nav>
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <div class="project">
+    <div class="content-container">
+        
+            <nav class="content-nav nav-list js-toc" aria-label="In-page navigation">
+                
+    <ul><li class="nav-list-item"><a href="#traceroute-guide" class="nav-list-link">Traceroute Guide</a><ul><li class="nav-list-item"><a href="#1-networking-background" class="nav-list-link">1. Networking Background</a><ul><li class="nav-list-item"><a href="#11-protocols" class="nav-list-link">1.1. Protocols</a></li><li class="nav-list-item"><a href="#12-building-the-internet" class="nav-list-link">1.2. Building the Internet</a></li><li class="nav-list-item"><a href="#13-properties-of-the-internet" class="nav-list-link">1.3. Properties of the Internet</a></li><li class="nav-list-item"><a href="#14-higher-layers" class="nav-list-link">1.4. Higher Layers</a></li><li class="nav-list-item"><a href="#15-headers" class="nav-list-link">1.5. Headers</a></li><li class="nav-list-item"><a href="#16-multiple-headers" class="nav-list-link">1.6. Multiple Headers</a></li><li class="nav-list-item"><a href="#17-demultiplexing" class="nav-list-link">1.7. Demultiplexing</a></li><li class="nav-list-item"><a href="#18-demultiplexing-with-ports" class="nav-list-link">1.8. Demultiplexing with Ports</a></li></ul></li><li class="nav-list-item"><a href="#2-introducing-traceroute" class="nav-list-link">2. Introducing Traceroute</a><ul><li class="nav-list-item"><a href="#21-time-to-live-ttl" class="nav-list-link">2.1. Time-to-Live (TTL)</a></li><li class="nav-list-item"><a href="#22-exploiting-ttl" class="nav-list-link">2.2. Exploiting TTL</a></li><li class="nav-list-item"><a href="#23-repeated-probing" class="nav-list-link">2.3: Repeated Probing</a></li><li class="nav-list-item"><a href="#24-unreachable-ports" class="nav-list-link">2.4: Unreachable Ports</a></li></ul></li><li class="nav-list-item"><a href="#3-header-structure" class="nav-list-link">3. Header Structure</a><ul><li class="nav-list-item"><a href="#31-ip-header-fields" class="nav-list-link">3.1: IP Header Fields</a></li><li class="nav-list-item"><a href="#32-udp-header-fields" class="nav-list-link">3.2: UDP Header Fields</a></li><li class="nav-list-item"><a href="#33-icmp-header-fields" class="nav-list-link">3.3: ICMP Header Fields</a></li></ul></li><li class="nav-list-item"><a href="#suggested-reference-materials" class="nav-list-link">Suggested Reference Materials</a></li></ul></li></ul>
+    
+            </nav>
+        
+        <div class="content">
+<h1 id="traceroute-guide">
+  
+  
+    <a href="#traceroute-guide" class="anchor-heading" aria-labelledby="traceroute-guide"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Traceroute Guide
+  
+  
+</h1>
+    
+
+<p>This guide contains all the knowledge you need to complete Project 1A and Project 1B.</p>
+
+<p>This guide doesn’t depend on any previous lectures, though Lectures 1–4 (introduction lectures) may be helpful.</p>
+
+<p><a href="https://docs.google.com/presentation/d/1Ti4oUP0di9LXrlz3KTlMEYEwhhldMAEst8HqyRZlsq8">Here is a slideshow version of this guide.</a></p>
+<h2 id="1-networking-background">
+  
+  
+    <a href="#1-networking-background" class="anchor-heading" aria-labelledby="1-networking-background"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1. Networking Background
+  
+  
+</h2>
+    
+<h3 id="11-protocols">
+  
+  
+    <a href="#11-protocols" class="anchor-heading" aria-labelledby="11-protocols"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1.1. Protocols
+  
+  
+</h3>
+    
+
+<p>In this class, much of our focus will be on <strong>protocols</strong> that specify how machines exchange in communication. What is the format of the messages they exchange, and how do they respond to those messages?</p>
+
+<p>Everybody using the protocol needs to agree on how the data is formatted, and what they should do in response to different messages.</p>
+
+<p>As an analogy, consider a protocol for asking a question in class. First, you should raise your hand. You should wait for the teacher to call on you before you say your question. If the teacher doesn’t call on you, you could say “Excuse me!” to get their attention.</p>
+
+<p>Here’s an example of a protocol. Alice and Bob both say hello, then Alice requests a file, and Bob replies with the file. To define this protocol, we need to define syntax (e.g. how to write “give me this file” in 1s and 0s), and semantics (e.g. Alice must receive a hello from Bob before requesting a file).</p>
+
+<p>Different protocols are designed for different needs. For example, if Alice needs to get the file as quickly as possible, we might design a protocol without the initial hello messages.</p>
+
+<p>Designing a good protocol can be harder than it seems! We might also need to account for edge cases, bugs, and malicious behavior. For example, what if Alice requests a file, and Bob replies with hello? How should Alice respond?</p>
+<h3 id="12-building-the-internet">
+  
+  
+    <a href="#12-building-the-internet" class="anchor-heading" aria-labelledby="12-building-the-internet"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1.2. Building the Internet
+  
+  
+</h3>
+    
+
+<p>To design the Internet, let’s think about the postal system as an analogy. How do we design the postal system?</p>
+
+<p><strong>Building block 1</strong>: We need some physical technology to move data across space. It could be a mailman walking, a mail truck, an airplane, the Pony Express, carrier pigeons, etc.</p>
+
+<p>Similarly, in the Internet, we need some physical technology to move bits across space. It could be voltages on an electrical wire, light signals on an optical fiber, wireless radio waves, etc.</p>
+
+<p><strong>Building block 2</strong>: Using our physical technology, we can create links to connect everybody in the local town.</p>
+
+<p>Similarly, in the Internet, we can use our physical technology to link up everybody in a local area.</p>
+
+<p><img src="../../assets/projects/proj1/01-lan.png" width="175px" alt="" /></p>
+
+<p><strong>Building block 3</strong>: What if we wanted to connect houses in different towns? We could create direct links between every pair of houses, but this is expensive.</p>
+
+<p><img src="../../assets/projects/proj1/02-mesh.png" width="400px" alt="" /></p>
+
+<p>Instead, we could introduce a post office in each town. Now, we just need a single cross-town link to connect the two post offices.</p>
+
+<p><img src="../../assets/projects/proj1/03-router.png" width="400px" alt="" /></p>
+
+<p>If I’m in Oakland, and I want to send mail to you in Berkeley: I send my letter to the Oakland post office. The Oakland post office forwards the letter to the Berkeley post office. Finally, the Berkeley post office forwards the letter to you.</p>
+
+<p>With enough post offices, we can connect all the towns in the world!</p>
+<h3 id="13-properties-of-the-internet">
+  
+  
+    <a href="#13-properties-of-the-internet" class="anchor-heading" aria-labelledby="13-properties-of-the-internet"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1.3. Properties of the Internet
+  
+  
+</h3>
+    
+
+<p>Notice that our design decomposed the system into layers of abstraction. Each layer relies on services from the layer below. Each layer then provides its services to the layer above.</p>
+
+<p><strong>Layer 1 (Physical)</strong> moves bits across space.</p>
+
+<p><strong>Layer 2 (Link)</strong> creates links in a local network. Layer 2 relies on the technology we built at Layer 1.</p>
+
+<p><strong>Layer 3 (Internet)</strong> connects up local networks to form the Internet. Layer 3 relies on the local networks we built at Layer 2.</p>
+
+<p>The Internet is often called a <strong>“network of networks.”</strong> Each operator runs its own local network (think of it like a small town). Then, the local networks connect to each other to form the Internet.</p>
+
+<p><img src="../../assets/projects/proj1/04-network-of-networks.png" width="750px" alt="" /></p>
+
+<p>There are two types of machines on the Internet:</p>
+
+<p><strong>End hosts</strong> are the machines actually talking to each other (e.g. your laptop, your phone, Google’s web server). In the analogy, these are the houses. We usually draw end hosts as circles.</p>
+
+<p><strong>Routers</strong> (also known as switches) are the machines that receive messages and forward them toward their destination. In the analogy, these are the post offices. We usually draw routers as squares.</p>
+
+<p>In our model, a link connects two machines. However, the source and destination are not necessarily directly connected with a link.</p>
+
+<p>Instead, a message can take multiple <strong>hops</strong> to reach the destination. When a router receives a message, it must <strong>forward</strong> the message closer to its final destination.</p>
+
+<p><img src="../../assets/projects/proj1/05-path-through-network.png" width="750px" alt="" /></p>
+
+<p>For now, we won’t discuss how the routers figure out where to forward the messages. Though, do note that if you send a bunch of messages to the same destination, they’re not all guaranteed to take the same path.</p>
+
+<p>The Internet only offers <strong>best-effort</strong> service. This means that messages could get lost, reordered, corrupted, etc. The network will try its best to deliver your message, but there are no guarantees.</p>
+
+<p>If we want something better than best-effort, we’ll have to build more layers.</p>
+<h3 id="14-higher-layers">
+  
+  
+    <a href="#14-higher-layers" class="anchor-heading" aria-labelledby="14-higher-layers"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1.4. Higher Layers
+  
+  
+</h3>
+    
+
+<p><strong>Layer 4 (Transport)</strong> adds extra features (e.g. re-sending lost messages) to guarantee reliable delivery. Layer 4 also provides a feature called ports (discussed further below). Layer 4 relies on the best-effort global delivery that we built at Layer 3.</p>
+
+<p><strong>Layer 7 (Application)</strong> is where we build actual programs that use the Internet. It relies on the features (reliability, ports) we built at Layer 4.</p>
+
+<p><img src="../../assets/projects/proj1/06-layers.png" width="750px" alt="" /></p>
+
+<p>In this project, our main focus will be at Layer 3 (Internet) and Layer 4 (Transport).</p>
+<h3 id="15-headers">
+  
+  
+    <a href="#15-headers" class="anchor-heading" aria-labelledby="15-headers"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1.5. Headers
+  
+  
+</h3>
+    
+
+<p>Suppose A wants to send a message to B.</p>
+
+<p>A takes the bits of the message and transmits them to the next router along the path. The router has no idea what to do with these packets!</p>
+
+<p><img src="../../assets/projects/proj1/07-no-headers.png" width="600px" alt="" /></p>
+
+<p>When we send a message, we need to include some metadata, so that the intermediate routers and the recipient know what to do with the bits they receive.</p>
+
+<p>In the postal analogy: We have to put the letter in an envelope. The envelope describes what to do with the letter.</p>
+
+<p>The main unit of data on the Internet is a <strong>packet</strong>. A packet contains a <strong>header</strong> with metadata about the message, followed by a <strong>payload</strong> containing the message itself.</p>
+
+<p><img src="../../assets/projects/proj1/08-header.png" width="600px" alt="" /></p>
+
+<p>What metadata goes in the header?</p>
+
+<p>We have to include the destination address, so that the packet can be delivered to the correct recipient.</p>
+
+<p>We often also include the source address, in case the recipient wants to send replies back.</p>
+
+<p>For this project, we won’t discuss where these addresses come from. We’ll magically assume that all machines have unique IP addresses, which are written as four numbers separated by dots (e.g. 3.3.3.3).</p>
+
+<p>Machines also have human-readable names like <code class="language-plaintext highlighter-rouge">www.berkeley.edu</code>, and you might see them in the project sometimes. For this project, we won’t discuss where these names come from. We’ll magically assume that everyone can convert between names and addresses as needed (check out DNS if you want a preview).</p>
+<h3 id="16-multiple-headers">
+  
+  
+    <a href="#16-multiple-headers" class="anchor-heading" aria-labelledby="16-multiple-headers"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1.6. Multiple Headers
+  
+  
+</h3>
+    
+
+<p>Let’s go back to the postal analogy briefly. Suppose the boss of Company A wants to write a letter to the boss of Company B. How does the message get sent?</p>
+
+<p><img src="../../assets/projects/proj1/09-multiheader1.png" width="600px" alt="" /></p>
+
+<p>Company A’s boss folds the letter and hands it to their secretary. Then, the secretary puts the letter in an envelope with Company B’s boss’s full name.</p>
+
+<p><img src="../../assets/projects/proj1/10-multiheader2.png" width="600px" alt="" /></p>
+
+<p>The secretary passes this letter to the mailroom. The postal worker puts the letter in a box with Company B’s street address on it, and puts the package in a delivery truck.</p>
+
+<p><img src="../../assets/projects/proj1/11-multiheader3.png" width="600px" alt="" /></p>
+
+<p>At this point, the letter itself is wrapped in multiple layers of identifying information (envelope, box). The delivery company sends the letter to Company B (possibly across several trucks, planes, mailmen, etc.).</p>
+
+<p><img src="../../assets/projects/proj1/12-multiheader4.png" width="600px" alt="" /></p>
+
+<p>When the letter reaches Company B, the mailroom removes the box and passes the envelope to the secretary.</p>
+
+<p><img src="../../assets/projects/proj1/13-multiheader5.png" width="600px" alt="" /></p>
+
+<p>Then, the secretary sees the boss’s name on the envelope, removes the envelope, and passes the letter up to the Company B boss.</p>
+
+<p><img src="../../assets/projects/proj1/14-multiheader6.png" width="600px" alt="" /></p>
+
+<p>Notice that as we moved to lower abstraction layers, we wrapped more headers around the data. Then, as we moved to higher abstraction layers, we peeled layers off the data.</p>
+
+<p><img src="../../assets/projects/proj1/15-wrapping-unwrapping.png" width="750px" alt="" /></p>
+
+<p>Each layer only has to understand its own header, and is “communicating” (in some sense) with its peers at the same layer. When Secretary A writes the name on the envelope, that’s meant for Secretary B to read (not the mailmen, or the boss).</p>
+
+<p>More formally, on the Internet, peers at the same layer communicate by establishing a protocol at that layer. The protocol only makes sense to entities at that specific layer.</p>
+
+<p><img src="../../assets/projects/proj1/16-layer-peers.png" width="750px" alt="" /></p>
+
+<p>In this project, our main focus will be the Layer 3 (Internet) and Layer 4 (Transport) headers.</p>
+
+<p>This means that our packets will have an outer, lower-layer header (e.g. Layer 3), and an inner, higher-layer header (e.g. Layer 4).</p>
+<h3 id="17-demultiplexing">
+  
+  
+    <a href="#17-demultiplexing" class="anchor-heading" aria-labelledby="17-demultiplexing"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1.7. Demultiplexing
+  
+  
+</h3>
+    
+
+<p>As long as the sender and recipient both agree on the stack of protocols being used, they can choose whatever stack of protocols they want (generally one per layer).</p>
+
+<p>When the recipient gets the packet, it must unwrap the headers, passing the packet up through higher-layer protocols.</p>
+
+<p><img src="../../assets/projects/proj1/17-demultiplex.png" width="750px" alt="" /></p>
+
+<p>How did IP know to pass the packet to the TCP code, not the UDP code?</p>
+
+<p>How did TCP know to pass the packet to the HTTP code, not the SMTP code?</p>
+
+<p>To solve this problem, we will add an additional header field for <strong>demultiplexing</strong>. This header field tells us what the next higher-layer protocol is. In other words, it tells us what protocol we should use to parse the remaining payload, after we strip away our layer’s header.</p>
+
+<p><img src="../../assets/projects/proj1/18-layer3-demultiplex.png" width="400px" alt="" /></p>
+<h3 id="18-demultiplexing-with-ports">
+  
+  
+    <a href="#18-demultiplexing-with-ports" class="anchor-heading" aria-labelledby="18-demultiplexing-with-ports"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1.8. Demultiplexing with Ports
+  
+  
+</h3>
+    
+
+<p>Demultiplexing also works at Layer 4.</p>
+
+<p>Each running application on your computer is associated with a <strong>port number</strong>.</p>
+
+<p>When the Layer 4 protocol receives a packet, it uses the port number to pass the packet to the corresponding application.</p>
+
+<p><img src="../../assets/projects/proj1/19-layer4-demultiplex.png" width="600px" alt="" /></p>
+
+<p>In the postal analogy: Imagine if you and your housemate both have the street address. If someone sends a letter to your house, is it for you or your housemate? We can distinguish by assigning room numbers to each housemate.</p>
+
+<p>Note that demultiplexing can work at both Layer 3 and Layer 4. In the outer Layer 3 header, we write which Layer 4 protocol is up next. Then, in the inner Layer 4 header, we write which application is up next.</p>
+
+<p><img src="../../assets/projects/proj1/20-demultiplex-headers.png" width="500px" alt="" /></p>
+
+<p>Note that if two applications are exchanging messages back-and-forth, both applications have a port number.</p>
+
+<p><img src="../../assets/projects/proj1/21-ports.png" width="750px" alt="" /></p>
+
+<p>Recall that Layer 4 can be used to implement different features, such as demultiplexing and reliability. Different protocols offer different features.</p>
+
+<p>In this project, we’ll use <strong>UDP</strong> (User Datagram Protocol) as our Layer 4 protocol. UDP offers demultiplexing with ports, but it does not offer reliability.</p>
+
+<p>Disclaimer: In networking, there are two different things, both called “ports.” We just saw <em>logical ports</em>, which are numbers used to identify applications in software. There’s a naming conflict with <em>physical ports</em>, which are the holes you plug a cable into. In this project, we’ll mainly deal with logical ports (and will clarify if it’s unclear).</p>
+<h2 id="2-introducing-traceroute">
+  
+  
+    <a href="#2-introducing-traceroute" class="anchor-heading" aria-labelledby="2-introducing-traceroute"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 2. Introducing Traceroute
+  
+  
+</h2>
+    
+<h3 id="21-time-to-live-ttl">
+  
+  
+    <a href="#21-time-to-live-ttl" class="anchor-heading" aria-labelledby="21-time-to-live-ttl"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 2.1. Time-to-Live (TTL)
+  
+  
+</h3>
+    
+
+<p>Routers on the Internet can be buggy.</p>
+
+<p><img src="../../assets/projects/proj1/routing-loop.svg" width="750px" alt="Topology: Your Computer to 1.1.1.1 to 2.2.2.2 to 3.3.3.3 to 4.4.4.4 to 3.3.3.3, creating a loop between 3.3.3.3. Destination (5.5.5.5) never reachable." /></p>
+
+<p>Suppose you want to send packets to 5.5.5.5.</p>
+
+<p>You forward the packet to 2.2.2.2.</p>
+
+<p>Then, 2.2.2.2 decides to forward the packet to 3.3.3.3.</p>
+
+<p>Now, imagine 3.3.3.3 and 4.4.4.4 are buggy routers. 3.3.3.3 sends the packet to 4.4.4.4, which sends the packet back to 3.3.3.3, which sends the packet back to 4.4.4.4, and so on. Our packet is trapped in an infinite loop!</p>
+
+<p>It would be a waste of resources if 3.3.3.3 and 4.4.4.4 kept forwarding the same packet forever.</p>
+
+<p>To solve this problem, we’ll add an extra header in the Layer 3 (IP) header, called the <strong>time-to-live (TTL)</strong>. The TTL imposes a maximum number of hops that a packet can take before it expires.</p>
+
+<p>When a router receives a packet, it first decrements the TTL (modifying the header) before forwarding the packet.</p>
+
+<p>If you receive a packet with a TTL of 1, you’ll modify the header and reach a TTL of 0. This means that the packet has expired, so you should drop the packet (ignore it and don’t forward it).</p>
+
+<p>When a router receives an expired packet, it should also send an error message back to the original sender, so that the sender knows that their packet was dropped.</p>
+<h3 id="22-exploiting-ttl">
+  
+  
+    <a href="#22-exploiting-ttl" class="anchor-heading" aria-labelledby="22-exploiting-ttl"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 2.2. Exploiting TTL
+  
+  
+</h3>
+    
+
+<p>Normally, if you send a packet and receive a response packet, you don’t know what path the packets used to travel through the network. In other words, you can’t figure out which intermediate routers forwarded your packet. None of the header fields tell you about the path the packet used.</p>
+
+<p>Can you think of a way to exploit the TTL field to discover the routers along the path between you and a specific destination?</p>
+
+<p><em>Manul zone. You may stare at the manul while you think about the question. The manul requests that you don’t scroll to see the answer until you’ve given it some deep thought.</em></p>
+
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Otocolobus_manul_by_Henry_Söderlund.jpg/640px-Otocolobus_manul_by_Henry_Söderlund.jpg" alt="Picture of a manul." /></p>
+
+<p><em>End of the manul zone.</em></p>
+
+<p>The key realization is: If we set the TTL low enough, the packet will expire before reaching the destination. When the packet expires, the router will send you an error message. The error message header will say: “From router, to you.” This allows you to discover a router along the path to the destination!</p>
+
+<p>The <strong>traceroute</strong> utility tries to discover all the routers along the path between you and a specified destination, by sending packets with successively higher TTLs.</p>
+
+<p>At a high level, traceroute works like this:</p>
+
+<p><img src="../../assets/projects/proj1/single-path-longer.svg" width="750px" alt="Topology: Your Computer to 2.2.2.2 to 3.3.3.3 to 4.4.4.4 to 5.5.5.5 (Destination)" /></p>
+
+<p>Send a packet to the destination, with TTL 1. This will reach the first router and expire there. The first router (1.1.1.1) will send you an error message, which lets you discover the first router.</p>
+
+<p>Send a packet to the destination, with TTL 2. This will reach the second router and expire there. The second router (2.2.2.2) will send you an error message, which lets you discover the second router.</p>
+
+<p>Send a packet to the destination, with TTL 3. This will reach the third router (3.3.3.3) and expire there. The third router will send you an error message, which lets you discover the third router.</p>
+
+<p>Notice that every packet you send is intended for the specified destination. You’re never sending packets intended for intermediate routers (since the whole point of traceroute is, you don’t know who those routers are).</p>
+
+<p>The packets we send are UDP-over-IP packets. By contrast, the routers’ error messages are ICMP-over-IP packets. The ICMP protocol has a different header structure, which allows the router to encode the specific type of error in the header (in this case, the error is “TTL Exceeded”).</p>
+
+<p>Note: In real life, not all routers are guaranteed to send back an error message. Traceroute just needs to print out all the routers it discovers (even if some of the routers on the path were not discovered).</p>
+<h3 id="23-repeated-probing">
+  
+  
+    <a href="#23-repeated-probing" class="anchor-heading" aria-labelledby="23-repeated-probing"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 2.3: Repeated Probing
+  
+  
+</h3>
+    
+
+<p>There are two small problems with our traceroute design so far.</p>
+
+<ol>
+  <li>
+    <p>The Internet is best-effort, and the Layer 4 protocol we chose (UDP) doesn’t provide reliability. This means that the packets we’re sending could get dropped, and the reply packets from routers could also get lost.</p>
+  </li>
+  <li>
+    <p>What if there are multiple paths between you and the specific destination? There might be two routers that are both 3 hops away from you. Ideally, we’d like to discover the routers along all the paths.</p>
+  </li>
+</ol>
+
+<p><img src="../../assets/projects/proj1/multi-path.svg" width="900px" alt="Two Path Topology: Your Computer to 1.1.1.1 to 2.2.2.2 to 3.3.3.3 to 6.6.6.6 to 7.7.7.7 (Destination), and Your Computer to 1.1.1.1 to 4.4.4.4 to 5.5.5.5 to 6.6.6.6 to 7.7.7.7 (Destination)" /></p>
+
+<p>To solve both of these problems, instead of sending just one packet for each TTL, we will send multiple packets for each TTL.</p>
+
+<p>By the way, each packet we send during traceroute is sometimes called a <strong>probe</strong>. Sending multiple probes helps mitigate both problems!</p>
+
+<ol>
+  <li>
+    <p>Probes and responses can still get dropped, but we’re now sending multiple probes, so we’ve increased the chance of at least one probe/response being successful.</p>
+  </li>
+  <li>
+    <p>If we send multiple probes, we can try to hit all the routers a certain number of hops away.</p>
+
+    <p>Note that in real-life, there’s no guarantee that we discover all routers at a given distance from our probes. For example, all probes with TTL 3 could take the top path, so that we only discover 3.3.3.3 but not 5.5.5.5. To simplify things, our project autograder will magically guarantee that your probes will hit all routers.</p>
+  </li>
+</ol>
+<h3 id="24-unreachable-ports">
+  
+  
+    <a href="#24-unreachable-ports" class="anchor-heading" aria-labelledby="24-unreachable-ports"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 2.4: Unreachable Ports
+  
+  
+</h3>
+    
+
+<p>How do we know when we’re done running traceroute?</p>
+
+<p>Consider the example from earlier:</p>
+
+<p><img src="../../assets/projects/proj1/single-path-longer.svg" width="750px" alt="Topology: Your Computer to 2.2.2.2 to 3.3.3.3 to 4.4.4.4 to 5.5.5.5 (Destination)" /></p>
+
+<p>When you send a packet with TTL 4, it’s going to reach the destination.</p>
+
+<p>If the destination doesn’t reply to us, we won’t know that we’ve finished tracing a path to the destination. We’d keep sending packets with TTL 5, TTL 6, TTL 7, etc. and get no replies.</p>
+
+<p>To convince the destination to send us a reply, we’ll intentionally send the packet to an <strong>unreachable port</strong> at the destination.</p>
+
+<p>Recall that on a computer, each running service is associated with a port number. If we pick a port number that’s not associated with any running service, the destination computer will get confused and send back a “Port Unreachable” error message: “The port you asked for does not correspond to an existing application.”</p>
+
+<p>The “Port Unreachable” message is sent as an ICMP-over-IP packet. Remember: The ICMP protocol has a different header structure, including an error code (in this case, the error is “Port Unreachable”).</p>
+
+<p>Note: This behavior is highly dependent on the configuration at the destination machine. To simplify things, the autograder will make all destinations send the Port Unreachable message, but not all real-life machines send this message.</p>
+
+<p>Note: There’s no formal standard for this, but many computers are configured to never use port number 33434, so that traceroute can use this port to trigger Port Unreachable messages.</p>
+<h2 id="3-header-structure">
+  
+  
+    <a href="#3-header-structure" class="anchor-heading" aria-labelledby="3-header-structure"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 3. Header Structure
+  
+  
+</h2>
+    
+
+<p>In this project, as you implement traceroute, you’ll have to send out packets, filling in any necessary header fields.</p>
+
+<p>You’ll also need to receive packets and process any relevant header fields.</p>
+
+<p>In this section, we’ll highlight the relevant header fields you need to know for this project.</p>
+<h3 id="31-ip-header-fields">
+  
+  
+    <a href="#31-ip-header-fields" class="anchor-heading" aria-labelledby="31-ip-header-fields"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 3.1: IP Header Fields
+  
+  
+</h3>
+    
+
+<div class="table-wrapper"><table>
+<colgroup>
+<col span="1" style="width: 20%;" />
+<col span="1" style="width: 5%;" />
+<col span="1" style="width: 75%;" />
+</colgroup>
+<thead>
+  <tr>
+    <th>Field</th>
+    <th>Length (in bits)</th>
+    <th>Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>Version</td>
+    <td>4</td>
+    <td>
+        Version of the IP protocol being used.
+        <br />
+        For this project, we always use IPv4 (version 4).
+    </td>
+  </tr>
+  <tr>
+    <td class="is-even">Header Length</td>
+    <td class="is-even">4</td>
+    <td class="is-even">
+        Length of the IP header. Measured in 4-byte words.
+        <br />
+        (This is needed because of the variable-length options at the end).
+    </td>
+  </tr>
+  <tr>
+    <td>Type of Service</td>
+    <td>8</td>
+    <td>
+        Used to mark packets as high-priority.
+        <br />
+        Not needed for this project.
+    </td>
+  </tr>
+  <tr>
+    <td class="is-even">Total Packet Length</td>
+    <td class="is-even">16</td>
+    <td class="is-even">
+        Length of the entire packet (header and payload). Measured in bytes.
+    </td>
+  </tr>
+  <tr>
+    <td>Identification</td>
+    <td>16</td>
+    <td>
+        Used for fragmentation. Not needed for this project.
+    </td>
+  </tr>
+  <tr>
+    <td class="is-even">Flags</td>
+    <td class="is-even">3</td>
+    <td class="is-even">
+        Used for fragmentation. Not needed for this project.
+    </td>
+  </tr>
+  <tr>
+    <td>Offset</td>
+    <td>13</td>
+    <td>
+        Used for fragmentation. Not needed for this project.
+    </td>
+  </tr>
+  <tr>
+    <td class="is-even">TTL</td>
+    <td class="is-even">8</td>
+    <td class="is-even">
+        Number of hops left before this packet expires.
+    </td>
+  </tr>
+  <tr>
+    <td>Protocol</td>
+    <td>8</td>
+    <td>
+        Which higher-layer protocol should we pass the IP payload to?
+        <br />
+        Relevant codes for this project: 1 = ICMP. 17 = UDP.
+    </td>
+  </tr>
+  <tr>
+    <td class="is-even">Checksum</td>
+    <td class="is-even">16</td>
+    <td class="is-even">
+        Checks that the packet wasn't corrupted in transit. For this project, you can ignore checksums:
+        <ul>
+            <li>All outgoing packets will set this field to 0 (indicating no checksum was computed).</li>
+            <li>You don't need to verify checksums on incoming packets.</li>
+        </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>Source Address</td>
+    <td>32</td>
+    <td>
+        IP address of the machine sending the packet.
+    </td>
+  </tr>
+  <tr>
+    <td class="is-even">Destination Address</td>
+    <td class="is-even">32</td>
+    <td class="is-even">
+        IP address of the destination machine.
+    </td>
+  </tr>
+  <tr>
+    <td>Options</td>
+    <td>Variable</td>
+    <td>
+        Variable-length field to request advanced functionality.
+        <br />
+        If no special processing is needed, this field is empty (0 bytes long).
+        <br />
+        For this project, you can (mostly) ignore options:
+        <ul>
+            <li>All outgoing packets won't have this field.</li>
+            <li>If an incoming packet has Options, you can ignore them.</li>
+        </ul>
+    </td>
+  </tr>
+</tbody>
+</table></div>
+<h3 id="32-udp-header-fields">
+  
+  
+    <a href="#32-udp-header-fields" class="anchor-heading" aria-labelledby="32-udp-header-fields"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 3.2: UDP Header Fields
+  
+  
+</h3>
+    
+
+<div class="table-wrapper"><table>
+<colgroup>
+<col span="1" style="width: 20%;" />
+<col span="1" style="width: 5%;" />
+<col span="1" style="width: 75%;" />
+</colgroup>
+<thead>
+  <tr>
+    <th>Field</th>
+    <th>Length (in bits)</th>
+    <th>Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>Source Port</td>
+    <td>16</td>
+    <td>
+        Port number of the application sending this packet.
+    </td>
+  </tr>
+  <tr>
+    <td class="is-even">Destination Port</td>
+    <td class="is-even">16</td>
+    <td class="is-even">
+        Port number of the application we're contacting at the destination.
+    </td>
+  </tr>
+  <tr>
+    <td>Packet Length</td>
+    <td>16</td>
+    <td>
+        Length of the entire packet (header and payload). Measured in bytes. 
+    </td>
+  </tr>
+  <tr>
+    <td class="is-even">Checksum</td>
+    <td class="is-even">16</td>
+    <td class="is-even">
+        Checks that the packet wasn't corrupted in transit. For this project, you can ignore checksums.
+    </td>
+  </tr>
+</tbody>
+</table></div>
+<h3 id="33-icmp-header-fields">
+  
+  
+    <a href="#33-icmp-header-fields" class="anchor-heading" aria-labelledby="33-icmp-header-fields"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 3.3: ICMP Header Fields
+  
+  
+</h3>
+    
+
+<div class="table-wrapper"><table>
+<colgroup>
+<col span="1" style="width: 20%;" />
+<col span="1" style="width: 5%;" />
+<col span="1" style="width: 75%;" />
+</colgroup>
+<thead>
+  <tr>
+    <th>Field</th>
+    <th>Length (in bits)</th>
+    <th>Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>Type</td>
+    <td>8</td>
+    <td>
+        Error type. Relevant codes for this project: 3 = Destination Unreachable. 11 = Time Exceeded.
+    </td>
+  </tr>
+  <tr>
+    <td class="is-even">Code</td>
+    <td class="is-even">8</td>
+    <td class="is-even">
+        Error code. Relevant codes for this project: 3 = Destination Port Unreachable. 0 = TTL Expired.
+    </td>
+  </tr>
+  <tr>
+    <td>Checksum</td>
+    <td>16</td>
+    <td>
+        Checks that the packet wasn't corrupted in transit. For this project, you can ignore checksums.
+    </td>
+  </tr>
+  <tr>
+    <td class="is-even">Rest of Header</td>
+    <td class="is-even">32</td>
+    <td class="is-even">
+        Contents vary depending on the ICMP type and code.
+        <br />
+        For the ICMP errors in this project, these bits are always set to 0.
+    </td>
+  </tr>
+</tbody>
+</table></div>
+
+<p>The ICMP payload contains a copy of the header of the original packet (UDP-over-IPv4) that triggered the error.</p>
+<h2 id="suggested-reference-materials">
+  
+  
+    <a href="#suggested-reference-materials" class="anchor-heading" aria-labelledby="suggested-reference-materials"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Suggested Reference Materials
+  
+  
+</h2>
+    
+
+<p>Traceroute:</p>
+<ul>
+  <li><a href="https://en.wikipedia.org/wiki/Traceroute">Traceroute on Wikipedia</a></li>
+  <li><a href="https://man.freebsd.org/cgi/man.cgi?query=traceroute">BSD Traceroute Man Page</a></li>
+  <li><a href="https://linux.die.net/man/8/traceroute">Linux Traceroute Man Page</a></li>
+</ul>
+
+<p>Protocols:</p>
+<ul>
+  <li><a href="https://en.wikipedia.org/wiki/Internet_Protocol_version_4#Packet_structure">IPv4 Wikipedia (Packet structure)</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/User_Datagram_Protocol#UDP_datagram_structure">UDP Wikipedia (UDP datagram structure)</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Datagram_structure">ICMP Wikipedia (Datagram Structure)</a></li>
+  <li><a href="https://datatracker.ietf.org/doc/html/rfc791">IP RFC</a></li>
+  <li><a href="https://datatracker.ietf.org/doc/html/rfc768">UDP RFC</a></li>
+  <li><a href="https://datatracker.ietf.org/doc/html/rfc792">ICMP RFC</a></li>
+</ul>
+
+</div>
+    </div>
+</div>
+
+          
+
+          
+        </main>
+        
+
+  <hr>
+  <footer>
+    
+
+    <script>
+(function() {
+  var navList = document.querySelector('.aux-nav-list');
+  if (!navList || !navList.firstElementChild) return;
+  var darkToggle = navList.firstElementChild;
+  darkToggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    toggleDark();
+  });
+})();
+</script>
+
+<script src="../../assets/js/jquery.min.js"></script>
+<!--
+June 2024 - looks like the copy button got merged, bless
+https://just-the-docs.com/docs/ui-components/code/#copy-button
+
+<script src="/assets/js/clipboard.min.js"></script>
+<script>
+// adapted from https://stackoverflow.com/a/48078807/1217368
+// Waiting for https://github.com/just-the-docs/just-the-docs/pull/945
+$(document).ready(function () {
+  $('pre.highlight').each(function (i) {
+    // create an id for the current code section
+    var currentId = 'codeBlock' + i
+
+    // find the code section and add the id to it
+    var codeSection = $(this).find('code')
+    codeSection.attr('id', currentId)
+
+    // now create the button, setting the clipboard target to the id
+    var btn = document.createElement('a')
+    btn.setAttribute('type', 'btn')
+    btn.setAttribute('class', 'badge badge-light btn-copy-code')
+    btn.setAttribute('data-clipboard-target', '#' + currentId)
+    btn.innerHTML = '<i class="fal fa-copy"></i> Copy'
+    $(this).after(btn)
+  })
+
+  new ClipboardJS('.btn-copy-code')
+})
+</script>
+-->
+
+<script src="../../assets/js/tocbot.min.js"></script>
+<script>
+// Tries to mirror the HTML TOC
+tocbot.init({
+  tocSelector: '.js-toc',
+  contentSelector: '.main-content',
+  headingSelector: 'h2, h3',
+  ignoreSelector: '.no_toc',
+  hasInnerContainers: true,
+  linkClass: 'nav-list-link',
+  activeLinkClass: 'active',
+  listClass: 'nav-list',
+  listItemClass: 'nav-list-item',
+  activeListItemClass: 'active',
+  collapseDepth: 3,
+  scrollSmooth: false,
+});
+</script>
+
+
+    
+  </footer>
+
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+
+<!-- Mirrored from sp25.cs168.io/proj1/guide/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 19 Nov 2025 23:51:32 GMT -->
+</html>
+

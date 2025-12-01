@@ -1,0 +1,1442 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+
+<!-- Mirrored from sp25.cs168.io/announcements/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 19 Nov 2025 23:51:50 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+.site-nav ul li a {
+  background-image: none;
+}
+
+  </style>
+
+  
+
+  
+    <script src="../assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+
+
+
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Announcements | CS 168 Spring 2025</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Announcements" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A feed containing all of the class announcements." />
+<meta property="og:description" content="A feed containing all of the class announcements." />
+<link rel="canonical" href="index.html" />
+<meta property="og:url" content="https://sp25.cs168.io/announcements/" />
+<meta property="og:site_name" content="CS 168 Spring 2025" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Announcements" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"A feed containing all of the class announcements.","headline":"Announcements","url":"https://sp25.cs168.io/announcements/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="preload" href="../assets/css/just-the-docs-dark.css" as="style" />
+
+<!-- Intentionally duplicates the default theme stylesheet so there's a fallback when changing themes -->
+<link id="jtdThemeCSS" rel="stylesheet" href="../assets/css/just-the-docs-default.css">
+
+<script>
+  /* Script to enable persistent dark mode. */
+
+  jtd.getTheme = function() {
+    var cssFileHref = (document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]')).getAttribute('href');
+    return cssFileHref.substring(cssFileHref.lastIndexOf('-') + 1, cssFileHref.length - 4);
+  }
+
+  jtd.setTheme = function(theme) {
+    var cssFile = document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]');
+    cssFile.setAttribute('href', cssFile.getAttribute('href').replace(jtd.getTheme(), theme));
+  }
+
+  let toggleDark = () => {
+    let setDark = jtd.getTheme() !== 'dark';
+    document.documentElement.setAttribute(
+      'data-theme',
+      setDark ? 'dark' : 'default',
+    );
+    jtd.setTheme(setDark ? 'dark' : 'default');
+    localStorage.setItem('darkMode', String(setDark));
+  };
+
+  if (localStorage.getItem('darkMode') === 'true') {
+    toggleDark();
+  }
+</script>
+
+<!-- Script for LaTeX rendering. -->
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script>
+function renderKaTeX() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true},
+    ],
+  });
+}
+</script>
+<script defer src="../assets/katex/contrib/auto-render.min.js" onload="renderKaTeX();"></script>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  <div class="side-bar">
+  <div class="site-header" role="banner">
+    <a href="../index.html" class="site-title lh-tight">
+  CS 168 Spring 2025
+
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Toggle menu" aria-pressed="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div><nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="../calendar/index.html" class="nav-list-link">Calendar</a></li><li class="nav-list-item"><a href="../policies/index.html" class="nav-list-link">Policies</a></li><li class="nav-list-item"><a href="../resources/index.html" class="nav-list-link">Resources</a></li><li class="nav-list-item"><a href="../staff/index.html" class="nav-list-link">Staff</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="toggle items in Project 1: Traceroute category" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+    </button><a href="../proj1/index.html" class="nav-list-link">Project 1: Traceroute</a><ul class="nav-list"><li class="nav-list-item"><a href="../proj1/guide/index.html" class="nav-list-link">Traceroute Guide</a></li><li class="nav-list-item"><a href="../proj1/setup/index.html" class="nav-list-link">Project 1: Setup</a></li><li class="nav-list-item"><a href="../proj1/proj1a/index.html" class="nav-list-link">Project 1A: Basic Traceroute</a></li><li class="nav-list-item"><a href="../proj1/proj1b/index.html" class="nav-list-link">Project 1B: Traceroute Error Handling</a></li></ul></li><li class="nav-list-item"><a href="../proj2/index.html" class="nav-list-link">Project 2: Routing</a></li><li class="nav-list-item"><a href="../proj3/index.html" class="nav-list-link">Project 3: Transport</a></li><li class="nav-list-item"><a href="../exam/index.html" class="nav-list-link">Exam Logistics</a></li></ul>
+
+  
+</nav>
+
+
+  
+  
+    <footer class="site-footer">
+      Report an <a href="https://dap.berkeley.edu/get-help/report-web-accessibility-issue">accessibility issue</a>.<br><br>
+
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    </footer>
+  
+</div>
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search CS 168 Spring 2025" aria-label="Search CS 168 Spring 2025" autocomplete="off">
+    <label for="search-input" class="search-label"><svg viewBox="0 0 24 24" class="search-icon"><use xlink:href="#svg-search"></use></svg></label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+    <nav aria-label="Auxiliary" class="aux-nav">
+  <ul class="aux-nav-list">
+    
+      <li class="aux-nav-list-item">
+        <a href="#" class="site-button"
+          
+        >
+          Dark Mode
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://textbook.cs168.io/" class="site-button"
+          
+        >
+          Textbook
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://edstem.org/us/courses/71907" class="site-button"
+          
+        >
+          Ed
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://oh.cs168.io/" class="site-button"
+          
+        >
+          OH Queue
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform" class="site-button"
+          
+        >
+          Extensions
+        </a>
+      </li>
+    
+  </ul>
+</nav>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <h1 id="announcements">
+  
+  
+    <a href="#announcements" class="anchor-heading" aria-labelledby="announcements"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Announcements
+  
+  
+</h1>
+    
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#announcements" class="anchor-heading" aria-labelledby="announcements"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> End of Semester
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    May 19
+    
+  </span>
+  <div>
+    <p>This site is outdated! For the latest content, please visit the <a href="https://cs168.io/">current semester website</a>.</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#announcements" class="anchor-heading" aria-labelledby="announcements"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Here are the announcements for Week 15! ⧹(⦁ᴗ⦁)⧸
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Apr 28
+    
+  </span>
+  <div>
+<h3 id="final-exam-friday-may-16-36pm-pt">
+  
+  
+    <a href="#final-exam-friday-may-16-36pm-pt" class="anchor-heading" aria-labelledby="final-exam-friday-may-16-36pm-pt"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Final Exam (Friday, May 16, 3–6pm PT)
+  
+  
+</h3>
+    
+<ul>
+  <li>You can bring four 8.5” × 11” cheat sheets, each two-sided.</li>
+  <li>All lectures, discussions, projects, and homeworks — exclude wireless and cellular — are included in the exam scope.</li>
+  <li>For the remaining final exam logistics please see <a href="../exam/index.html">exam logistics</a>.</li>
+  <li>Feel free to email cs168@berkeley.edu for final exam logistics questions.</li>
+</ul>
+<h3 id="course-evaluation-form-extra-credit">
+  
+  
+    <a href="#course-evaluation-form-extra-credit" class="anchor-heading" aria-labelledby="course-evaluation-form-extra-credit"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Course Evaluation Form (EXTRA CREDIT)
+  
+  
+</h3>
+    
+<ul>
+  <li>Extra credit will be given to filling out the Course Evaluation Form!</li>
+  <li>You should received an email today from course-evaluations@berkeley.edu with the link to fill out the form.</li>
+  <li>The deadline to fill the form out is Sunday, May 11, 2025 11:59 PM!</li>
+</ul>
+<h3 id="assignments">
+  
+  
+    <a href="#assignments" class="anchor-heading" aria-labelledby="assignments"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Assignments
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/6578984">#444</a> HW 6: <a href="https://www.gradescope.com/courses/943003/assignments/5972161">Special Topics</a> is due on Monday, April 28th.</li>
+  <li>Check out the <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform">extension form</a> should you need it.</li>
+</ul>
+<h3 id="lectures">
+  
+  
+    <a href="#lectures" class="anchor-heading" aria-labelledby="lectures"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Lectures
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/6526715">#421</a> All the remaining lecture slides are updated, and should reflect the correct dates.</li>
+</ul>
+<h3 id="discussion">
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Discussion
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/6618908">#457</a> This week’s discussions will be on Multicast and Collectives!</li>
+</ul>
+
+<p>~ CS168 Course Staff 🤖</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Here are the announcements for Week 14! ⧹(⦁ᴗ⦁)⧸
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Apr 21
+    
+  </span>
+  <div>
+<h3 id="final-exam-logistics">
+  
+  
+    <a href="#final-exam-logistics" class="anchor-heading" aria-labelledby="final-exam-logistics"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Final Exam Logistics
+  
+  
+</h3>
+    
+<ul>
+  <li>For special requests to the final exam, please fill out the <a href="https://docs.google.com/forms/d/e/1FAIpQLScezNK6ynQDQMVCsjC8O3LI4xBogRidCv2cR118lR_jdLbqgA/viewform">Final Exam Logistics Form</a> by Monday, April 21!</li>
+  <li>Feel free to email cs168@berkeley.edu for final exam logistics questions.</li>
+</ul>
+<h3 id="course-evaluation-form-extra-credit">
+  
+  
+    <a href="#course-evaluation-form-extra-credit" class="anchor-heading" aria-labelledby="course-evaluation-form-extra-credit"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Course Evaluation Form (EXTRA CREDIT)
+  
+  
+</h3>
+    
+<ul>
+  <li>Extra credit will be given to filling out the Course Evaluation Form!</li>
+  <li>You should received an email today from course-evaluations@berkeley.edu with the link to fill out the form.</li>
+  <li>The deadline to fill the form out is Sunday, May 11, 2025 11:59 PM!</li>
+</ul>
+<h3 id="office-hours">
+  
+  
+    <a href="#office-hours" class="anchor-heading" aria-labelledby="office-hours"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Office Hours
+  
+  
+</h3>
+    
+<ul>
+  <li>There have been changes to the office hours from this week onward, please check the <a href="../calendar/index.html">calendar</a> for an updated schedule!</li>
+</ul>
+<h3 id="assignments">
+  
+  
+    <a href="#assignments" class="anchor-heading" aria-labelledby="assignments"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Assignments
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/threads/411">#411</a> HW 5: <a href="https://www.gradescope.com/courses/943003/assignments/5972127">Datacenters</a> is due on Monday, April 21st.</li>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/6578984">#444</a> HW 6: <a href="https://www.gradescope.com/courses/943003/assignments/5972161">Special Topics</a> is due on Monday, April 28th.</li>
+  <li>Check out the <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform">extension form</a> should you need it.</li>
+</ul>
+<h3 id="discussion">
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Discussion
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/6579503">#446</a> This week’s discussions will be on Host Networking!</li>
+</ul>
+
+<p>~ CS168 Course Staff 🤖</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Here are the announcements for Week 13! ⧹(⦁ᴗ⦁)⧸
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Apr 14
+    
+  </span>
+  <div>
+<h3 id="final-exam-logistics">
+  
+  
+    <a href="#final-exam-logistics" class="anchor-heading" aria-labelledby="final-exam-logistics"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Final Exam Logistics
+  
+  
+</h3>
+    
+<ul>
+  <li>For special requests to the final exam, please fill out the <a href="https://docs.google.com/forms/d/e/1FAIpQLScezNK6ynQDQMVCsjC8O3LI4xBogRidCv2cR118lR_jdLbqgA/viewform">Final Exam Logistics Form</a> by Monday, April 21!</li>
+  <li>Feel free to email cs168@berkeley.edu for final exam logistics questions.</li>
+</ul>
+<h3 id="office-hours">
+  
+  
+    <a href="#office-hours" class="anchor-heading" aria-labelledby="office-hours"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Office Hours
+  
+  
+</h3>
+    
+<ul>
+  <li>There have been changes to the office hours from this week onward, please check the <a href="../calendar/index.html">calendar</a> for an updated schedule!</li>
+</ul>
+<h3 id="assignments">
+  
+  
+    <a href="#assignments" class="anchor-heading" aria-labelledby="assignments"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Assignments
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/threads/377">#377</a> HW 4: <a href="https://www.gradescope.com/courses/943003/assignments/5972093">End-to-End</a> is due on Monday, April 14th.</li>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/threads/411">#411</a> HW 5: <a href="https://www.gradescope.com/courses/943003/assignments/5972127">Datacenters</a> is due on Monday, April 21st.</li>
+  <li>Check out the <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform">extension form</a> should you need it.</li>
+</ul>
+<h3 id="discussion">
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Discussion
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/threads/412">#412</a> This week’s discussions will be on Datacenters &amp; SDN!</li>
+</ul>
+
+<p>~ CS168 Course Staff 🤖</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Here are the announcements for Week 12! ⧹(⦁ᴗ⦁)⧸
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Apr  7
+    
+  </span>
+  <div>
+<h3 id="guest-lecture">
+  
+  
+    <a href="#guest-lecture" class="anchor-heading" aria-labelledby="guest-lecture"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Guest Lecture
+  
+  
+</h3>
+    
+<ul>
+  <li>On April 7, 11am–12pm PT, we will have a guest lecture from Vint Cerf.</li>
+  <li>The lecture is online-only, using the usual lecture Zoom link: https://berkeley.zoom.us/j/94536466050?pwd=N1PwgvsSLImqMF2BRrzjzmFbnWsc6J.1</li>
+  <li>There will be extra credit if you attend the full duration of the lecture. More details in a <a href="https://edstem.org/us/courses/71907/discussion/6451261">separate announcement</a>.</li>
+</ul>
+<h3 id="final-exam-logistics">
+  
+  
+    <a href="#final-exam-logistics" class="anchor-heading" aria-labelledby="final-exam-logistics"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Final Exam Logistics
+  
+  
+</h3>
+    
+<ul>
+  <li>For special requests to the final exam, please fill out the <a href="https://docs.google.com/forms/d/e/1FAIpQLScezNK6ynQDQMVCsjC8O3LI4xBogRidCv2cR118lR_jdLbqgA/viewform">Final Exam Logistics Form</a> by Monday, April 21!</li>
+  <li>Feel free to email cs168@berkeley.edu for final exam logistics questions.</li>
+</ul>
+<h3 id="assignments">
+  
+  
+    <a href="#assignments" class="anchor-heading" aria-labelledby="assignments"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Assignments
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/threads/276">#276</a> Project 3B: <a href="../proj3/index.html">Transport</a> is due on Tuesday, April 8th.</li>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/threads/377">#377</a> HW 4: <a href="https://www.gradescope.com/courses/943003/assignments/5972093">End-to-End</a> is due on Monday, April 14th.</li>
+  <li>Check out the <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform">extension form</a> should you need it.</li>
+</ul>
+<h3 id="discussion">
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Discussion
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/threads/376">#376</a> This week’s discussions will be on End-to-End Connectivity!</li>
+</ul>
+<h3 id="midterm-feedback">
+  
+  
+    <a href="#midterm-feedback" class="anchor-heading" aria-labelledby="midterm-feedback"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Midterm Feedback
+  
+  
+</h3>
+    
+<p>Course evaluations response rate was 52% by the deadline.</p>
+<h3 id="guest-lecture-ec-graph">
+  
+  
+    <a href="#guest-lecture-ec-graph" class="anchor-heading" aria-labelledby="guest-lecture-ec-graph"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Guest Lecture EC Graph
+  
+  
+</h3>
+    
+<p><img src="../assets/announcements/vint_cerf_ec.png" alt="graph of guest lecture EC points" /></p>
+
+<p>~ CS168 Course Staff 🤖</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#guest-lecture-ec-graph" class="anchor-heading" aria-labelledby="guest-lecture-ec-graph"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Here are the announcements for Week 11! ⧹(⦁ᴗ⦁)⧸
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Mar 31
+    
+  </span>
+  <div>
+<h3 id="guest-lecture">
+  
+  
+    <a href="#guest-lecture" class="anchor-heading" aria-labelledby="guest-lecture"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Guest Lecture
+  
+  
+</h3>
+    
+<ul>
+  <li>On April 7, 11am–12pm PT, we will have a guest lecture from Vint Cerf.</li>
+  <li>The lecture is online-only, using the usual lecture Zoom link: https://berkeley.zoom.us/j/94536466050?pwd=N1PwgvsSLImqMF2BRrzjzmFbnWsc6J.1</li>
+  <li>There will be extra credit if you attend the full duration of the lecture. More details in a <a href="https://edstem.org/us/courses/71907/discussion/6451261">separate announcement</a>.</li>
+</ul>
+<h3 id="midterm-feedback">
+  
+  
+    <a href="#midterm-feedback" class="anchor-heading" aria-labelledby="midterm-feedback"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Midterm Feedback
+  
+  
+</h3>
+    
+<ul>
+  <li>Please fill out the <a href="https://docs.google.com/forms/d/e/1FAIpQLSd4URJP6-EuUgfxM9Cm3_o53xpRBq0NiQNNOaNOSgsKDlmzJg/viewform?usp=dialog">Midterm Feedback Form</a> with your feedback on how this class is going for you so far!</li>
+  <li>If more than 50% of the class fills it out by the deadline, we’ll offer up to 1 course point of extra credit (see graph below).</li>
+  <li>The deadline to fill the form out is Friday, April 4th!</li>
+</ul>
+<h3 id="assignments">
+  
+  
+    <a href="#assignments" class="anchor-heading" aria-labelledby="assignments"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Assignments
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/threads/276">#276</a> Project 3B: <a href="../proj3/index.html">Transport</a> is due on Tuesday, April 8th.</li>
+  <li>Check out the <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform">extension form</a> should you need it.</li>
+</ul>
+<h3 id="lecture">
+  
+  
+    <a href="#lecture" class="anchor-heading" aria-labelledby="lecture"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Lecture
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/threads/354">#354</a> This week’s lectures will be on protocols related to End-to-End Connectivity!</li>
+</ul>
+<h3 id="discussion">
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Discussion
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://edstem.org/us/courses/71907/discussion/threads/353">#353</a> This week’s discussions will be on DNS, HTTP, Ethernet, STP!</li>
+  <li>Wednesday 4-5 pm in person discussion is cancelled this week only due to a doctor’s appointment.</li>
+  <li>Thursday 4-5 pm remote discussions are all cancelled due to low attendance.</li>
+</ul>
+<h3 id="guest-lecture-ec-graph">
+  
+  
+    <a href="#guest-lecture-ec-graph" class="anchor-heading" aria-labelledby="guest-lecture-ec-graph"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Guest Lecture EC Graph
+  
+  
+</h3>
+    
+<p><img src="../assets/announcements/vint_cerf_ec.png" alt="graph of guest lecture EC points" /></p>
+
+<p>~ CS168 Course Staff 🤖</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#guest-lecture-ec-graph" class="anchor-heading" aria-labelledby="guest-lecture-ec-graph"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Congrats on finishing the midterm! ⧹(⦁ᴗ⦁)⧸
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Mar 17
+    
+  </span>
+  <div>
+<h3 id="midterm-feedback">
+  
+  
+    <a href="#midterm-feedback" class="anchor-heading" aria-labelledby="midterm-feedback"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Midterm Feedback
+  
+  
+</h3>
+    
+<ul>
+  <li>Please fill out the <a href="https://docs.google.com/forms/d/e/1FAIpQLSd4URJP6-EuUgfxM9Cm3_o53xpRBq0NiQNNOaNOSgsKDlmzJg/viewform?usp=dialog">Midterm Feedback</a> Form with your feedback on how this class is going for you so far!</li>
+  <li>If more than 50% of the class fills it out by the deadline, we’ll offer up to 1 course point of extra credit!</li>
+  <li>The deadline to fill the form out is Friday, April 4th!</li>
+</ul>
+<h3 id="assignments">
+  
+  
+    <a href="#assignments" class="anchor-heading" aria-labelledby="assignments"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Assignments
+  
+  
+</h3>
+    
+<ul>
+  <li>HW3 is due Monday, March 31, 11:59pm PT.</li>
+  <li>Project 3A: Transport is due on Friday, March 21st (ends before Spring Break).</li>
+  <li>Project 3B: Transport is due on Tuesday, April 8th (starts after Spring Break).</li>
+  <li>Check out the <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform">extension form</a> should you need it.</li>
+</ul>
+<h3 id="discussion">
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Discussion
+  
+  
+</h3>
+    
+<ul>
+  <li>This week’s discussions will be on TCP Congestion Control!</li>
+</ul>
+
+<p>~ CS168 Course Staff 🤖</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Hey everyone! Here are the announcements for Week 7. ⧹(⦁ᴗ⦁)⧸
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Mar  3
+    
+  </span>
+  <div>
+<h3 id="lectures">
+  
+  
+    <a href="#lectures" class="anchor-heading" aria-labelledby="lectures"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Lectures
+  
+  
+</h3>
+    
+<ul>
+  <li>No live lecture this Monday on Mar 3 (TCP I). Lectures will resume on Wednesday!</li>
+</ul>
+<h3 id="midterm">
+  
+  
+    <a href="#midterm" class="anchor-heading" aria-labelledby="midterm"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Midterm
+  
+  
+</h3>
+    
+<ul>
+  <li>The midterm is Tuesday, March 11, 7–9pm PT.</li>
+  <li>Emails have been sent out with your exam time and location. If you did not receive this, please create a private question on Ed.</li>
+  <li>You will receive a copy of this reference sheet during the exam: https://assets.cs168.io/cs168-reference-card.pdf</li>
+  <li>Exam logistics <a href="../exam/index.html">here</a> was due last week.</li>
+</ul>
+<h3 id="office-hours">
+  
+  
+    <a href="#office-hours" class="anchor-heading" aria-labelledby="office-hours"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Office Hours
+  
+  
+</h3>
+    
+<ul>
+  <li>There will be no office hours during midterm week (March 10–14).</li>
+  <li>Friday’s office hours schedule has been changed to 1–2pm for all future weeks, including this week.</li>
+</ul>
+<h3 id="assignments">
+  
+  
+    <a href="#assignments" class="anchor-heading" aria-labelledby="assignments"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Assignments
+  
+  
+</h3>
+    
+<ul>
+  <li>HW2 is due Monday, March 17, 11:59pm PT.</li>
+  <li>HW3 is due Monday, March 31, 11:59pm PT.</li>
+  <li>Check out the <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform">extension form</a> should you need it.</li>
+</ul>
+<h3 id="discussion">
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Discussion
+  
+  
+</h3>
+    
+<ul>
+  <li>This week’s discussions will be on Transmission Control Protocol!</li>
+</ul>
+
+<p>~ CS168 Course Staff 🤖</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Hey everyone! Here are the announcements for Week 6. ⧹(⦁ᴗ⦁)⧸
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Feb 24
+    
+  </span>
+  <div>
+<h3 id="lectures">
+  
+  
+    <a href="#lectures" class="anchor-heading" aria-labelledby="lectures"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Lectures
+  
+  
+</h3>
+    
+<ul>
+  <li>No live lecture this Wednesday on Feb 26 (BGP II) or next Monday on Mar 3 (TCP I). We’ll post videos on the website instead!</li>
+</ul>
+<h3 id="midterm">
+  
+  
+    <a href="#midterm" class="anchor-heading" aria-labelledby="midterm"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Midterm
+  
+  
+</h3>
+    
+<ul>
+  <li>The <a href="https://docs.google.com/forms/d/e/1FAIpQLSfNPktzLnQLzyruMGe4C1NPaZUVTknda4hzY3fSuIDxRAJBMw/viewform">midterm accommodations form</a> is due Monday, February 24, 11:59 PT.</li>
+  <li>The midterm is Tuesday, March 11, 7–9pm PT.</li>
+  <li>Exam logistics have been posted <a href="../exam/index.html">here</a>.</li>
+</ul>
+<h3 id="assignments">
+  
+  
+    <a href="#assignments" class="anchor-heading" aria-labelledby="assignments"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Assignments
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://www.gradescope.com/courses/943003/assignments/5719288">HW 1</a> is due Monday, February 24, 11:59pm PT.</li>
+  <li><a href="../proj2/index.html">Project 2</a> is due on Friday, February 28, 11:59pm PT.</li>
+  <li><a href="https://www.gradescope.com/courses/943003/assignments/5807210">HW2</a> is due Monday, March 17, 11:59pm PT.</li>
+  <li>Check out the <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform">extension form</a> should you need it.</li>
+</ul>
+<h3 id="discussion">
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Discussion
+  
+  
+</h3>
+    
+<ul>
+  <li>This week’s discussions will be <a href="../assets/discussions/cs168-sp25-disc05.pdf">Border Gateway Protocol</a>.</li>
+</ul>
+
+<p>~ CS168 Course Staff 🤖</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Hey everyone! Here are the announcements for Week 5. ⧹(⦁ᴗ⦁)⧸
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Feb 19
+    
+  </span>
+  <div>
+<h3 id="midterm">
+  
+  
+    <a href="#midterm" class="anchor-heading" aria-labelledby="midterm"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Midterm
+  
+  
+</h3>
+    
+<ul>
+  <li>The <a href="https://docs.google.com/forms/d/e/1FAIpQLSfNPktzLnQLzyruMGe4C1NPaZUVTknda4hzY3fSuIDxRAJBMw/viewform">midterm accommodations form</a> is due Monday, February 24, 11:59 PT.</li>
+  <li>The midterm is Tuesday, March 11, 7–9pm PT.</li>
+  <li>Exam logistics have been posted <a href="../exam/index.html">here</a>.</li>
+</ul>
+<h3 id="assignments">
+  
+  
+    <a href="#assignments" class="anchor-heading" aria-labelledby="assignments"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Assignments
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="https://www.gradescope.com/courses/943003/assignments/5719288">HW 1</a> is due Monday, February 24, 11:59pm PT.</li>
+  <li><a href="../proj2/index.html">Project 2</a> is due on Friday, February 28, 11:59pm PT.</li>
+  <li><a href="https://www.gradescope.com/courses/943003/assignments/5807210">HW2</a> is due Monday, March 17, 11:59pm PT.</li>
+  <li>Check out the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfNPktzLnQLzyruMGe4C1NPaZUVTknda4hzY3fSuIDxRAJBMw/viewform">extension form</a> should you need it.</li>
+</ul>
+<h3 id="discussion">
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Discussion
+  
+  
+</h3>
+    
+<ul>
+  <li>This week’s discussions will be <a href="http://127.0.0.1:4000/assets/discussions/cs168-sp25-disc04.pdf">Routing II</a>.</li>
+</ul>
+<h3 id="lectures">
+  
+  
+    <a href="#lectures" class="anchor-heading" aria-labelledby="lectures"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Lectures
+  
+  
+</h3>
+    
+<ul>
+  <li>Lectures will continue to be streamed and <a href="(https_/www.youtube.com/playlist596a?list=PL0_XloRC3MWs5MylcqPFEeTCx0RQocrD7)">recorded</a> over <a href="https://berkeley.zoom.us/j/94536466050?pwd=N1PwgvsSLImqMF2BRrzjzmFbnWsc6J.1">Zoom</a> all semester.</li>
+  <li>We will not have live lectures on Wed Feb 26 (BGP II) and Mon Mar 3 (TCP I). We’ll post videos on the website instead.</li>
+</ul>
+
+<p>~ CS168 Course Staff 🤖</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#lectures" class="anchor-heading" aria-labelledby="lectures"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Hey everyone! Here are the announcements for Week 4. ⧹(⦁ᴗ⦁)⧸
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Feb 10
+    
+  </span>
+  <div>
+<h3 id="assignments">
+  
+  
+    <a href="#assignments" class="anchor-heading" aria-labelledby="assignments"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Assignments
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="../proj1">Project 1</a> has been released!</li>
+  <li><a href="../proj1/proj1a/index.html">Project 1A</a> is due on Tuesday, February 4, 11:59pm PT.</li>
+  <li><a href="../proj1/proj1b/index.html">Project 1B</a> is due on Friday, February 14, 11:59pm PT.</li>
+  <li><a href="https://www.gradescope.com/courses/943003/assignments/5719288">HW 1</a> has been released and is due Monday, February 24, 11:59pm PT.</li>
+  <li>Remember that you can fill out an extension should you need one!
+    <ul>
+      <li>Check out the <a href="https://docs.google.com/forms/d/e/1FAIpQLScV_T9hnueM0siTDYhbpPUfljBigrzOLLefmyyYJrOJKQNxIg/viewform">extension form</a>.</li>
+    </ul>
+  </li>
+</ul>
+<h3 id="discussion">
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Discussion
+  
+  
+</h3>
+    
+<ul>
+  <li>This week’s discussions will cover routing.
+    <ul>
+      <li>Worksheet and Slides are shown on the calendar below.</li>
+    </ul>
+  </li>
+  <li>Check out the <a href="../calendar/index.html">calendar</a> for times and locations.</li>
+</ul>
+<h3 id="lectures">
+  
+  
+    <a href="#lectures" class="anchor-heading" aria-labelledby="lectures"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Lectures
+  
+  
+</h3>
+    
+<ul>
+  <li>Lectures will continue to be streamed over <a href="https://berkeley.zoom.us/j/94536466050?pwd=N1PwgvsSLImqMF2BRrzjzmFbnWsc6J.1">Zoom</a> all semester.</li>
+  <li>Lecture recordings are available <a href="https://www.youtube.com/playlist?list=PL0_XloRC3MWs5MylcqPFEeTCx0RQocrD7">here</a></li>
+</ul>
+<h3 id="office-hours">
+  
+  
+    <a href="#office-hours" class="anchor-heading" aria-labelledby="office-hours"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Office hours
+  
+  
+</h3>
+    
+<ul>
+  <li>Check out the <a href="../calendar/index.html">calendar</a> for the hours.</li>
+</ul>
+<h3 id="midterm">
+  
+  
+    <a href="#midterm" class="anchor-heading" aria-labelledby="midterm"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Midterm
+  
+  
+</h3>
+    
+
+<ul>
+  <li>The midterm is Tuesday, March 11, 7-9pm PT.</li>
+  <li>The <a href="https://docs.google.com/forms/d/e/1FAIpQLSfNPktzLnQLzyruMGe4C1NPaZUVTknda4hzY3fSuIDxRAJBMw/viewform">midterm accommodations form</a> is now open, and it is due Monday, February 24, 11:59 PT.</li>
+  <li>Exam logistics post with more detailed policies will be posted next week.</li>
+</ul>
+
+<p>~ CS168 Course Staff 🤖</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#midterm" class="anchor-heading" aria-labelledby="midterm"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Hey everyone! Here are the announcements for Week 3. ⧹(⦁ᴗ⦁)⧸
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Feb  3
+    
+  </span>
+  <div>
+<h3 id="assignments">
+  
+  
+    <a href="#assignments" class="anchor-heading" aria-labelledby="assignments"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Assignments
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="../proj1">Project 1</a> has been released!</li>
+  <li><a href="../proj1/proj1a/index.html">Project 1A</a> is due on Tuesday, February 4, 11:59pm PT.</li>
+  <li><a href="../proj1/proj1b/index.html">Project 1B</a> is due on Friday, February 14, 11:59pm PT.</li>
+  <li><a href="https://www.gradescope.com/courses/943003/assignments/5719288">HW 1</a> has been released and is due Monday, February 24, 11:59pm PT.</li>
+  <li>Remember that you can fill out an extension should you need one!
+    <ul>
+      <li>Check out the extension form, location at the top right of the CS168 website.</li>
+    </ul>
+  </li>
+</ul>
+<h3 id="discussion">
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Discussion
+  
+  
+</h3>
+    
+<ul>
+  <li>Discussions have started last week. Check out the <a href="../calendar/index.html">calendar</a> for times and locations.
+    <ul>
+      <li>Worksheet and Slides are shown on the calendar below.</li>
+    </ul>
+  </li>
+</ul>
+<h3 id="lectures">
+  
+  
+    <a href="#lectures" class="anchor-heading" aria-labelledby="lectures"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Lectures
+  
+  
+</h3>
+    
+<ul>
+  <li>Lectures will continue to be streamed over Zoom all semester.</li>
+  <li>Lecture <a href="https://berkeley.zoom.us/j/94536466050?pwd=N1PwgvsSLImqMF2BRrzjzmFbnWsc6J.1">Zoom Link</a></li>
+  <li>Lecture recordings are available <a href="https://www.youtube.com/playlist?list=PL0_XloRC3MWs5MylcqPFEeTCx0RQocrD7">here</a></li>
+</ul>
+<h3 id="office-hours">
+  
+  
+    <a href="#office-hours" class="anchor-heading" aria-labelledby="office-hours"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Office hours
+  
+  
+</h3>
+    
+<ul>
+  <li>Office hours have started last week! Check out the <a href="../calendar/index.html">calendar</a> for the hours :))</li>
+</ul>
+<h3 id="midterm">
+  
+  
+    <a href="#midterm" class="anchor-heading" aria-labelledby="midterm"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Midterm
+  
+  
+</h3>
+    
+
+<ul>
+  <li>The midterm is Tuesday, March 11, 7-9pm PT.</li>
+  <li>Coming soon: the midterm logistics form for accommodations.</li>
+</ul>
+
+<p>~ CS168 Course Staff 🤖</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#midterm" class="anchor-heading" aria-labelledby="midterm"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Week 2 Announcements
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Jan 27
+    
+  </span>
+  <div>
+<h3 id="assignments">
+  
+  
+    <a href="#assignments" class="anchor-heading" aria-labelledby="assignments"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Assignments
+  
+  
+</h3>
+    
+<ul>
+  <li><a href="../proj1">Project 1</a> has been released!</li>
+  <li><a href="../proj1/proj1a/index.html">Project 1A</a> is due on Tuesday, February 4, 11:59pm PT.</li>
+  <li><a href="../proj1/proj1b/index.html">Project 1B</a> is due on Friday, February 14, 11:59pm PT.</li>
+</ul>
+<h3 id="discussion">
+  
+  
+    <a href="#discussion" class="anchor-heading" aria-labelledby="discussion"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Discussion
+  
+  
+</h3>
+    
+<ul>
+  <li>Discussions will be starting this week. Check out the <a href="../calendar/index.html">calendar</a> for times and locations.</li>
+  <li>Discussions for the first week will go over concepts and conceptual ideas for the first project and have a worksheet providing an overview of the design philosophies behind the Internet.</li>
+</ul>
+<h3 id="lectures">
+  
+  
+    <a href="#lectures" class="anchor-heading" aria-labelledby="lectures"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Lectures
+  
+  
+</h3>
+    
+<ul>
+  <li>Both lectures will still be streamed over zoom this week!</li>
+  <li>Lecture <a href="https://berkeley.zoom.us/j/94536466050?pwd=N1PwgvsSLImqMF2BRrzjzmFbnWsc6J.1">Zoom Link</a></li>
+  <li>Lecture recordings are available <a href="https://www.youtube.com/playlist?list=PL0_XloRC3MWs5MylcqPFEeTCx0RQocrD7">here</a></li>
+</ul>
+<h3 id="office-hours">
+  
+  
+    <a href="#office-hours" class="anchor-heading" aria-labelledby="office-hours"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Office hours
+  
+  
+</h3>
+    
+<ul>
+  <li>Office hours have started this week! Check out the <a href="../calendar/index.html">calendar</a> for the hours :))</li>
+</ul>
+
+<p>~ CS168 Course Staff  🤖</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#office-hours" class="anchor-heading" aria-labelledby="office-hours"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Welcome to CS 168 Spring 2025!
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Jan 20
+    
+  </span>
+  <div>
+<h3 id="first-lecture">
+  
+  
+    <a href="#first-lecture" class="anchor-heading" aria-labelledby="first-lecture"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> First Lecture
+  
+  
+</h3>
+    
+
+<p>Our first lecture will be on Wednesday, January 22, 6:30–8:00pm in Dwinelle 155.</p>
+
+<p>All lectures this semester will be recorded and posted. If you’re able to, we recommend joining the first lecture over <a href="https://berkeley.zoom.us/j/94536466050?pwd=N1PwgvsSLImqMF2BRrzjzmFbnWsc6J.1">Zoom</a>, so that we avoid overcrowding the lecture hall.</p>
+<h3 id="course-communication">
+  
+  
+    <a href="#course-communication" class="anchor-heading" aria-labelledby="course-communication"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Course Communication
+  
+  
+</h3>
+    
+
+<p>We will be using Ed as the main form of communication for this class.</p>
+<h3 id="exams">
+  
+  
+    <a href="#exams" class="anchor-heading" aria-labelledby="exams"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Exams
+  
+  
+</h3>
+    
+
+<ul>
+  <li>The midterm is on Tuesday, March 11, 7–9 pm PT.</li>
+  <li>The final exam is on Friday, May 16, 3–6 pm PT.</li>
+</ul>
+<h3 id="questions">
+  
+  
+    <a href="#questions" class="anchor-heading" aria-labelledby="questions"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Questions
+  
+  
+</h3>
+    
+
+<p>If you have any questions or comments, please first check out these pages:</p>
+<ul>
+  <li><a href="../policies/index.html">Course Policies</a></li>
+  <li><a href="https://fa24.cs168.io/sp25-faqs">FAQs</a></li>
+</ul>
+
+<p>If your question is not answered after reading those two pages, feel free to make a private question on Ed or email cs168@berkeley.edu.</p>
+
+<p>~ CS168 Course Staff  🤖</p>
+
+  </div>
+</div>
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#questions" class="anchor-heading" aria-labelledby="questions"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Pre-Semester Announcements
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    Jan 10
+    
+  </span>
+  <div>
+    <ul>
+  <li>The final exam date on this website is confirmed. Everything else is subject to change.</li>
+  <li>If you have any questions, please email cs168@berkeley.edu.</li>
+</ul>
+
+  </div>
+</div>
+
+          
+
+          
+        </main>
+        
+
+  <hr>
+  <footer>
+    
+
+    <script>
+(function() {
+  var navList = document.querySelector('.aux-nav-list');
+  if (!navList || !navList.firstElementChild) return;
+  var darkToggle = navList.firstElementChild;
+  darkToggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    toggleDark();
+  });
+})();
+</script>
+
+<script src="../assets/js/jquery.min.js"></script>
+<!--
+June 2024 - looks like the copy button got merged, bless
+https://just-the-docs.com/docs/ui-components/code/#copy-button
+
+<script src="/assets/js/clipboard.min.js"></script>
+<script>
+// adapted from https://stackoverflow.com/a/48078807/1217368
+// Waiting for https://github.com/just-the-docs/just-the-docs/pull/945
+$(document).ready(function () {
+  $('pre.highlight').each(function (i) {
+    // create an id for the current code section
+    var currentId = 'codeBlock' + i
+
+    // find the code section and add the id to it
+    var codeSection = $(this).find('code')
+    codeSection.attr('id', currentId)
+
+    // now create the button, setting the clipboard target to the id
+    var btn = document.createElement('a')
+    btn.setAttribute('type', 'btn')
+    btn.setAttribute('class', 'badge badge-light btn-copy-code')
+    btn.setAttribute('data-clipboard-target', '#' + currentId)
+    btn.innerHTML = '<i class="fal fa-copy"></i> Copy'
+    $(this).after(btn)
+  })
+
+  new ClipboardJS('.btn-copy-code')
+})
+</script>
+-->
+
+<script src="../assets/js/tocbot.min.js"></script>
+<script>
+// Tries to mirror the HTML TOC
+tocbot.init({
+  tocSelector: '.js-toc',
+  contentSelector: '.main-content',
+  headingSelector: 'h2, h3',
+  ignoreSelector: '.no_toc',
+  hasInnerContainers: true,
+  linkClass: 'nav-list-link',
+  activeLinkClass: 'active',
+  listClass: 'nav-list',
+  listItemClass: 'nav-list-item',
+  activeListItemClass: 'active',
+  collapseDepth: 3,
+  scrollSmooth: false,
+});
+</script>
+
+
+    
+  </footer>
+
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+
+<!-- Mirrored from sp25.cs168.io/announcements/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 19 Nov 2025 23:52:08 GMT -->
+</html>
+
